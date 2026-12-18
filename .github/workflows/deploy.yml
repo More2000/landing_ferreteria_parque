@@ -1,10 +1,10 @@
-# Publica el sitio en GitHub Pages cada vez que se suben cambios.
+# Publica el sitio en GitHub Pages cada vez que se suben cambios a la rama main.
 # Requisito (una sola vez): Settings → Pages → Source: "GitHub Actions".
 name: Publicar en GitHub Pages
 
 on:
   push:
-    branches: [claude/amazing-keller-b79vba, main]
+    branches: [main]
   workflow_dispatch:
 
 permissions:

@@ -83,7 +83,7 @@ Cualquier hosting de sitios estáticos sirve. **Netlify**, **Vercel** o **Cloudf
 
 ### GitHub Pages (ya configurado)
 
-El repositorio incluye `.github/workflows/deploy.yml`, que arma y publica el sitio solo cada vez que se suben cambios a la rama principal. Queda en:
+El repositorio incluye `.github/workflows/deploy.yml`, que arma y publica el sitio solo cada vez que se suben cambios a la rama `main`. Queda en:
 
 **https://more2000.github.io/landing_ferreteria_parque/**
 
