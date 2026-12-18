@@ -1,0 +1,506 @@
+---
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import Picto from '../../components/Picto.astro';
+import ProductCard from '../../components/ProductCard.astro';
+import AddControl from '../../components/AddControl.astro';
+import { productos, type Producto } from '../../data/productos';
+import { categoriaPorSlug } from '../../data/categorias';
+import { marcaPorSlug } from '../../data/marcas';
+import { site } from '../../data/site';
+import { formatPrecio, url, waLink } from '../../lib/utils';
+
+export function getStaticPaths() {
+  return productos.map((p) => ({ params: { slug: p.slug }, props: { producto: p } }));
+}
+
+interface Props {
+  producto: Producto;
+}
+
+const { producto: p } = Astro.props;
+const categoria = categoriaPorSlug[p.categoria];
+const sub = categoria.subcategorias.find((s) => s.slug === p.sub);
+const marca = p.marca ? marcaPorSlug[p.marca] : undefined;
+const relacionados = [
+  ...productos.filter((x) => x.slug !== p.slug && x.categoria === p.categoria && x.sub === p.sub),
+  ...productos.filter((x) => x.slug !== p.slug && x.categoria === p.categoria && x.sub !== p.sub),
+].slice(0, 8);
+
+const datos = JSON.stringify({
+  slug: p.slug,
+  codigo: p.codigo,
+  nombre: p.nombre,
+  marca: marca?.nombre ?? null,
+  picto: p.picto,
+  imagen: p.imagen ?? null,
+  precio: p.precio,
+});
+const consulta = `¡Hola! Quería consultar por: ${p.nombre}${marca ? ` (${marca.nombre})` : ''}, cód. ${p.codigo}.`;
+---
+
+<Base titulo={p.nombre} descripcion={`${p.nombre}${marca ? ` ${marca.nombre}` : ''}. ${p.resumen}. Consultá precio y disponibilidad en ${site.nombre}.`} actual={p.categoria}>
+  <div class="contenedor">
+    <nav class="migas" aria-label="Estás en">
+      <a href={url('/')}>Inicio</a>
+      <span aria-hidden="true">/</span>
+      <a href={url(`/${categoria.slug}`)}>{categoria.nombre}</a>
+      {
+        sub && (
+          <>
+            <span aria-hidden="true">/</span>
+            <a href={url(`/${categoria.slug}?sub=${sub.slug}`)}>{sub.nombre}</a>
+          </>
+        )
+      }
+    </nav>
+
+    <article class="ficha" data-producto={datos} data-slug={p.slug}>
+      <div class="ficha-visual">
+        <div class="ficha-imagen">
+          {
+            p.imagen ? (
+              <img src={url(p.imagen)} alt={p.nombre} width="900" height="900" />
+            ) : (
+              <Picto name={p.picto} class="ficha-picto" stroke={1.2} label={`Ilustración: ${p.nombre}`} />
+            )
+          }
+          <span class="ficha-codigo">{p.codigo}</span>
+          {p.etiqueta && <span class="ficha-etiqueta">{p.etiqueta}</span>}
+          <span class="ficha-regla regla" aria-hidden="true"></span>
+        </div>
+      </div>
+
+      <div class="ficha-info">
+        {
+          marca ? (
+            <a class="ficha-marca" href={url(`/buscar?marca=${marca.slug}`)} title={`Más productos ${marca.nombre}`}>
+              <span
+                class="logo-marca-img"
+                style={`--src:url('${url(`/marcas/${marca.slug}.png`)}');width:${(marca.w * 0.92).toFixed(1)}px;height:${(marca.h * 0.92).toFixed(1)}px`}
+                role="img"
+                aria-label={marca.nombre}
+              />
+            </a>
+          ) : (
+            <p class="ficha-marca-texto">{sub?.nombre ?? categoria.nombre}</p>
+          )
+        }
+        <h1 class="ficha-titulo">{p.nombre}</h1>
+        <p class="ficha-resumen">{p.resumen}</p>
+
+        <div class="ficha-compra">
+          {
+            p.precio ? (
+              <p class="ficha-precio">{formatPrecio(p.precio)}</p>
+            ) : (
+              <p class="ficha-precio ficha-precio-consultar">
+                <Icon name="info" />
+                Precio a consultar · te lo confirmamos con el pedido
+              </p>
+            )
+          }
+          <div class="ficha-botones">
+            <AddControl nombre={p.nombre} grande />
+            <a class="btn btn-linea ficha-wa" href={waLink(consulta)} target="_blank" rel="noopener">
+              <Icon name="whatsapp" />
+              Consultar por WhatsApp
+            </a>
+          </div>
+          <noscript>
+            <p class="ficha-noscript">Para armar un pedido necesitás JavaScript. Igual podés consultarnos por WhatsApp.</p>
+          </noscript>
+        </div>
+
+        <ul class="ficha-servicios" role="list">
+          <li><Icon name="tienda" /><span><strong>Retiro en el local</strong> Te avisamos cuando esté listo.</span></li>
+          <li><Icon name="camion" /><span><strong>Envíos a domicilio</strong> Consultá si llegamos a tu zona.</span></li>
+          <li><Icon name="consulta" /><span><strong>¿Dudas?</strong> Te asesoramos antes de comprar.</span></li>
+        </ul>
+
+        <button type="button" class="ficha-compartir" data-compartir>
+          <Icon name="compartir" />
+          Compartir este producto
+        </button>
+      </div>
+    </article>
+
+    <section class="detalle" aria-labelledby="detalle-titulo">
+      <div class="detalle-desc">
+        <h2 class="etiqueta" id="detalle-titulo">Descripción</h2>
+        <p>{p.descripcion}</p>
+      </div>
+      {
+        p.specs.length > 0 && (
+          <div class="detalle-specs">
+            <h2 class="etiqueta">Ficha técnica</h2>
+            <dl>
+              {marca && (
+                <div>
+                  <dt>Marca</dt>
+                  <dd>{marca.nombre}</dd>
+                </div>
+              )}
+              {p.specs.map(([k, v]) => (
+                <div>
+                  <dt>{k}</dt>
+                  <dd>{v}</dd>
+                </div>
+              ))}
+              <div>
+                <dt>Código</dt>
+                <dd class="mono">{p.codigo}</dd>
+              </div>
+            </dl>
+          </div>
+        )
+      }
+    </section>
+  </div>
+
+  {
+    relacionados.length > 0 && (
+      <section class="relacionados" aria-labelledby="rel-titulo" data-carrusel>
+        <div class="contenedor rel-cabecera">
+          <div>
+            <p class="etiqueta">Módulo Nº {categoria.numero}</p>
+            <h2 class="titulo rel-titulo" id="rel-titulo">
+              Más de {categoria.nombre.toLowerCase()}
+            </h2>
+          </div>
+          <div class="flechas">
+            <button type="button" class="flecha-btn" data-prev>
+              <Icon name="chevron-izq" />
+              <span class="sr-only">Anteriores</span>
+            </button>
+            <button type="button" class="flecha-btn" data-next>
+              <Icon name="chevron-der" />
+              <span class="sr-only">Siguientes</span>
+            </button>
+          </div>
+        </div>
+        <ul class="pista" role="list" data-pista data-aparece>
+          {relacionados.map((r, i) => (
+            <li>
+              <ProductCard producto={r} i={i} />
+            </li>
+          ))}
+        </ul>
+      </section>
+    )
+  }
+</Base>
+
+<style>
+  .migas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding-block: 22px;
+    font-family: var(--mono);
+    font-size: 11.5px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--tinta-media);
+  }
+  .migas a {
+    text-decoration: none;
+  }
+  .migas a:hover {
+    color: var(--tinta);
+    text-decoration: underline;
+  }
+
+  .ficha {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    gap: clamp(28px, 5vw, 72px);
+    align-items: start;
+  }
+  .ficha-visual {
+    position: sticky;
+    top: calc(var(--cabecera-h, 120px) + 20px);
+  }
+  .ficha-imagen {
+    position: relative;
+    display: grid;
+    place-items: center;
+    aspect-ratio: 1;
+    border-radius: var(--r-md);
+    background-color: var(--papel);
+    background-image:
+      linear-gradient(rgb(22 32 27 / 0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgb(22 32 27 / 0.05) 1px, transparent 1px);
+    background-size: 24px 24px;
+    background-position: center;
+    overflow: hidden;
+  }
+  .ficha-imagen img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .ficha-picto {
+    width: 64%;
+    height: 64%;
+    color: var(--tinta);
+  }
+  :global(.js) .ficha-picto {
+    animation: entra-ficha 900ms var(--ease-rebote) both;
+  }
+  @keyframes entra-ficha {
+    from {
+      opacity: 0;
+      transform: scale(0.92) rotate(-6deg);
+    }
+  }
+  .ficha-codigo {
+    position: absolute;
+    top: 18px;
+    left: 18px;
+    padding: 6px 10px;
+    border-radius: var(--r-xs);
+    background: var(--hueso);
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.08em;
+  }
+  .ficha-etiqueta {
+    position: absolute;
+    top: 18px;
+    right: 18px;
+    padding: 6px 10px;
+    border-radius: var(--r-xs);
+    background: var(--musgo);
+    color: var(--hueso);
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  .ficha-regla {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 18px;
+    color: rgb(22 32 27 / 0.3);
+  }
+
+  .ficha-info {
+    display: grid;
+    gap: 18px;
+    padding-top: 6px;
+  }
+  .ficha-marca {
+    justify-self: start;
+    color: var(--tinta);
+    padding: 4px 0;
+    opacity: 0.9;
+    transition: opacity var(--t-micro) var(--ease-out);
+  }
+  .ficha-marca:hover {
+    opacity: 1;
+  }
+  .ficha-marca-texto {
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gris);
+  }
+  .ficha-titulo {
+    font-size: clamp(38px, 4.6vw, 64px);
+    font-stretch: 68%;
+    font-weight: 820;
+    line-height: 0.95;
+    letter-spacing: -0.005em;
+    color: var(--musgo-hondo);
+  }
+  .ficha-resumen {
+    font-family: var(--mono);
+    font-size: 13px;
+    letter-spacing: 0.04em;
+    color: var(--tinta-media);
+  }
+  .ficha-compra {
+    display: grid;
+    gap: 16px;
+    margin-top: 6px;
+    padding: 22px 0;
+    border-block: 1px solid var(--linea-fuerte);
+  }
+  .ficha-precio {
+    font-size: 40px;
+    font-stretch: 72%;
+    font-weight: 850;
+  }
+  .ficha-precio-consultar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--mono);
+    font-size: 12.5px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--tinta-media);
+  }
+  .ficha-precio-consultar .icono {
+    width: 18px;
+    height: 18px;
+    color: var(--musgo);
+  }
+  .ficha-botones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .ficha-botones :global(.agregar) {
+    flex: 1 1 220px;
+  }
+  .ficha-wa {
+    flex: 1 1 220px;
+    min-height: 54px;
+  }
+  .ficha-noscript {
+    font-size: 14px;
+    color: var(--tinta-media);
+  }
+  .ficha-servicios {
+    display: grid;
+    gap: 14px;
+    list-style: none;
+  }
+  .ficha-servicios li {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    font-size: 15px;
+    color: var(--tinta-media);
+  }
+  .ficha-servicios .icono {
+    width: 22px;
+    height: 22px;
+    color: var(--musgo);
+    margin-top: 1px;
+  }
+  .ficha-servicios strong {
+    display: block;
+    color: var(--tinta);
+    font-weight: 650;
+  }
+  .ficha-compartir {
+    justify-self: start;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 0;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--tinta-media);
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+    text-decoration-color: var(--linea-fuerte);
+  }
+  .ficha-compartir:hover {
+    color: var(--tinta);
+    text-decoration-color: currentColor;
+  }
+  .ficha-compartir .icono {
+    width: 18px;
+    height: 18px;
+  }
+
+  .detalle {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(28px, 5vw, 72px);
+    margin-top: clamp(48px, 6vw, 88px);
+    padding-top: 32px;
+    border-top: 1px solid var(--linea-fuerte);
+  }
+  .detalle .etiqueta {
+    margin-bottom: 16px;
+    color: var(--gris);
+  }
+  .detalle-desc p {
+    font-size: 18px;
+    line-height: 1.6;
+    max-width: 58ch;
+  }
+  .detalle-specs dl {
+    border-top: 1px solid var(--linea-fuerte);
+  }
+  .detalle-specs dl > div {
+    display: grid;
+    grid-template-columns: minmax(120px, 0.8fr) minmax(0, 1.2fr);
+    gap: 16px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--linea);
+  }
+  .detalle-specs dt {
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--tinta-media);
+    padding-top: 2px;
+  }
+  .detalle-specs dd {
+    font-weight: 550;
+  }
+
+  .relacionados {
+    margin-top: var(--seccion);
+  }
+  .rel-cabecera {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 28px;
+  }
+  .rel-cabecera .etiqueta {
+    margin-bottom: 14px;
+    color: var(--gris);
+  }
+  .rel-titulo {
+    font-size: clamp(34px, 4.4vw, 60px);
+  }
+
+  @media (max-width: 959px) {
+    .ficha,
+    .detalle {
+      grid-template-columns: 1fr;
+    }
+    .ficha-visual {
+      position: static;
+    }
+    .ficha-imagen {
+      aspect-ratio: 1 / 0.82;
+    }
+  }
+  @media (max-width: 719px) {
+    .migas {
+      padding-block: 14px;
+    }
+    .ficha {
+      gap: 22px;
+    }
+    .ficha-titulo {
+      font-size: clamp(34px, 10vw, 46px);
+    }
+    .ficha-codigo {
+      top: 12px;
+      left: 12px;
+    }
+    .ficha-etiqueta {
+      top: 12px;
+      right: 12px;
+    }
+    .detalle-desc p {
+      font-size: 16.5px;
+    }
+  }
+</style>

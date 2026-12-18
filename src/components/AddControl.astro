@@ -1,0 +1,142 @@
+---
+// Botón "Agregar" que se transforma en un selector de cantidad.
+// Funciona dentro de cualquier elemento con [data-producto] (lo maneja src/scripts/pedido.ts).
+import Icon from './Icon.astro';
+
+interface Props {
+  nombre: string;
+  grande?: boolean;
+}
+const { nombre, grande = false } = Astro.props;
+---
+
+<div class:list={['agregar', { 'agregar-grande': grande }]} data-agregar data-cantidad="0">
+  <button type="button" class="agregar-btn" data-accion="sumar">
+    <Icon name="mas" stroke={2.2} />
+    <span>{grande ? 'Agregar al pedido' : 'Agregar'}</span>
+    <span class="sr-only"> {nombre}</span>
+  </button>
+  <div class="agregar-stepper" role="group" aria-label={`Cantidad de ${nombre} en el pedido`}>
+    <button type="button" data-accion="restar">
+      <Icon name="menos" stroke={2.2} />
+      <span class="sr-only">Quitar uno</span>
+    </button>
+    <span class="agregar-n" data-n>0</span>
+    <button type="button" data-accion="sumar">
+      <Icon name="mas" stroke={2.2} />
+      <span class="sr-only">Sumar uno</span>
+    </button>
+  </div>
+</div>
+
+<style>
+  .agregar {
+    --h: 40px;
+    display: none;
+    flex: none;
+  }
+  :global(.js) .agregar {
+    display: block;
+  }
+  .agregar-grande {
+    --h: 54px;
+  }
+  .agregar-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    width: 100%;
+    height: var(--h);
+    padding: 0 14px 0 11px;
+    border-radius: var(--r-sm);
+    background: var(--tinta);
+    color: var(--hueso);
+    font-size: 13px;
+    font-weight: 700;
+    font-stretch: 85%;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    transition:
+      background-color var(--t-ui) var(--ease-out),
+      transform var(--t-micro) var(--ease-out);
+  }
+  .agregar-btn:hover {
+    background: var(--musgo);
+  }
+  .agregar-btn:active {
+    transform: scale(0.96);
+  }
+  .agregar-btn .icono {
+    width: 16px;
+    height: 16px;
+  }
+  .agregar-grande .agregar-btn {
+    padding: 0 24px 0 20px;
+    font-size: 15px;
+    background: var(--oro);
+    color: var(--tinta);
+  }
+  .agregar-grande .agregar-btn:hover {
+    background: var(--oro-claro);
+  }
+  .agregar-stepper {
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+    height: var(--h);
+    border-radius: var(--r-sm);
+    background: var(--musgo);
+    color: var(--hueso);
+    animation: aparece-stepper var(--t-ui) var(--ease-rebote);
+  }
+  .agregar:not([data-cantidad='0']) .agregar-btn {
+    display: none;
+  }
+  .agregar:not([data-cantidad='0']) .agregar-stepper {
+    display: flex;
+  }
+  .agregar-stepper button {
+    display: grid;
+    place-items: center;
+    width: var(--h);
+    height: var(--h);
+    border-radius: var(--r-sm);
+    transition: background-color var(--t-micro) var(--ease-out);
+  }
+  .agregar-stepper button:hover {
+    background: rgb(255 255 255 / 0.12);
+  }
+  .agregar-stepper button:active {
+    background: rgb(255 255 255 / 0.2);
+  }
+  .agregar-stepper .icono {
+    width: 16px;
+    height: 16px;
+  }
+  .agregar-n {
+    min-width: 2ch;
+    text-align: center;
+    font-family: var(--mono);
+    font-size: 15px;
+    font-weight: 600;
+  }
+  .agregar-grande .agregar-stepper {
+    min-width: 200px;
+  }
+  .agregar-grande .agregar-n {
+    font-size: 18px;
+  }
+  @keyframes aparece-stepper {
+    from {
+      transform: scale(0.85);
+      opacity: 0;
+    }
+  }
+  @media (min-width: 720px) {
+    .agregar:not(.agregar-grande) .agregar-stepper {
+      width: 116px;
+    }
+  }
+</style>

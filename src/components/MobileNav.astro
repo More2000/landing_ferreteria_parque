@@ -1,0 +1,113 @@
+---
+// Barra inferior tipo app (sólo en celular y tablet): los cinco módulos siempre a mano.
+import Icon, { type IconName } from './Icon.astro';
+import { categorias } from '../data/categorias';
+import { url } from '../lib/utils';
+
+interface Props {
+  actual?: string;
+}
+const { actual } = Astro.props;
+
+const items: { href: string; texto: string; icono: IconName; clave: string }[] = [
+  { href: url('/'), texto: 'Inicio', icono: 'inicio', clave: 'inicio' },
+  ...categorias.map((c) => ({
+    href: url(`/${c.slug}`),
+    texto: c.corto,
+    icono: c.icono as IconName,
+    clave: c.slug,
+  })),
+];
+---
+
+<nav class="tabbar" aria-label="Acceso rápido a los módulos">
+  <ul role="list">
+    {
+      items.map((it) => (
+        <li>
+          <a href={it.href} aria-current={actual === it.clave ? 'page' : undefined}>
+            <Icon name={it.icono} />
+            <span>{it.texto}</span>
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</nav>
+
+<style>
+  .tabbar {
+    display: none;
+  }
+  @media (max-width: 959px) {
+    .tabbar {
+      display: block;
+      position: fixed;
+      inset: auto 0 0 0;
+      z-index: 45;
+      height: var(--tabbar-h);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+      background: var(--musgo-hondo);
+      color: var(--hueso);
+      box-shadow: 0 -1px 0 rgb(0 0 0 / 0.2);
+      view-transition-name: tabbar;
+    }
+    ul {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      height: 64px;
+      list-style: none;
+    }
+    a {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      height: 100%;
+      color: rgb(245 241 232 / 0.62);
+      text-decoration: none;
+      -webkit-tap-highlight-color: transparent;
+      transition: color var(--t-ui) var(--ease-out);
+    }
+    a::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 50%;
+      width: 28px;
+      height: 3px;
+      margin-left: -14px;
+      border-radius: 0 0 3px 3px;
+      background: var(--oro);
+      transform: scaleX(0);
+      transition: transform var(--t-ui) var(--ease-out);
+    }
+    a[aria-current='page'] {
+      color: var(--hueso);
+    }
+    a[aria-current='page']::before {
+      transform: scaleX(1);
+    }
+    a[aria-current='page'] .icono {
+      color: var(--oro);
+    }
+    a:active .icono {
+      transform: scale(0.88);
+    }
+    .icono {
+      width: 23px;
+      height: 23px;
+      transition: transform var(--t-micro) var(--ease-out);
+    }
+    span {
+      font-size: 10.5px;
+      font-weight: 650;
+      font-stretch: 82%;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      line-height: 1;
+    }
+  }
+</style>

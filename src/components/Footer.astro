@@ -1,0 +1,249 @@
+---
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+import { categorias } from '../data/categorias';
+import { site } from '../data/site';
+import { url, waLink } from '../lib/utils';
+
+const anio = new Date().getFullYear();
+---
+
+<footer class="pie">
+  <div class="regla pie-regla" aria-hidden="true"></div>
+  <div class="contenedor pie-in">
+    <div class="pie-marca">
+      <Logo tono="claro" class="pie-logo" />
+      <p class="pie-texto">{site.descripcion}</p>
+      <a class="btn btn-oro pie-wa" href={waLink('¡Hola! Tengo una consulta.')} target="_blank" rel="noopener">
+        <Icon name="whatsapp" />
+        Escribinos por WhatsApp
+      </a>
+    </div>
+
+    <nav class="pie-col" aria-label="Módulos (pie de página)">
+      <p class="pie-titulo">Módulos</p>
+      <ul role="list">
+        <li><a href={url('/')}>Inicio</a></li>
+        {
+          categorias.map((c) => (
+            <li>
+              <a href={url(`/${c.slug}`)}>{c.nombre}</a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <nav class="pie-col" aria-label="Ayuda (pie de página)">
+      <p class="pie-titulo">Ayuda</p>
+      <ul role="list">
+        <li><a href={url('/#como-comprar')}>Cómo comprar</a></li>
+        <li><a href={url('/contacto')}>Contacto y consultas</a></li>
+        <li><a href={url('/contacto#preguntas')}>Preguntas frecuentes</a></li>
+        <li><a href={url('/buscar')}>Buscar productos</a></li>
+      </ul>
+    </nav>
+
+    <div class="pie-col">
+      <p class="pie-titulo">El local</p>
+      <ul role="list" class="pie-datos">
+        {
+          site.direccion && (
+            <li>
+              <Icon name="pin" />
+              <span>
+                {site.direccion}
+                {site.ciudad && <>, {site.ciudad}</>}
+              </span>
+            </li>
+          )
+        }
+        {
+          site.horarios.map((h) => (
+            <li>
+              <Icon name="reloj" />
+              <span>
+                <strong>{h.dias}</strong> {h.horas}
+              </span>
+            </li>
+          ))
+        }
+        {
+          site.telefono && (
+            <li>
+              <Icon name="telefono" />
+              <a href={`tel:${site.telefono.replace(/[^\d+]/g, '')}`}>{site.telefono}</a>
+            </li>
+          )
+        }
+        {
+          site.email && (
+            <li>
+              <Icon name="mail" />
+              <a href={`mailto:${site.email}`}>{site.email}</a>
+            </li>
+          )
+        }
+      </ul>
+      {
+        (site.instagram || site.facebook) && (
+          <div class="pie-redes">
+            {site.instagram && (
+              <a href={site.instagram} target="_blank" rel="noopener">
+                <Icon name="instagram" label="Instagram" />
+              </a>
+            )}
+            {site.facebook && (
+              <a href={site.facebook} target="_blank" rel="noopener">
+                <Icon name="facebook" label="Facebook" />
+              </a>
+            )}
+          </div>
+        )
+      }
+    </div>
+  </div>
+
+  <div class="contenedor pie-legal">
+    <p>© {anio} {site.nombre}</p>
+    <p>Precios y stock sujetos a confirmación al momento del pedido.</p>
+  </div>
+  <p class="pie-gigante" aria-hidden="true">Parque</p>
+</footer>
+
+<style>
+  .pie {
+    position: relative;
+    background: var(--musgo-noche);
+    color: rgb(245 241 232 / 0.8);
+    overflow: hidden;
+  }
+  .pie-regla {
+    color: rgb(218 165 32 / 0.55);
+  }
+  .pie-in {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) repeat(2, minmax(0, 0.8fr)) minmax(0, 1.2fr);
+    gap: clamp(32px, 4vw, 64px);
+    padding-block: clamp(48px, 6vw, 80px) 40px;
+  }
+  .pie-marca {
+    display: grid;
+    align-content: start;
+    justify-items: start;
+    gap: 20px;
+  }
+  .pie-logo {
+    --logo-h: 54px;
+  }
+  .pie-texto {
+    max-width: 38ch;
+  }
+  .pie-wa {
+    margin-top: 4px;
+  }
+  .pie-titulo {
+    margin-bottom: 16px;
+    font-family: var(--mono);
+    font-size: 11.5px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--oro);
+  }
+  .pie-col ul {
+    list-style: none;
+    display: grid;
+    gap: 10px;
+  }
+  .pie-col a {
+    text-decoration: none;
+    transition: color var(--t-micro) var(--ease-out);
+  }
+  .pie-col a:hover {
+    color: var(--hueso);
+    text-decoration: underline;
+  }
+  .pie-datos li {
+    display: flex;
+    gap: 10px;
+    line-height: 1.45;
+  }
+  .pie-datos .icono {
+    width: 18px;
+    height: 18px;
+    margin-top: 2px;
+    color: var(--oro);
+  }
+  .pie-datos strong {
+    display: block;
+    color: var(--hueso);
+    font-weight: 600;
+  }
+  .pie-redes {
+    display: flex;
+    gap: 8px;
+    margin-top: 18px;
+  }
+  .pie-redes a {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    border: 1px solid var(--linea-clara);
+    border-radius: 50%;
+    transition:
+      background-color var(--t-ui) var(--ease-out),
+      color var(--t-ui) var(--ease-out);
+  }
+  .pie-redes a:hover {
+    background: var(--oro);
+    color: var(--tinta);
+  }
+  .pie-redes .icono {
+    width: 19px;
+    height: 19px;
+  }
+  .pie-legal {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px 24px;
+    padding-block: 22px;
+    border-top: 1px solid var(--linea-clara);
+    font-family: var(--mono);
+    font-size: 11.5px;
+    letter-spacing: 0.04em;
+    color: rgb(245 241 232 / 0.55);
+  }
+  .pie-gigante {
+    margin-bottom: -0.2em;
+    font-size: clamp(120px, 27vw, 420px);
+    font-stretch: 62%;
+    font-weight: 900;
+    line-height: 0.8;
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: -0.01em;
+    color: transparent;
+    -webkit-text-stroke: 1px rgb(218 165 32 / 0.28);
+    user-select: none;
+    pointer-events: none;
+  }
+  :global(.con-pedido) .pie {
+    padding-bottom: 88px;
+  }
+  @media (max-width: 959px) {
+    .pie-in {
+      grid-template-columns: 1fr 1fr;
+    }
+    .pie-marca {
+      grid-column: 1 / -1;
+    }
+    .pie-col:last-child {
+      grid-column: 1 / -1;
+    }
+    :global(.con-pedido) .pie {
+      padding-bottom: 78px;
+    }
+  }
+</style>

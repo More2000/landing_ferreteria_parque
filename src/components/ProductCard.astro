@@ -1,0 +1,244 @@
+---
+import type { Producto } from '../data/productos';
+import { marcaPorSlug } from '../data/marcas';
+import { categoriaPorSlug } from '../data/categorias';
+import { formatPrecio, normalizar, url } from '../lib/utils';
+import Picto from './Picto.astro';
+import AddControl from './AddControl.astro';
+
+interface Props {
+  producto: Producto;
+  nivel?: 'h2' | 'h3';
+  class?: string;
+  i?: number;
+}
+
+const { producto: p, nivel = 'h3', class: cls, i = 0 } = Astro.props;
+const Titulo = nivel;
+const marca = p.marca ? marcaPorSlug[p.marca] : undefined;
+const categoria = categoriaPorSlug[p.categoria];
+const sub = categoria?.subcategorias.find((s) => s.slug === p.sub);
+const href = url(`/producto/${p.slug}`);
+
+const datos = JSON.stringify({
+  slug: p.slug,
+  codigo: p.codigo,
+  nombre: p.nombre,
+  marca: marca?.nombre ?? null,
+  picto: p.picto,
+  imagen: p.imagen ?? null,
+  precio: p.precio,
+});
+const texto = normalizar(
+  [p.nombre, marca?.nombre, p.codigo, p.resumen, categoria?.nombre, sub?.nombre].filter(Boolean).join(' ')
+);
+---
+
+<article
+  class:list={['producto', cls]}
+  data-producto={datos}
+  data-slug={p.slug}
+  data-categoria={p.categoria}
+  data-sub={p.sub}
+  data-marca={p.marca ?? ''}
+  data-nombre={normalizar(p.nombre)}
+  data-destacado={p.destacado ? '1' : '0'}
+  data-texto={texto}
+  data-aparece
+  style={`--i:${i % 4}`}
+>
+  <div class="producto-imagen">
+    {
+      p.imagen ? (
+        <img src={url(p.imagen)} alt="" loading="lazy" decoding="async" width="480" height="480" />
+      ) : (
+        <Picto name={p.picto} class="producto-picto" />
+      )
+    }
+    <span class="producto-codigo">{p.codigo}</span>
+    {p.etiqueta && <span class="producto-etiqueta">{p.etiqueta}</span>}
+  </div>
+  <div class="producto-cuerpo">
+    <p class="producto-marca">{marca?.nombre ?? sub?.nombre ?? categoria?.corto}</p>
+    <Titulo class="producto-nombre">
+      <a href={href}>{p.nombre}</a>
+    </Titulo>
+    <p class="producto-resumen">{p.resumen}</p>
+    <div class="producto-pie">
+      {
+        p.precio ? (
+          <p class="producto-precio">{formatPrecio(p.precio)}</p>
+        ) : (
+          <p class="producto-precio producto-precio-consultar">Consultar precio</p>
+        )
+      }
+      <AddControl nombre={p.nombre} />
+    </div>
+  </div>
+</article>
+
+<style>
+  .producto {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    background: #fbf8f2;
+    border: 1px solid var(--linea);
+    border-radius: var(--r-md);
+    transition:
+      border-color var(--t-ui) var(--ease-out),
+      box-shadow var(--t-panel) var(--ease-out),
+      transform var(--t-panel) var(--ease-out);
+  }
+  .producto:hover {
+    border-color: var(--linea-fuerte);
+    box-shadow: var(--sombra-1);
+  }
+  .producto-imagen {
+    position: relative;
+    aspect-ratio: 1 / 0.86;
+    display: grid;
+    place-items: center;
+    margin: 6px 6px 0;
+    border-radius: 5px;
+    background-color: var(--papel);
+    background-image:
+      linear-gradient(rgb(22 32 27 / 0.045) 1px, transparent 1px),
+      linear-gradient(90deg, rgb(22 32 27 / 0.045) 1px, transparent 1px);
+    background-size: 16px 16px;
+    background-position: center;
+    overflow: hidden;
+  }
+  .producto-imagen img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .producto-picto {
+    width: 62%;
+    height: 62%;
+    color: var(--tinta);
+    transition: transform var(--t-panel) var(--ease-out);
+  }
+  .producto:hover .producto-picto {
+    transform: scale(1.06) rotate(-3deg);
+  }
+  .producto-codigo {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    font-family: var(--mono);
+    font-size: 10.5px;
+    letter-spacing: 0.06em;
+    color: var(--gris);
+  }
+  .producto-etiqueta {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    padding: 4px 8px 3px;
+    border-radius: var(--r-xs);
+    background: var(--musgo);
+    color: var(--hueso);
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  .producto-cuerpo {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 14px 16px 16px;
+  }
+  .producto-marca {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gris);
+  }
+  .producto-nombre {
+    font-size: 17px;
+    font-weight: 650;
+    line-height: 1.22;
+    letter-spacing: -0.005em;
+    text-wrap: pretty;
+  }
+  .producto-nombre a {
+    text-decoration: none;
+  }
+  /* toda la tarjeta es clickeable */
+  .producto-nombre a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    border-radius: inherit;
+  }
+  .producto-nombre a:focus-visible {
+    outline: none;
+  }
+  .producto-nombre a:focus-visible::after {
+    outline: 2.5px solid var(--oro);
+    outline-offset: 2px;
+    border-radius: var(--r-md);
+  }
+  .producto-resumen {
+    font-size: 14px;
+    line-height: 1.45;
+    color: var(--tinta-media);
+  }
+  .producto-pie {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: auto;
+    padding-top: 12px;
+    border-top: 1px dashed var(--linea-fuerte);
+  }
+  .producto-precio {
+    font-size: 22px;
+    font-weight: 800;
+    font-stretch: 75%;
+  }
+  .producto-precio-consultar {
+    font-family: var(--mono);
+    font-size: 11.5px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--tinta-media);
+    line-height: 1.25;
+  }
+  .producto-pie :global(.agregar) {
+    position: relative;
+    z-index: 2;
+  }
+  @media (max-width: 719px) {
+    .producto-cuerpo {
+      padding: 12px 12px 12px;
+      gap: 5px;
+    }
+    .producto-nombre {
+      font-size: 15px;
+    }
+    .producto-resumen {
+      display: none;
+    }
+    .producto-pie {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 9px;
+      padding-top: 10px;
+    }
+    .producto-codigo {
+      top: 8px;
+      left: 8px;
+      font-size: 9.5px;
+    }
+  }
+</style>

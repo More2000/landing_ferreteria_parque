@@ -1,0 +1,110 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import Picto from '../components/Picto.astro';
+import { categorias } from '../data/categorias';
+import { url } from '../lib/utils';
+---
+
+<Base titulo="Página no encontrada">
+  <section class="contenedor error">
+    <div class="error-visual" aria-hidden="true">
+      <span class="num-contorno error-num">404</span>
+      <Picto name="tarugo" class="error-picto" stroke={1.2} />
+    </div>
+    <div class="error-texto">
+      <p class="etiqueta">Error 404</p>
+      <h1 class="titulo">Esta página se nos traspapeló.</h1>
+      <p class="bajada">Puede que el enlace esté mal escrito o que el producto ya no esté en la web. Probá desde acá:</p>
+      <form class="error-buscar" action={url('/buscar')} method="get" role="search">
+        <label class="sr-only" for="error-q">Buscar productos</label>
+        <input class="input" id="error-q" type="search" name="q" placeholder="¿Qué estás buscando?" />
+        <button class="btn btn-musgo" type="submit"><Icon name="buscar" /> Buscar</button>
+      </form>
+      <ul class="error-links" role="list">
+        <li><a class="link-flecha" href={url('/')}>Inicio <Icon name="flecha" /></a></li>
+        {
+          categorias.map((c) => (
+            <li>
+              <a class="link-flecha" href={url(`/${c.slug}`)}>
+                {c.corto} <Icon name="flecha" />
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .error {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(24px, 5vw, 80px);
+    padding-block: clamp(40px, 7vw, 110px) 0;
+  }
+  .error-visual {
+    position: relative;
+    display: grid;
+    place-items: center;
+    aspect-ratio: 1;
+  }
+  .error-num {
+    position: absolute;
+    font-size: clamp(140px, 22vw, 300px);
+    line-height: 1;
+    color: var(--musgo);
+    --trazo-ancho: 2px;
+    opacity: 0.45;
+  }
+  .error-picto {
+    position: relative;
+    width: 56%;
+    height: 56%;
+    color: var(--musgo);
+    animation: cae 1.2s var(--ease-rebote) both;
+  }
+  @keyframes cae {
+    from {
+      transform: translateY(-40px) rotate(-60deg);
+      opacity: 0;
+    }
+  }
+  .error-texto {
+    display: grid;
+    gap: 18px;
+  }
+  .error-texto .etiqueta {
+    color: var(--gris);
+  }
+  .error-texto .titulo {
+    color: var(--musgo-hondo);
+  }
+  .error-buscar {
+    display: flex;
+    gap: 10px;
+    margin-top: 8px;
+    max-width: 520px;
+  }
+  .error-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px 24px;
+    margin-top: 10px;
+    list-style: none;
+  }
+  @media (max-width: 719px) {
+    .error {
+      grid-template-columns: 1fr;
+    }
+    .error-visual {
+      max-width: 240px;
+      justify-self: center;
+    }
+    .error-buscar {
+      flex-direction: column;
+    }
+  }
+</style>

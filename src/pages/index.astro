@@ -1,0 +1,874 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import Picto from '../components/Picto.astro';
+import Pegboard from '../components/Pegboard.astro';
+import BrandMarquee from '../components/BrandMarquee.astro';
+import ProductCard from '../components/ProductCard.astro';
+import PoolCalculator from '../components/PoolCalculator.astro';
+import MapaIlustrado from '../components/MapaIlustrado.astro';
+import { categorias } from '../data/categorias';
+import { productos } from '../data/productos';
+import { site } from '../data/site';
+import { url, waLink } from '../lib/utils';
+
+const destacados = productos.filter((p) => p.destacado);
+const contar = (slug: string) => productos.filter((p) => p.categoria === slug).length;
+---
+
+<Base actual="inicio">
+  <!-- ── Portada ───────────────────────────────────────── -->
+  <section class="portada">
+    <div class="contenedor portada-in">
+      <div class="portada-texto">
+        <p class="etiqueta portada-etiqueta">
+          <span class="punto" aria-hidden="true"></span>
+          Ferretería · Piletas · Jardín · Insumos
+        </p>
+        <h1 class="display portada-titulo">
+          <span class="linea">Del tarugo</span>
+          <span class="linea">a la</span>
+          <span class="linea">
+            <span class="subrayado">
+              motosierra.
+              <svg viewBox="0 0 300 18" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M3 13C60 5 140 3 210 6c30 1 60 3 87 6"></path>
+              </svg>
+            </span>
+          </span>
+        </h1>
+        <p class="bajada portada-bajada">
+          Herramientas, productos para piletas, jardín e insumos de obra de las marcas que conocés. Armá tu pedido acá y
+          te lo confirmamos por WhatsApp: lo retirás en el local o te lo llevamos.
+        </p>
+        <div class="portada-acciones">
+          <a class="btn btn-oro" href="#modulos">
+            Recorrer la ferretería
+            <Icon name="flecha" class="icono-flecha" />
+          </a>
+          <a class="btn btn-linea" href={waLink('¡Hola! Tengo una consulta.')} target="_blank" rel="noopener">
+            <Icon name="whatsapp" />
+            Hacer una consulta
+          </a>
+        </div>
+        <ul class="portada-ticket" role="list">
+          <li><Icon name="tienda" /> Retiro en el local</li>
+          <li><Icon name="camion" /> Envíos a domicilio</li>
+          <li><Icon name="consulta" /> Asesoramiento de mostrador</li>
+        </ul>
+      </div>
+      <div class="portada-visual">
+        <Pegboard />
+        <div class="sello" aria-hidden="true">
+          <svg class="sello-texto" viewBox="0 0 120 120">
+            <defs>
+              <path id="sello-circulo" d="M60 60m-45 0a45 45 0 1 1 90 0a45 45 0 1 1-90 0"></path>
+            </defs>
+            <text>
+              <textPath href="#sello-circulo">FERRETERÍA PARQUE · ARMÁ TU PEDIDO · </textPath>
+            </text>
+          </svg>
+          <Icon name="pedido" class="sello-icono" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <BrandMarquee />
+
+  <!-- ── Módulos ───────────────────────────────────────── -->
+  <section class="seccion" id="modulos" aria-labelledby="modulos-titulo">
+    <div class="contenedor">
+      <header class="cabecera-seccion cabecera-fila">
+        <div>
+          <p class="etiqueta">Catálogo · 4 módulos</p>
+          <h2 class="titulo" id="modulos-titulo">Recorré la ferretería</h2>
+        </div>
+        <p class="bajada">
+          Cada módulo tiene sus rubros. Si algo no está en la web, preguntanos: en el local hay mucho más.
+        </p>
+      </header>
+      <ul class="mods" role="list">
+        {
+          categorias.map((c, i) => (
+            <li data-aparece style={`--i:${i}`}>
+              <a class={`mod tono-${c.tono}`} href={url(`/${c.slug}`)}>
+                <span class="mod-arriba">
+                  <span class="mod-num">Nº {c.numero}</span>
+                  <span class="mod-cant">{contar(c.slug)} productos</span>
+                </span>
+                <Picto name={c.picto} class="mod-picto" stroke={1.25} />
+                <span class="mod-nombre">{c.nombre}</span>
+                <span class="mod-bajada">{c.bajada}</span>
+                <span class="mod-subs">
+                  {c.subcategorias.map((s) => (
+                    <span>{s.nombre}</span>
+                  ))}
+                </span>
+                <span class="mod-ir">
+                  <span>Entrar</span>
+                  <Icon name="flecha" />
+                </span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <!-- ── Destacados ────────────────────────────────────── -->
+  <section class="destacados" aria-labelledby="destacados-titulo" data-carrusel>
+    <div class="contenedor">
+      <header class="cabecera-seccion cabecera-fila">
+        <div>
+          <p class="etiqueta">Selección del mostrador</p>
+          <h2 class="titulo" id="destacados-titulo">Lo que no puede faltar</h2>
+        </div>
+        <div class="flechas">
+          <button type="button" class="flecha-btn" data-prev>
+            <Icon name="chevron-izq" />
+            <span class="sr-only">Anteriores</span>
+          </button>
+          <button type="button" class="flecha-btn" data-next>
+            <Icon name="chevron-der" />
+            <span class="sr-only">Siguientes</span>
+          </button>
+        </div>
+      </header>
+    </div>
+    <ul class="pista" role="list" data-pista data-aparece>
+      {
+        destacados.map((p, i) => (
+          <li>
+            <ProductCard producto={p} i={i} />
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <!-- ── Temporada de pileta ───────────────────────────── -->
+  <section class="temporada" aria-labelledby="temporada-titulo">
+    <div class="olas" aria-hidden="true">
+      <svg viewBox="0 0 1440 60" preserveAspectRatio="none">
+        <path d="M0 30c120-22 240-22 360 0s240 22 360 0 240-22 360 0 240 22 360 0v30H0z"></path>
+      </svg>
+    </div>
+    <div class="contenedor temporada-in">
+      <div class="temporada-texto">
+        <p class="etiqueta">Temporada de verano</p>
+        <h2 class="titulo" id="temporada-titulo">Pileta lista, verano tranquilo.</h2>
+        <p class="bajada">
+          Cloro, pastillas, alguicidas, clarificadores y todo para limpiarla. Calculá los litros de tu pileta y mandanos el
+          dato: te decimos qué usar y cuánto.
+        </p>
+        <div class="temporada-pictos" aria-hidden="true">
+          <Picto name="balde" stroke={1.3} />
+          <Picto name="pastillas" stroke={1.3} />
+          <Picto name="sacahojas" stroke={1.3} />
+          <Picto name="kit" stroke={1.3} />
+        </div>
+        <a class="btn btn-musgo" href={url('/piletas-y-mantenimiento')}>
+          Ver piletas y mantenimiento
+          <Icon name="flecha" class="icono-flecha" />
+        </a>
+      </div>
+      <div data-aparece>
+        <PoolCalculator />
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Cómo comprar ──────────────────────────────────── -->
+  <section class="seccion pasos" id="como-comprar" aria-labelledby="pasos-titulo">
+    <div class="contenedor">
+      <header class="cabecera-seccion">
+        <p class="etiqueta">Sin vueltas</p>
+        <h2 class="titulo" id="pasos-titulo">Cómo comprar</h2>
+      </header>
+      <div class="regla pasos-regla" aria-hidden="true"></div>
+      <ol class="pasos-lista" role="list">
+        <li data-aparece style="--i:0">
+          <span class="num-contorno paso-num" aria-hidden="true">01</span>
+          <h3 class="subtitulo">Elegí</h3>
+          <p>Recorré los módulos y tocá “Agregar” en lo que necesitás. ¿No lo encontrás? Consultanos igual.</p>
+        </li>
+        <li data-aparece style="--i:1">
+          <span class="num-contorno paso-num" aria-hidden="true">02</span>
+          <h3 class="subtitulo">Enviá</h3>
+          <p>Mandanos el pedido por WhatsApp con un toque. Te confirmamos precio, stock y alternativas.</p>
+        </li>
+        <li data-aparece style="--i:2">
+          <span class="num-contorno paso-num" aria-hidden="true">03</span>
+          <h3 class="subtitulo">Retirá o recibí</h3>
+          <p>Pasá a buscarlo por el local o coordinamos el envío a tu casa u obra.</p>
+        </li>
+      </ol>
+      <div class="pasos-cta">
+        <button type="button" class="btn btn-musgo" data-abrir-pedido>
+          <Icon name="pedido" />
+          Ver mi pedido
+        </button>
+        <a class="link-flecha" href={url('/contacto#preguntas')}>Preguntas frecuentes <Icon name="flecha" /></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Visita ────────────────────────────────────────── -->
+  <section class="visita sin-aire" aria-labelledby="visita-titulo">
+    <div class="contenedor visita-in">
+      <div class="visita-texto">
+        <p class="etiqueta">Visitanos</p>
+        <h2 class="titulo" id="visita-titulo">Pasá por el mostrador</h2>
+        <p class="bajada">Traé la pieza, la foto o la medida: te ayudamos a encontrar lo que buscás.</p>
+        <dl class="visita-datos">
+          <div>
+            <dt><Icon name="pin" /> Dirección</dt>
+            <dd>
+              {site.direccion}
+              {site.ciudad && <>, {site.ciudad}</>}
+            </dd>
+          </div>
+          <div>
+            <dt><Icon name="reloj" /> Horarios</dt>
+            <dd>
+              {
+                site.horarios.map((h) => (
+                  <span class="horario">
+                    <strong>{h.dias}</strong> {h.horas}
+                  </span>
+                ))
+              }
+            </dd>
+          </div>
+          <div>
+            <dt><Icon name="whatsapp" /> WhatsApp</dt>
+            <dd>
+              <a href={waLink('¡Hola! Tengo una consulta.')} target="_blank" rel="noopener">{site.whatsappVisible}</a>
+            </dd>
+          </div>
+        </dl>
+        <div class="visita-acciones">
+          <a class="btn btn-oro" href={waLink('¡Hola! Tengo una consulta.')} target="_blank" rel="noopener">
+            <Icon name="whatsapp" />
+            Escribinos
+          </a>
+          {
+            site.mapaLink && (
+              <a class="btn btn-linea-clara" href={site.mapaLink} target="_blank" rel="noopener">
+                <Icon name="pin" />
+                Cómo llegar
+              </a>
+            )
+          }
+          <a class="btn btn-linea-clara" href={url('/contacto')}>
+            Contacto y consultas
+            <Icon name="flecha" class="icono-flecha" />
+          </a>
+        </div>
+      </div>
+      <div class="visita-mapa" data-aparece>
+        {
+          site.mapaEmbed ? (
+            <iframe
+              src={site.mapaEmbed}
+              title={`Mapa: ${site.nombre}`}
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+            />
+          ) : (
+            <MapaIlustrado />
+          )
+        }
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  /* ── Portada ── */
+  .portada {
+    padding-block: clamp(28px, 5vw, 72px) clamp(40px, 6vw, 88px);
+    overflow: hidden;
+  }
+  .portada-in {
+    display: grid;
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+    align-items: center;
+    gap: clamp(32px, 5vw, 80px);
+  }
+  .portada-etiqueta {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--tinta-media);
+    margin-bottom: clamp(18px, 2.4vw, 28px);
+  }
+  .punto {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--oro);
+    box-shadow: 0 0 0 4px rgb(218 165 32 / 0.25);
+  }
+  .portada-titulo {
+    font-size: clamp(64px, 8.7vw, 128px);
+    color: var(--musgo);
+  }
+  .portada-titulo .linea {
+    display: block;
+  }
+  :global(.js) .portada-titulo .linea {
+    animation: sube-linea var(--t-reveal) var(--ease-out) both;
+  }
+  :global(.js) .portada-titulo .linea:nth-child(2) {
+    animation-delay: 90ms;
+  }
+  :global(.js) .portada-titulo .linea:nth-child(3) {
+    animation-delay: 180ms;
+  }
+  @keyframes sube-linea {
+    from {
+      opacity: 0;
+      transform: translateY(0.3em);
+    }
+  }
+  .subrayado {
+    position: relative;
+    display: inline-block;
+    color: var(--tinta);
+  }
+  .subrayado svg {
+    position: absolute;
+    left: 0;
+    right: 0.2em;
+    bottom: -0.06em;
+    width: calc(100% - 0.25em);
+    height: 0.16em;
+    overflow: visible;
+  }
+  .subrayado path {
+    fill: none;
+    stroke: var(--oro);
+    stroke-width: 7;
+    stroke-linecap: round;
+    stroke-dasharray: 320;
+    stroke-dashoffset: 0;
+  }
+  :global(.js) .subrayado path {
+    animation: traza 1s 650ms var(--ease-in-out) both;
+  }
+  @keyframes traza {
+    from {
+      stroke-dashoffset: 320;
+    }
+  }
+  .portada-bajada {
+    margin-top: clamp(20px, 2.6vw, 32px);
+  }
+  .portada-acciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 28px;
+  }
+  .portada-ticket {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 22px;
+    margin-top: 32px;
+    padding-top: 18px;
+    border-top: 1px dashed var(--linea-fuerte);
+    list-style: none;
+    font-family: var(--mono);
+    font-size: 11.5px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--tinta-media);
+  }
+  .portada-ticket li {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .portada-ticket .icono {
+    width: 18px;
+    height: 18px;
+    color: var(--musgo);
+  }
+  .portada-visual {
+    position: relative;
+  }
+  .sello {
+    position: absolute;
+    left: -34px;
+    bottom: -30px;
+    display: grid;
+    place-items: center;
+    width: 118px;
+    height: 118px;
+    border-radius: 50%;
+    background: var(--oro);
+    color: var(--tinta);
+    box-shadow: 0 14px 30px -14px rgb(0 0 0 / 0.55);
+  }
+  .sello-texto {
+    position: absolute;
+    inset: 0;
+    animation: gira 22s linear infinite;
+  }
+  .sello text {
+    font-family: var(--mono);
+    font-size: 10.4px;
+    letter-spacing: 0.18em;
+    fill: currentColor;
+  }
+  .sello-icono {
+    width: 30px;
+    height: 30px;
+  }
+  @keyframes gira {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  /* ── Encabezados en fila ── */
+  .cabecera-fila {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 20px 48px;
+    flex-wrap: wrap;
+  }
+  .cabecera-fila > div:not(.flechas) {
+    display: grid;
+    gap: 18px;
+  }
+  .cabecera-fila .bajada {
+    max-width: 42ch;
+  }
+
+  /* ── Módulos ── */
+  .mods {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(12px, 1.4vw, 18px);
+    list-style: none;
+  }
+  .mods li {
+    display: flex;
+  }
+  .mod {
+    position: relative;
+    flex: 1;
+    display: grid;
+    grid-template-rows: auto 1fr auto auto auto auto;
+    gap: 10px;
+    min-height: 500px;
+    padding: 22px 22px 20px;
+    border-radius: var(--r-md);
+    text-decoration: none;
+    overflow: hidden;
+    isolation: isolate;
+    transition:
+      transform var(--t-panel) var(--ease-out),
+      box-shadow var(--t-panel) var(--ease-out);
+  }
+  .mod::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-image:
+      linear-gradient(currentColor 1px, transparent 1px),
+      linear-gradient(90deg, currentColor 1px, transparent 1px);
+    background-size: 22px 22px;
+    opacity: 0.06;
+  }
+  .mod:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--sombra-2);
+  }
+  .mod.tono-papel {
+    box-shadow: inset 0 0 0 1px var(--linea);
+  }
+  .mod.tono-papel:hover {
+    box-shadow:
+      inset 0 0 0 1px var(--linea),
+      var(--sombra-2);
+  }
+  .mod-arriba {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font-family: var(--mono);
+    font-size: 11.5px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  .mod-num {
+    font-weight: 600;
+  }
+  .mod-cant {
+    opacity: 0.7;
+  }
+  .mod-picto {
+    width: 74%;
+    max-width: 230px;
+    height: auto;
+    aspect-ratio: 1;
+    align-self: center;
+    justify-self: center;
+    transition: transform 700ms var(--ease-rebote);
+  }
+  .mod:hover .mod-picto {
+    transform: rotate(-7deg) scale(1.05);
+  }
+  .mod-nombre {
+    font-size: clamp(30px, 2.8vw, 40px);
+    font-stretch: 64%;
+    font-weight: 850;
+    text-transform: uppercase;
+    line-height: 0.92;
+  }
+  .mod-bajada {
+    font-size: 15px;
+    opacity: 0.85;
+  }
+  .mod-subs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .mod-subs span {
+    padding: 4px 8px;
+    border: 1px solid currentColor;
+    border-radius: 99px;
+    font-family: var(--mono);
+    font-size: 10.5px;
+    letter-spacing: 0.04em;
+    opacity: 0.75;
+  }
+  .mod-ir {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 8px;
+    padding-top: 14px;
+    border-top: 1px solid currentColor;
+    font-size: 14px;
+    font-weight: 750;
+    font-stretch: 85%;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .mod-ir .icono {
+    transition: transform var(--t-ui) var(--ease-out);
+  }
+  .mod:hover .mod-ir .icono {
+    transform: translateX(6px);
+  }
+
+  /* ── Destacados ── */
+  .destacados {
+    padding-bottom: var(--seccion);
+  }
+
+  /* ── Temporada ── */
+  .temporada {
+    position: relative;
+    margin-top: 34px;
+    padding-block: clamp(64px, 8vw, 116px);
+    background: var(--musgo-suave);
+  }
+  .olas {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: -33px;
+    height: 34px;
+    overflow: hidden;
+  }
+  .olas svg {
+    width: 200%;
+    height: 100%;
+    fill: var(--musgo-suave);
+    animation: olas 16s linear infinite;
+  }
+  @keyframes olas {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+  .temporada::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    background: repeating-radial-gradient(
+      circle at 100% 120%,
+      transparent 0 34px,
+      rgb(45 74 61 / 0.06) 35px 36px
+    );
+    pointer-events: none;
+  }
+  .temporada-in {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 440px);
+    align-items: center;
+    gap: clamp(36px, 6vw, 96px);
+  }
+  .temporada-texto {
+    display: grid;
+    justify-items: start;
+    gap: 20px;
+  }
+  .temporada-texto .etiqueta {
+    color: var(--musgo);
+  }
+  .temporada-texto .titulo {
+    color: var(--musgo-hondo);
+  }
+  .temporada-pictos {
+    display: flex;
+    gap: 12px;
+    margin-block: 4px 8px;
+    color: var(--musgo-hondo);
+    --picto-fondo: var(--hueso);
+  }
+  .temporada-pictos .picto {
+    width: 72px;
+    height: 72px;
+    padding: 12px;
+    border-radius: 50%;
+    background: var(--hueso);
+    box-shadow: 0 8px 18px -12px rgb(28 48 39 / 0.6);
+  }
+
+  /* ── Pasos ── */
+  .pasos-regla {
+    margin-bottom: 28px;
+  }
+  .pasos-lista {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(24px, 4vw, 64px);
+    list-style: none;
+  }
+  .pasos-lista li {
+    position: relative;
+    display: grid;
+    align-content: start;
+    gap: 12px;
+  }
+  .pasos-lista li::before {
+    content: '';
+    position: absolute;
+    top: -36px;
+    left: 0;
+    width: 3px;
+    height: 22px;
+    background: var(--oro);
+  }
+  .paso-num {
+    font-size: clamp(72px, 8vw, 112px);
+    line-height: 0.8;
+    color: var(--musgo);
+    --trazo-ancho: 2px;
+  }
+  .pasos-lista p {
+    color: var(--tinta-media);
+    max-width: 36ch;
+  }
+  .pasos-cta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 18px 28px;
+    margin-top: clamp(36px, 4vw, 56px);
+  }
+
+  /* ── Visita ── */
+  .visita {
+    background: var(--musgo-hondo);
+    color: var(--hueso);
+    padding-block: var(--seccion);
+  }
+  .visita-in {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+    align-items: center;
+    gap: clamp(36px, 6vw, 96px);
+  }
+  .visita-texto {
+    display: grid;
+    gap: 20px;
+  }
+  .visita-texto .etiqueta {
+    color: var(--oro);
+  }
+  .visita-texto .bajada {
+    color: rgb(245 241 232 / 0.78);
+  }
+  .visita-datos {
+    display: grid;
+    gap: 0;
+    margin-top: 8px;
+    border-top: 1px solid var(--linea-clara);
+  }
+  .visita-datos > div {
+    display: grid;
+    grid-template-columns: 150px minmax(0, 1fr);
+    gap: 16px;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--linea-clara);
+  }
+  .visita-datos dt {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    align-self: start;
+    font-family: var(--mono);
+    font-size: 11.5px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgb(245 241 232 / 0.7);
+  }
+  .visita-datos dt .icono {
+    width: 18px;
+    height: 18px;
+    color: var(--oro);
+  }
+  .visita-datos dd {
+    font-weight: 550;
+  }
+  .visita-datos a {
+    text-decoration-color: var(--oro);
+  }
+  .horario {
+    display: block;
+  }
+  .horario strong {
+    font-weight: 700;
+  }
+  .visita-acciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 8px;
+  }
+  .visita-mapa {
+    aspect-ratio: 600 / 440;
+    border-radius: var(--r-md);
+    overflow: hidden;
+    box-shadow: 0 30px 60px -30px rgb(0 0 0 / 0.7);
+    border: 1px solid var(--linea-clara);
+  }
+  .visita-mapa iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+
+  /* ── Responsive ── */
+  @media (max-width: 1099px) {
+    .mods {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .mod {
+      min-height: 420px;
+    }
+  }
+  @media (max-width: 959px) {
+    .portada-in {
+      grid-template-columns: 1fr;
+    }
+    .portada-visual {
+      max-width: 560px;
+      width: 100%;
+      justify-self: center;
+    }
+    .temporada-in,
+    .visita-in {
+      grid-template-columns: 1fr;
+    }
+    .sello {
+      left: auto;
+      right: -10px;
+      bottom: -34px;
+      width: 96px;
+      height: 96px;
+    }
+  }
+  @media (max-width: 719px) {
+    .portada-titulo {
+      font-size: clamp(54px, 16.6vw, 92px);
+    }
+    .sello {
+      display: none;
+    }
+    .portada-acciones .btn {
+      flex: 1 1 100%;
+    }
+    .portada-ticket {
+      gap: 10px 16px;
+      font-size: 10.5px;
+    }
+    .mods {
+      gap: 10px;
+    }
+    .mod {
+      min-height: 0;
+      grid-template-rows: auto auto 1fr;
+      gap: 8px;
+      padding: 14px 14px 16px;
+    }
+    .mod-picto {
+      width: 62%;
+      margin-block: 2px 4px;
+    }
+    .mod-nombre {
+      align-self: end;
+      font-size: 21px;
+    }
+    .mod-bajada,
+    .mod-subs,
+    .mod-ir,
+    .mod-cant {
+      display: none;
+    }
+    .temporada-pictos .picto {
+      width: 58px;
+      height: 58px;
+      padding: 10px;
+    }
+    .pasos-lista {
+      grid-template-columns: 1fr;
+      gap: 40px;
+    }
+    .pasos-lista li {
+      grid-template-columns: auto 1fr;
+      column-gap: 18px;
+      align-items: start;
+    }
+    .pasos-lista li::before {
+      display: none;
+    }
+    .paso-num {
+      grid-row: span 2;
+      font-size: 64px;
+    }
+    .visita-datos > div {
+      grid-template-columns: 1fr;
+      gap: 6px;
+    }
+    .visita-acciones .btn {
+      flex: 1 1 100%;
+    }
+  }
+</style>

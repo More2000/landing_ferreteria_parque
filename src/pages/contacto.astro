@@ -1,0 +1,478 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import MapaIlustrado from '../components/MapaIlustrado.astro';
+import { site, preguntas } from '../data/site';
+import { waLink } from '../lib/utils';
+
+const numeroWa = site.whatsapp.replace(/\D/g, '');
+---
+
+<Base titulo="Contacto y consultas" descripcion={`Consultas, presupuestos y pedidos en ${site.nombre}. Escribinos por WhatsApp o dejanos tu consulta.`} actual="contacto">
+  <section class="contenedor contacto-cabecera">
+    <p class="etiqueta">Contacto y consultas</p>
+    <h1 class="display contacto-titulo"><span class="signo">¿</span>En qué te<br />damos una mano?</h1>
+    <p class="bajada">
+      Precios, stock, presupuestos para obra o esa pieza que no sabés cómo se llama. Escribinos y te respondemos en el horario
+      del local.
+    </p>
+  </section>
+
+  <section class="contenedor contacto-grilla">
+    <div class="canales">
+      <a class="canal canal-wa" href={waLink('¡Hola! Tengo una consulta.')} target="_blank" rel="noopener">
+        <span class="canal-icono"><Icon name="whatsapp" /></span>
+        <span class="canal-cuerpo">
+          <span class="canal-rotulo">WhatsApp · la vía más rápida</span>
+          <span class="canal-valor">{site.whatsappVisible}</span>
+        </span>
+        <Icon name="flecha-diag" class="canal-flecha" />
+      </a>
+      {
+        site.telefono && (
+          <a class="canal" href={`tel:${site.telefono.replace(/[^\d+]/g, '')}`}>
+            <span class="canal-icono">
+              <Icon name="telefono" />
+            </span>
+            <span class="canal-cuerpo">
+              <span class="canal-rotulo">Teléfono</span>
+              <span class="canal-valor">{site.telefono}</span>
+            </span>
+            <Icon name="flecha-diag" class="canal-flecha" />
+          </a>
+        )
+      }
+      {
+        site.email && (
+          <a class="canal" href={`mailto:${site.email}`}>
+            <span class="canal-icono">
+              <Icon name="mail" />
+            </span>
+            <span class="canal-cuerpo">
+              <span class="canal-rotulo">Correo</span>
+              <span class="canal-valor">{site.email}</span>
+            </span>
+            <Icon name="flecha-diag" class="canal-flecha" />
+          </a>
+        )
+      }
+      <div class="canal canal-local">
+        <span class="canal-icono"><Icon name="pin" /></span>
+        <span class="canal-cuerpo">
+          <span class="canal-rotulo">El local</span>
+          <span class="canal-valor">
+            {site.direccion}
+            {site.ciudad && <>, {site.ciudad}</>}
+          </span>
+          <span class="canal-horarios">
+            {
+              site.horarios.map((h) => (
+                <span>
+                  <strong>{h.dias}</strong> {h.horas}
+                </span>
+              ))
+            }
+          </span>
+          {
+            site.mapaLink && (
+              <a class="link-flecha canal-mapa" href={site.mapaLink} target="_blank" rel="noopener">
+                Cómo llegar <Icon name="flecha" />
+              </a>
+            )
+          }
+        </span>
+        <div class="canal-mapa-caja">
+          {
+            site.mapaEmbed ? (
+              <iframe src={site.mapaEmbed} title={`Mapa: ${site.nombre}`} loading="lazy" referrerpolicy="no-referrer-when-downgrade" />
+            ) : (
+              <MapaIlustrado />
+            )
+          }
+        </div>
+      </div>
+      {
+        (site.instagram || site.facebook) && (
+          <div class="redes">
+            {site.instagram && (
+              <a class="btn btn-linea btn-chico" href={site.instagram} target="_blank" rel="noopener">
+                <Icon name="instagram" /> Instagram
+              </a>
+            )}
+            {site.facebook && (
+              <a class="btn btn-linea btn-chico" href={site.facebook} target="_blank" rel="noopener">
+                <Icon name="facebook" /> Facebook
+              </a>
+            )}
+          </div>
+        )
+      }
+    </div>
+
+    <form class="consulta" action={`https://wa.me/${numeroWa}`} method="get" target="_blank" data-consulta>
+      <div class="consulta-cabeza">
+        <h2 class="consulta-titulo">Dejanos tu consulta</h2>
+        <p>La armamos y se abre WhatsApp con el mensaje listo para enviar.</p>
+      </div>
+      <div class="campo">
+        <label for="c-nombre">Tu nombre</label>
+        <input class="input" id="c-nombre" data-c="nombre" autocomplete="name" placeholder="Nombre y apellido" />
+      </div>
+      <div class="campo">
+        <label for="c-tema">¿Sobre qué es?</label>
+        <select class="input" id="c-tema" data-c="tema">
+          <option>Consulta por un producto</option>
+          <option>Presupuesto para obra</option>
+          <option>Piletas y mantenimiento</option>
+          <option>Envíos a domicilio</option>
+          <option>Otra consulta</option>
+        </select>
+      </div>
+      <div class="campo">
+        <label for="c-mensaje">Tu consulta</label>
+        <textarea
+          class="input"
+          id="c-mensaje"
+          name="text"
+          data-c="mensaje"
+          rows="5"
+          required
+          placeholder="Ej.: ¿Tienen mechas de 8 mm para hormigón? Necesito 3."></textarea>
+      </div>
+      <button type="submit" class="btn btn-oro btn-bloque">
+        <Icon name="whatsapp" />
+        Enviar consulta por WhatsApp
+      </button>
+      <p class="consulta-nota">
+        <Icon name="info" />
+        Si querés, mandanos también una foto de la pieza o del lugar: ayuda mucho.
+      </p>
+    </form>
+  </section>
+
+  <section class="contenedor preguntas" id="preguntas" aria-labelledby="preguntas-titulo">
+    <header class="preguntas-cabeza">
+      <p class="etiqueta">Antes de escribir</p>
+      <h2 class="titulo" id="preguntas-titulo">Preguntas frecuentes</h2>
+    </header>
+    <div class="preguntas-lista">
+      {
+        preguntas.map((p, i) => (
+          <details name="faq" open={i === 0}>
+            <summary>
+              <span class="mono">{String(i + 1).padStart(2, '0')}</span>
+              {p.q}
+              <Icon name="mas" class="faq-icono" />
+            </summary>
+            <p>{p.a}</p>
+          </details>
+        ))
+      }
+    </div>
+  </section>
+
+</Base>
+
+<script>
+  import { waLink } from '../lib/utils';
+
+  const form = document.querySelector<HTMLFormElement>('[data-consulta]');
+  form?.addEventListener('submit', (ev) => {
+    ev.preventDefault();
+    const val = (k: string) =>
+      (form.querySelector<HTMLInputElement>(`[data-c="${k}"]`)?.value ?? '').trim();
+    const mensaje = val('mensaje');
+    if (!mensaje) {
+      form.querySelector<HTMLTextAreaElement>('[data-c="mensaje"]')?.focus();
+      return;
+    }
+    const nombre = val('nombre');
+    const texto = [`¡Hola!${nombre ? ` Soy ${nombre}.` : ''}`, `Tema: ${val('tema')}`, '', mensaje].join('\n');
+    window.open(waLink(texto), '_blank', 'noopener');
+  });
+</script>
+
+<style>
+  .contacto-cabecera {
+    display: grid;
+    gap: 20px;
+    padding-block: clamp(32px, 5vw, 72px) clamp(32px, 4vw, 56px);
+  }
+  .contacto-cabecera .etiqueta {
+    color: var(--gris);
+  }
+  .contacto-titulo {
+    font-size: clamp(54px, 8.5vw, 124px);
+    color: var(--musgo);
+  }
+  /* el signo de apertura, a la altura de las mayúsculas */
+  .signo {
+    display: inline-block;
+    transform: translateY(-0.24em);
+    margin-right: 0.02em;
+  }
+
+  .contacto-grilla {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(24px, 4vw, 56px);
+    align-items: start;
+  }
+  .canales {
+    display: grid;
+    gap: 12px;
+  }
+  .canal {
+    position: relative;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 18px;
+    padding: 20px 22px;
+    border: 1px solid var(--linea-fuerte);
+    border-radius: var(--r-md);
+    background: #fbf8f2;
+    text-decoration: none;
+    transition:
+      border-color var(--t-ui) var(--ease-out),
+      transform var(--t-panel) var(--ease-out),
+      box-shadow var(--t-panel) var(--ease-out);
+  }
+  a.canal:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--sombra-1);
+    border-color: var(--tinta);
+  }
+  .canal-icono {
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: var(--papel);
+    color: var(--musgo);
+  }
+  .canal-icono .icono {
+    width: 24px;
+    height: 24px;
+  }
+  .canal-cuerpo {
+    display: grid;
+    gap: 4px;
+  }
+  .canal-rotulo {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gris);
+  }
+  .canal-valor {
+    font-size: 21px;
+    font-weight: 700;
+    font-stretch: 85%;
+    line-height: 1.2;
+  }
+  .canal-flecha {
+    width: 22px;
+    height: 22px;
+    transition: transform var(--t-ui) var(--ease-out);
+  }
+  a.canal:hover .canal-flecha {
+    transform: translate(3px, -3px);
+  }
+  .canal-wa {
+    background: var(--musgo);
+    border-color: var(--musgo);
+    color: var(--hueso);
+    padding-block: 28px;
+  }
+  .canal-wa .canal-icono {
+    background: var(--oro);
+    color: var(--tinta);
+  }
+  .canal-wa .canal-rotulo {
+    color: rgb(245 241 232 / 0.72);
+  }
+  .canal-wa .canal-valor {
+    font-size: clamp(24px, 2.4vw, 30px);
+  }
+  a.canal-wa:hover {
+    border-color: var(--musgo-hondo);
+    background: var(--musgo-hondo);
+  }
+  .canal-local {
+    align-items: start;
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+  .canal-mapa-caja {
+    grid-column: 1 / -1;
+    aspect-ratio: 600 / 300;
+    margin: 6px -8px -8px;
+    border-radius: 6px;
+    overflow: hidden;
+  }
+  .canal-mapa-caja :global(.mapa) {
+    width: 100%;
+    height: 100%;
+  }
+  .canal-mapa-caja iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+  .canal-horarios {
+    display: grid;
+    gap: 2px;
+    margin-top: 8px;
+    color: var(--tinta-media);
+    font-size: 15px;
+  }
+  .canal-horarios strong {
+    color: var(--tinta);
+    font-weight: 650;
+  }
+  .canal-mapa {
+    justify-self: start;
+    margin-top: 12px;
+  }
+  .redes {
+    display: flex;
+    gap: 10px;
+  }
+
+  .consulta {
+    display: grid;
+    gap: 18px;
+    padding: clamp(22px, 3vw, 36px);
+    border-radius: var(--r-md);
+    background: var(--papel);
+    position: relative;
+  }
+  .consulta::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 24px;
+    right: 24px;
+    height: 4px;
+    border-radius: 0 0 4px 4px;
+    background: var(--oro);
+  }
+  .consulta-titulo {
+    font-size: 32px;
+    font-stretch: 68%;
+    font-weight: 850;
+    text-transform: uppercase;
+    line-height: 0.95;
+  }
+  .consulta-cabeza p {
+    margin-top: 8px;
+    color: var(--tinta-media);
+  }
+  .consulta .input {
+    background-color: var(--hueso);
+  }
+  .consulta-nota {
+    display: flex;
+    gap: 10px;
+    font-size: 14px;
+    color: var(--tinta-media);
+  }
+  .consulta-nota .icono {
+    width: 18px;
+    height: 18px;
+    margin-top: 2px;
+    color: var(--musgo);
+  }
+
+  .preguntas {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    gap: clamp(24px, 4vw, 64px);
+    margin-top: var(--seccion);
+  }
+  .preguntas-cabeza {
+    display: grid;
+    align-content: start;
+    gap: 16px;
+  }
+  .preguntas-cabeza .etiqueta {
+    color: var(--gris);
+  }
+  .preguntas-lista {
+    border-top: 1px solid var(--linea-fuerte);
+  }
+  details {
+    border-bottom: 1px solid var(--linea-fuerte);
+  }
+  summary {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 16px;
+    padding: 20px 2px;
+    font-size: 19px;
+    font-weight: 650;
+    line-height: 1.3;
+    cursor: pointer;
+    list-style: none;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  summary .mono {
+    font-size: 12px;
+    color: var(--gris);
+  }
+  .faq-icono {
+    width: 22px;
+    height: 22px;
+    transition: transform var(--t-ui) var(--ease-out);
+  }
+  details[open] .faq-icono {
+    transform: rotate(45deg);
+  }
+  details p {
+    padding: 0 40px 22px 38px;
+    color: var(--tinta-media);
+    max-width: 62ch;
+  }
+  details[open] p {
+    animation: abre var(--t-panel) var(--ease-out);
+  }
+  @keyframes abre {
+    from {
+      opacity: 0;
+      transform: translateY(-6px);
+    }
+  }
+
+
+  @media (max-width: 959px) {
+    .contacto-grilla,
+    .preguntas {
+      grid-template-columns: 1fr;
+    }
+  }
+  @media (max-width: 719px) {
+    .canal {
+      gap: 14px;
+      padding: 16px;
+    }
+    .canal-icono {
+      width: 44px;
+      height: 44px;
+    }
+    .canal-valor {
+      font-size: 18px;
+    }
+    summary {
+      font-size: 17px;
+      gap: 12px;
+    }
+    details p {
+      padding: 0 8px 20px 34px;
+    }
+  }
+</style>

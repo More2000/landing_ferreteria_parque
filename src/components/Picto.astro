@@ -1,0 +1,31 @@
+---
+// Ilustración de producto (ver src/data/pictos.ts).
+import { pictos } from '../data/pictos';
+
+interface Props {
+  name: string;
+  class?: string;
+  stroke?: number;
+  label?: string;
+  [atributo: string]: unknown;
+}
+
+const { name, class: cls, stroke = 1.6, label, ...rest } = Astro.props;
+const contenido = pictos[name] ?? pictos['tarugo'];
+---
+
+<svg
+  class:list={['picto', cls]}
+  viewBox="0 0 48 48"
+  fill="none"
+  stroke="currentColor"
+  stroke-width={stroke}
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  role={label ? 'img' : undefined}
+  aria-label={label}
+  aria-hidden={label ? undefined : 'true'}
+  focusable="false"
+  {...rest}
+  set:html={contenido}
+/>

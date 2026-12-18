@@ -1,0 +1,614 @@
+---
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+import Picto from './Picto.astro';
+import { categorias } from '../data/categorias';
+import { productos } from '../data/productos';
+import { site } from '../data/site';
+import { url, waLink } from '../lib/utils';
+
+interface Props {
+  actual?: string;
+}
+const { actual } = Astro.props;
+
+const contar = (cat: string, sub?: string) =>
+  productos.filter((p) => p.categoria === cat && (!sub || p.sub === sub)).length;
+const horario = site.horarios[0];
+---
+
+<aside class="topbar" aria-label="Horarios y entregas">
+  <div class="contenedor topbar-in">
+    {
+      horario && (
+        <p class="topbar-item">
+          <Icon name="reloj" />
+          <span>
+            {horario.dias} · {horario.horas}
+          </span>
+        </p>
+      )
+    }
+    <p class="topbar-item topbar-medio">
+      <Icon name="camion" />
+      <span>{site.entregas.join(' · ')}</span>
+    </p>
+    <a class="topbar-item topbar-wa" href={waLink('¡Hola! Tengo una consulta.')} target="_blank" rel="noopener">
+      <Icon name="whatsapp" />
+      <span>Consultas por WhatsApp</span>
+    </a>
+  </div>
+</aside>
+
+<header class="cabecera" data-cabecera>
+  <div class="contenedor barra">
+    <Logo class="cabecera-logo" />
+
+    <form class="buscador" id="buscador" action={url('/buscar')} method="get" role="search" data-buscador>
+      <label class="sr-only" for="buscar-q">Buscar productos</label>
+      <Icon name="buscar" class="buscador-lupa" />
+      <input
+        id="buscar-q"
+        class="buscador-input"
+        type="search"
+        name="q"
+        placeholder="Buscá por producto, marca o código"
+        autocomplete="off"
+        enterkeyhint="search"
+      />
+      <button type="submit" class="buscador-btn">Buscar</button>
+    </form>
+
+    <div class="acciones">
+      <a
+        class="accion accion-buscar"
+        href={url('/buscar')}
+        data-abrir-buscador
+        aria-controls="buscador"
+        aria-expanded="false"
+      >
+        <Icon name="buscar" />
+        <span class="sr-only">Buscar</span>
+      </a>
+      <a class="accion accion-consultas" href={url('/contacto')} aria-current={actual === 'contacto' ? 'page' : undefined}>
+        <Icon name="consulta" />
+        <span class="accion-texto">Consultas</span>
+      </a>
+      <button type="button" class="accion accion-pedido" data-abrir-pedido aria-haspopup="dialog">
+        <Icon name="pedido" />
+        <span class="accion-texto">Pedido</span>
+        <span class="sr-only">, productos en el pedido:</span>
+        <span class="contador" data-pedido-cantidad data-cero>0</span>
+      </button>
+    </div>
+  </div>
+
+  <nav class="modulos" aria-label="Módulos de la ferretería">
+    <ul class="contenedor modulos-lista" role="list">
+      <li>
+        <a class="modulos-link" href={url('/')} aria-current={actual === 'inicio' ? 'page' : undefined}>Inicio</a>
+      </li>
+      {
+        categorias.map((c) => (
+          <li class="modulo">
+            <a
+              class="modulos-link"
+              href={url(`/${c.slug}`)}
+              aria-current={actual === c.slug ? 'page' : undefined}
+            >
+              <span class="modulo-num">{c.numero}</span>
+              {c.nombre}
+              <Icon name="chevron-abajo" class="modulo-flecha" />
+            </a>
+            <div class="mega">
+              <div class="contenedor mega-in">
+                <div class="mega-intro">
+                  <p class="etiqueta">Módulo Nº {c.numero}</p>
+                  <p class="mega-titulo">{c.nombre}</p>
+                  <p class="mega-bajada">{c.descripcion}</p>
+                  <a class="link-flecha" href={url(`/${c.slug}`)}>
+                    Ver los {contar(c.slug)} productos <Icon name="flecha" />
+                  </a>
+                </div>
+                <ul class="mega-subs" role="list">
+                  {c.subcategorias.map((s) => (
+                    <li>
+                      <a href={url(`/${c.slug}?sub=${s.slug}`)}>
+                        <span>{s.nombre}</span>
+                        <span class="mega-n">{String(contar(c.slug, s.slug)).padStart(2, '0')}</span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+                <div class={`mega-visual tono-${c.tono}`} aria-hidden="true">
+                  <Picto name={c.picto} stroke={1.3} />
+                </div>
+              </div>
+            </div>
+          </li>
+        ))
+      }
+      <li class="modulos-contacto">
+        <a class="modulos-link" href={url('/contacto')} aria-current={actual === 'contacto' ? 'page' : undefined}>
+          <Icon name="consulta" />
+          Contacto y consultas
+        </a>
+      </li>
+    </ul>
+  </nav>
+</header>
+
+<style>
+  /* ── Franja superior ── */
+  .topbar {
+    background: var(--musgo-noche);
+    color: rgb(245 241 232 / 0.78);
+  }
+  .topbar-in {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    min-height: 36px;
+  }
+  .topbar-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    font-family: var(--mono);
+    font-size: 11.5px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .topbar .icono {
+    width: 15px;
+    height: 15px;
+    color: var(--oro);
+  }
+  .topbar-wa {
+    color: var(--hueso);
+    text-decoration: none;
+    transition: color var(--t-micro) var(--ease-out);
+  }
+  .topbar-wa:hover {
+    color: var(--oro);
+  }
+  @media (max-width: 1099px) {
+    .topbar-medio {
+      display: none;
+    }
+  }
+  @media (max-width: 719px) {
+    .topbar {
+      display: none;
+    }
+  }
+
+  /* ── Cabecera fija ── */
+  .cabecera {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: rgb(245 241 232 / 0.93);
+    -webkit-backdrop-filter: saturate(1.3) blur(14px);
+    backdrop-filter: saturate(1.3) blur(14px);
+    border-bottom: 1px solid var(--linea);
+    transition:
+      transform var(--t-panel) var(--ease-out),
+      box-shadow var(--t-ui) var(--ease-out);
+    view-transition-name: cabecera;
+  }
+  :global(.con-scroll) .cabecera {
+    box-shadow: 0 10px 30px -22px rgb(22 32 27 / 0.6);
+  }
+  :global(.cabecera-oculta) .cabecera {
+    transform: translateY(-101%);
+  }
+  .barra {
+    display: flex;
+    align-items: center;
+    gap: clamp(16px, 3vw, 44px);
+    min-height: 78px;
+  }
+
+  /* ── Buscador ── */
+  .buscador {
+    position: relative;
+    flex: 1;
+    max-width: 580px;
+    display: flex;
+    align-items: center;
+  }
+  .buscador-lupa {
+    position: absolute;
+    left: 15px;
+    width: 19px;
+    height: 19px;
+    color: var(--gris);
+    pointer-events: none;
+  }
+  .buscador-input {
+    width: 100%;
+    height: 50px;
+    padding: 0 104px 0 44px;
+    border: 1.5px solid var(--linea-fuerte);
+    border-radius: var(--r-sm);
+    background: rgb(255 255 255 / 0.6);
+    font-size: 15.5px;
+    transition:
+      border-color var(--t-ui) var(--ease-out),
+      box-shadow var(--t-ui) var(--ease-out),
+      background-color var(--t-ui) var(--ease-out);
+  }
+  .buscador-input::placeholder {
+    color: #858a83;
+  }
+  .buscador-input:hover {
+    border-color: var(--tinta-media);
+  }
+  .buscador-input:focus {
+    outline: none;
+    border-color: var(--musgo);
+    background: #fff;
+    box-shadow: 0 0 0 4px rgb(218 165 32 / 0.35);
+  }
+  .buscador-input::-webkit-search-cancel-button {
+    display: none;
+  }
+  .buscador-btn {
+    position: absolute;
+    right: 5px;
+    height: 40px;
+    padding: 0 16px;
+    border-radius: 3px;
+    background: var(--tinta);
+    color: var(--hueso);
+    font-size: 13px;
+    font-weight: 700;
+    font-stretch: 85%;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    transition: background-color var(--t-ui) var(--ease-out);
+  }
+  .buscador-btn:hover {
+    background: var(--musgo);
+  }
+
+  /* ── Acciones ── */
+  .acciones {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-left: auto;
+  }
+  .accion {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    height: 48px;
+    padding: 0 16px;
+    border-radius: var(--r-sm);
+    font-size: 14px;
+    font-weight: 700;
+    font-stretch: 85%;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition:
+      background-color var(--t-ui) var(--ease-out),
+      color var(--t-ui) var(--ease-out);
+  }
+  .accion .icono {
+    width: 22px;
+    height: 22px;
+  }
+  .accion-consultas:hover,
+  .accion-buscar:hover {
+    background: var(--papel);
+  }
+  .accion-pedido {
+    background: var(--musgo);
+    color: var(--hueso);
+    padding-right: 12px;
+  }
+  .accion-pedido:hover {
+    background: var(--musgo-hondo);
+  }
+  .contador {
+    display: inline-grid;
+    place-items: center;
+    min-width: 24px;
+    height: 24px;
+    padding: 0 6px;
+    border-radius: 99px;
+    background: var(--oro);
+    color: var(--tinta);
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0;
+    transition:
+      transform var(--t-ui) var(--ease-rebote),
+      background-color var(--t-ui) var(--ease-out);
+  }
+  .contador[data-cero] {
+    background: rgb(245 241 232 / 0.18);
+    color: rgb(245 241 232 / 0.85);
+  }
+  .contador:global(.salto) {
+    animation: salto 520ms var(--ease-rebote);
+  }
+  @keyframes salto {
+    30% {
+      transform: scale(1.45) rotate(-8deg);
+    }
+    60% {
+      transform: scale(0.92);
+    }
+  }
+  .accion-buscar {
+    display: none;
+  }
+
+  /* ── Módulos (escritorio) ── */
+  .modulos {
+    position: relative;
+    border-top: 1px solid var(--linea);
+  }
+  .modulos-lista {
+    display: flex;
+    align-items: stretch;
+    gap: 2px;
+    height: 48px;
+    list-style: none;
+  }
+  .modulos-link {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    height: 100%;
+    padding: 0 14px;
+    font-size: 14px;
+    font-weight: 680;
+    font-stretch: 84%;
+    letter-spacing: 0.045em;
+    text-transform: uppercase;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .modulos-lista > li:first-child .modulos-link {
+    padding-left: 0;
+  }
+  .modulos-link::after {
+    content: '';
+    position: absolute;
+    left: 14px;
+    right: 14px;
+    bottom: -1px;
+    height: 3px;
+    background: var(--oro);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform var(--t-ui) var(--ease-out);
+  }
+  .modulos-lista > li:first-child .modulos-link::after {
+    left: 0;
+  }
+  .modulos-link:hover::after,
+  .modulos-link[aria-current='page']::after,
+  .modulo:focus-within > .modulos-link::after {
+    transform: scaleX(1);
+  }
+  .modulo-num {
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--gris);
+    letter-spacing: 0;
+  }
+  .modulo-flecha {
+    width: 15px;
+    height: 15px;
+    color: var(--gris);
+    transition: transform var(--t-ui) var(--ease-out);
+  }
+  .modulo:hover .modulo-flecha {
+    transform: rotate(180deg);
+  }
+  .modulos-contacto {
+    margin-left: auto;
+  }
+  .modulos-contacto .modulos-link {
+    padding-right: 0;
+  }
+  .modulos-contacto .modulos-link::after {
+    right: 0;
+  }
+  .modulos-contacto .icono {
+    width: 18px;
+    height: 18px;
+  }
+
+  /* Mega menú */
+  .mega {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    background: var(--hueso);
+    border-top: 1px solid var(--linea);
+    border-bottom: 1px solid var(--linea);
+    box-shadow: var(--sombra-2);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-8px);
+    transition:
+      opacity 180ms var(--ease-out),
+      transform 280ms var(--ease-out),
+      visibility 0s linear 180ms;
+  }
+  .modulo:hover .mega,
+  .modulo:focus-within .mega {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition-delay: 90ms, 90ms, 0s;
+  }
+  .mega-in {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr) 220px;
+    gap: 48px;
+    padding-block: 36px;
+  }
+  .mega-intro {
+    display: grid;
+    align-content: start;
+    gap: 12px;
+  }
+  .mega-intro .etiqueta {
+    color: var(--gris);
+  }
+  .mega-titulo {
+    font-size: 44px;
+    font-stretch: 64%;
+    font-weight: 850;
+    text-transform: uppercase;
+    line-height: 0.9;
+  }
+  .mega-bajada {
+    color: var(--tinta-media);
+    max-width: 44ch;
+  }
+  .mega-intro .link-flecha {
+    justify-self: start;
+    margin-top: 6px;
+  }
+  .mega-subs {
+    list-style: none;
+    border-top: 1px solid var(--linea-fuerte);
+    align-self: start;
+  }
+  .mega-subs a {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 16px;
+    padding: 14px 4px;
+    border-bottom: 1px solid var(--linea);
+    font-size: 17px;
+    font-weight: 600;
+    text-decoration: none;
+    transition:
+      padding var(--t-ui) var(--ease-out),
+      color var(--t-micro) var(--ease-out);
+  }
+  .mega-subs a:hover {
+    padding-left: 12px;
+    color: var(--musgo);
+  }
+  .mega-n {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--gris);
+  }
+  .mega-visual {
+    display: grid;
+    place-items: center;
+    border-radius: var(--r-md);
+    aspect-ratio: 1;
+    padding: 28px;
+  }
+  .mega-visual .picto {
+    width: 100%;
+    height: 100%;
+  }
+
+  /* ── Celular y tablet ── */
+  @media (max-width: 959px) {
+    .modulos {
+      display: none;
+    }
+    .barra {
+      min-height: 62px;
+      gap: 12px;
+    }
+    .cabecera-logo {
+      --logo-h: 38px;
+    }
+    .acciones {
+      gap: 2px;
+      margin-right: -8px;
+    }
+    .accion {
+      width: 46px;
+      height: 46px;
+      padding: 0;
+      justify-content: center;
+    }
+    .accion-texto {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
+    }
+    .accion-buscar {
+      display: inline-flex;
+    }
+    .accion[aria-expanded='true'] {
+      background: var(--papel);
+    }
+    .accion-pedido {
+      background: none;
+      color: inherit;
+      padding: 0;
+    }
+    .accion-pedido:hover {
+      background: var(--papel);
+    }
+    .contador {
+      position: absolute;
+      top: 3px;
+      right: 1px;
+      min-width: 19px;
+      height: 19px;
+      padding: 0 5px;
+      font-size: 10.5px;
+      box-shadow: 0 0 0 2px var(--hueso);
+    }
+    .contador[data-cero] {
+      display: none;
+    }
+    .buscador {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 100%;
+      max-width: none;
+      padding: 10px var(--margen) 12px;
+      background: var(--hueso);
+      border-bottom: 1px solid var(--linea);
+      box-shadow: 0 16px 24px -20px rgb(22 32 27 / 0.5);
+      display: none;
+    }
+    :global(.buscando) .buscador {
+      display: flex;
+      animation: baja var(--t-ui) var(--ease-out);
+    }
+    .buscador-lupa {
+      left: calc(var(--margen) + 15px);
+    }
+    .buscador-btn {
+      right: calc(var(--margen) + 5px);
+    }
+  }
+  @keyframes baja {
+    from {
+      opacity: 0;
+      transform: translateY(-6px);
+    }
+  }
+</style>

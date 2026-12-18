@@ -1,0 +1,234 @@
+---
+// Calculadora de litros de pileta → consulta por WhatsApp con el dato ya armado.
+import Icon from './Icon.astro';
+import { waLink } from '../lib/utils';
+---
+
+<form class="calc" data-calc>
+  <div class="calc-cabeza">
+    <p class="calc-titulo">¿Cuántos litros tiene tu pileta?</p>
+    <p class="calc-sub">Con este dato te recomendamos productos y dosis.</p>
+  </div>
+
+  <fieldset class="calc-forma">
+    <legend class="sr-only">Forma de la pileta</legend>
+    <label><input type="radio" name="forma" value="rect" checked /><span>Rectangular</span></label>
+    <label><input type="radio" name="forma" value="redonda" /><span>Redonda</span></label>
+  </fieldset>
+
+  <div class="calc-campos">
+    <label class="calc-campo" data-solo="rect">
+      <span>Largo</span>
+      <input type="number" name="largo" value="6" min="0.5" max="50" step="0.1" inputmode="decimal" />
+      <i>m</i>
+    </label>
+    <label class="calc-campo" data-solo="rect">
+      <span>Ancho</span>
+      <input type="number" name="ancho" value="3" min="0.5" max="25" step="0.1" inputmode="decimal" />
+      <i>m</i>
+    </label>
+    <label class="calc-campo" data-solo="redonda" hidden>
+      <span>Diámetro</span>
+      <input type="number" name="diametro" value="3" min="0.5" max="20" step="0.1" inputmode="decimal" />
+      <i>m</i>
+    </label>
+    <label class="calc-campo">
+      <span>Profundidad promedio</span>
+      <input type="number" name="prof" value="1.4" min="0.2" max="4" step="0.05" inputmode="decimal" />
+      <i>m</i>
+    </label>
+  </div>
+
+  <div class="calc-resultado" aria-live="polite">
+    <span class="calc-aprox">Aprox.</span>
+    <output name="litros" data-calc-litros>25.200</output>
+    <span class="calc-unidad">litros</span>
+  </div>
+
+  <a class="btn btn-oro btn-bloque" data-calc-wa href={waLink('¡Hola! Quería una recomendación para el mantenimiento de mi pileta.')} target="_blank" rel="noopener">
+    <Icon name="whatsapp" />
+    Pedir recomendación
+  </a>
+</form>
+
+<script>
+  import { waLink } from '../lib/utils';
+
+  document.querySelectorAll<HTMLFormElement>('[data-calc]').forEach((form) => {
+    const salida = form.querySelector<HTMLOutputElement>('[data-calc-litros]')!;
+    const wa = form.querySelector<HTMLAnchorElement>('[data-calc-wa]')!;
+    const num = (n: string) => {
+      const v = parseFloat(((form.elements.namedItem(n) as HTMLInputElement)?.value || '').replace(',', '.'));
+      return Number.isFinite(v) && v > 0 ? v : 0;
+    };
+    const fmt = (n: number, d = 2) => n.toLocaleString('es-AR', { maximumFractionDigits: d });
+
+    const calcular = () => {
+      const forma = (form.elements.namedItem('forma') as RadioNodeList).value;
+      form.querySelectorAll<HTMLElement>('[data-solo]').forEach((el) => (el.hidden = el.dataset.solo !== forma));
+      const prof = num('prof');
+      let m3 = 0;
+      let medidas = '';
+      if (forma === 'redonda') {
+        const d = num('diametro');
+        m3 = Math.PI * (d / 2) ** 2 * prof;
+        medidas = `redonda de ${fmt(d)} m de diámetro`;
+      } else {
+        const l = num('largo');
+        const a = num('ancho');
+        m3 = l * a * prof;
+        medidas = `rectangular de ${fmt(l)} × ${fmt(a)} m`;
+      }
+      const litros = Math.round((m3 * 1000) / 100) * 100;
+      salida.value = litros ? fmt(litros, 0) : '—';
+      wa.href = waLink(
+        litros
+          ? `¡Hola! Mi pileta es ${medidas} y ${fmt(prof)} m de profundidad promedio (aprox. ${fmt(litros, 0)} litros). ¿Qué me recomiendan para el mantenimiento?`
+          : '¡Hola! Quería una recomendación para el mantenimiento de mi pileta.'
+      );
+    };
+    form.addEventListener('input', calcular);
+    form.addEventListener('submit', (e) => e.preventDefault());
+    calcular();
+  });
+</script>
+
+<style>
+  .calc {
+    display: grid;
+    gap: 18px;
+    padding: clamp(20px, 2.6vw, 32px);
+    border-radius: var(--r-md);
+    background: var(--hueso);
+    box-shadow: var(--sombra-2);
+  }
+  .calc-titulo {
+    font-size: 24px;
+    font-stretch: 72%;
+    font-weight: 800;
+    line-height: 1.05;
+  }
+  .calc-sub {
+    margin-top: 4px;
+    font-size: 14.5px;
+    color: var(--tinta-media);
+  }
+  .calc-forma {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding: 4px;
+    border: 0;
+    border-radius: var(--r-sm);
+    background: var(--papel);
+  }
+  .calc-forma label {
+    position: relative;
+  }
+  .calc-forma input {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+  .calc-forma span {
+    display: grid;
+    place-items: center;
+    height: 40px;
+    border-radius: 3px;
+    font-size: 14px;
+    font-weight: 650;
+    transition:
+      background-color var(--t-ui) var(--ease-out),
+      color var(--t-ui) var(--ease-out);
+  }
+  .calc-forma input:checked + span {
+    background: var(--musgo);
+    color: var(--hueso);
+  }
+  .calc-forma input:focus-visible + span {
+    outline: 2.5px solid var(--oro);
+    outline-offset: 2px;
+  }
+  .calc-campos {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .calc-campo {
+    position: relative;
+    display: grid;
+    gap: 6px;
+  }
+  .calc-campo:last-child {
+    grid-column: 1 / -1;
+  }
+  .calc-campo[data-solo='redonda']:not([hidden]) {
+    grid-column: 1 / -1;
+  }
+  .calc-campo[hidden] {
+    display: none;
+  }
+  .calc-campo span {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--tinta-media);
+  }
+  .calc-campo input {
+    width: 100%;
+    height: 48px;
+    padding: 0 34px 0 14px;
+    border: 1.5px solid var(--linea-fuerte);
+    border-radius: var(--r-sm);
+    background: #fff;
+    font-family: var(--mono);
+    font-size: 17px;
+    font-weight: 500;
+    -moz-appearance: textfield;
+    appearance: textfield;
+  }
+  .calc-campo input::-webkit-inner-spin-button,
+  .calc-campo input::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+  .calc-campo input:focus {
+    outline: none;
+    border-color: var(--musgo);
+    box-shadow: 0 0 0 4px rgb(218 165 32 / 0.35);
+  }
+  .calc-campo i {
+    position: absolute;
+    right: 14px;
+    bottom: 13px;
+    font-style: normal;
+    font-family: var(--mono);
+    font-size: 14px;
+    color: var(--gris);
+  }
+  .calc-resultado {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 4px 10px;
+    padding: 14px 0 4px;
+    border-top: 1px dashed var(--linea-fuerte);
+  }
+  .calc-aprox,
+  .calc-unidad {
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--tinta-media);
+  }
+  .calc-resultado output {
+    font-size: clamp(44px, 5vw, 60px);
+    font-stretch: 66%;
+    font-weight: 850;
+    line-height: 0.9;
+    color: var(--musgo);
+    font-variant-numeric: tabular-nums;
+  }
+</style>

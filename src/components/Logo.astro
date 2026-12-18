@@ -1,0 +1,88 @@
+---
+import { LOGO_LLAVE, LOGO_PINO } from '../data/logo';
+import { url } from '../lib/utils';
+
+interface Props {
+  variante?: 'completo' | 'marca';
+  tono?: 'oscuro' | 'claro';
+  enlace?: boolean;
+  class?: string;
+  [atributo: string]: unknown;
+}
+
+const { variante = 'completo', tono = 'oscuro', enlace = true, class: cls, ...rest } = Astro.props;
+const Tag = enlace ? 'a' : 'span';
+---
+
+<Tag
+  class:list={['logo', `logo-${tono}`, `logo-${variante}`, cls]}
+  href={enlace ? url('/') : undefined}
+  aria-label={variante === 'marca' ? 'Ferretería Parque' : undefined}
+  role={enlace ? undefined : 'img'}
+  {...rest}
+>
+  <svg class="logo-marca" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+    <path class="logo-llave" fill-rule="evenodd" d={LOGO_LLAVE}></path>
+    <path class="logo-pino" d={LOGO_PINO}></path>
+  </svg>
+  {
+    variante === 'completo' && (
+      <span class="logo-texto">
+        <span class="logo-sup">Ferretería</span> <span class="logo-nombre">Parque</span>
+      </span>
+    )
+  }
+</Tag>
+
+<style>
+  .logo {
+    --logo-h: 46px;
+    display: inline-flex;
+    align-items: center;
+    gap: calc(var(--logo-h) * 0.2);
+    color: var(--musgo);
+    text-decoration: none;
+    flex: none;
+  }
+  .logo-claro {
+    color: var(--hueso);
+  }
+  .logo-marca {
+    width: var(--logo-h);
+    height: var(--logo-h);
+    flex: none;
+    overflow: visible;
+  }
+  .logo-llave {
+    fill: currentColor;
+  }
+  .logo-pino {
+    fill: var(--oro);
+    transform-origin: 32px 24px;
+    transition: transform var(--t-panel) var(--ease-rebote);
+  }
+  a.logo:hover .logo-pino {
+    transform: translateY(-1.5px) rotate(-4deg);
+  }
+  .logo-texto {
+    display: flex;
+    flex-direction: column;
+    line-height: 0.86;
+  }
+  .logo-sup {
+    font-family: var(--mono);
+    font-size: calc(var(--logo-h) * 0.205);
+    font-weight: 500;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+    margin-bottom: calc(var(--logo-h) * 0.075);
+    padding-left: 0.08em;
+  }
+  .logo-nombre {
+    font-size: calc(var(--logo-h) * 0.8);
+    font-stretch: 68%;
+    font-weight: 850;
+    letter-spacing: 0.005em;
+    text-transform: uppercase;
+  }
+</style>

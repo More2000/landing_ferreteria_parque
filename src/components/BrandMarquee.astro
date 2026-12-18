@@ -1,0 +1,192 @@
+---
+// Carrusel angosto de marcas. Los logos son máscaras de un color (ver src/data/marcas.ts).
+import { marcas } from '../data/marcas';
+import { url } from '../lib/utils';
+import Icon from './Icon.astro';
+
+interface Props {
+  class?: string;
+}
+const { class: cls } = Astro.props;
+---
+
+<section class:list={['marcas', cls]} aria-labelledby="marcas-titulo">
+  <h2 class="marcas-titulo" id="marcas-titulo">
+    <span>Marcas que</span> <span>trabajamos</span>
+    <Icon name="flecha" />
+  </h2>
+  <div class="marcas-ventana">
+    <div class="marcas-cinta">
+      {
+        [0, 1].map((copia) => (
+          <ul class="marcas-lista" role="list" aria-hidden={copia === 1 ? 'true' : undefined}>
+            {marcas.map((m) => (
+              <li>
+                <a
+                  href={url(`/buscar?marca=${m.slug}`)}
+                  tabindex={copia === 1 ? -1 : undefined}
+                  title={`Ver productos ${m.nombre}`}
+                >
+                  <span
+                    class="logo-marca-img marca-logo"
+                    style={`--src:url('${url(`/marcas/${m.slug}.png`)}');--w:${m.w};--h:${m.h}`}
+                    role="img"
+                    aria-label={m.nombre}
+                  />
+                </a>
+              </li>
+            ))}
+          </ul>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .marcas {
+    --alto: 58px;
+    --k: 0.76;
+    position: relative;
+    display: flex;
+    align-items: stretch;
+    height: var(--alto);
+    background: var(--oro);
+    color: var(--musgo-noche);
+    border-block: 1px solid rgb(22 32 27 / 0.22);
+    overflow: hidden;
+  }
+  .marcas-titulo {
+    position: relative;
+    z-index: 2;
+    flex: none;
+    display: flex;
+    align-items: center;
+    gap: 0.35em;
+    padding: 0 18px 0 var(--margen);
+    background: var(--musgo-noche);
+    color: var(--hueso);
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    line-height: 1;
+  }
+  /* corte en diagonal, como una etiqueta */
+  .marcas-titulo::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: -14px;
+    width: 15px;
+    height: 100%;
+    background: inherit;
+    clip-path: polygon(0 0, 100% 50%, 0 100%);
+  }
+  .marcas-titulo .icono {
+    width: 15px;
+    height: 15px;
+    margin-left: 6px;
+    color: var(--oro);
+  }
+  .marcas-ventana {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    -webkit-mask: linear-gradient(90deg, transparent 0, #000 56px, #000 calc(100% - 56px), transparent);
+    mask: linear-gradient(90deg, transparent 0, #000 56px, #000 calc(100% - 56px), transparent);
+  }
+  .marcas-cinta {
+    display: flex;
+    width: max-content;
+    animation: cinta 70s linear infinite;
+  }
+  .marcas:hover .marcas-cinta,
+  .marcas:focus-within .marcas-cinta {
+    animation-play-state: paused;
+  }
+  .marcas-lista {
+    display: flex;
+    align-items: center;
+    list-style: none;
+  }
+  .marcas-lista li {
+    display: flex;
+    align-items: center;
+  }
+  .marcas-lista li::after {
+    content: '';
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: currentColor;
+    opacity: 0.28;
+  }
+  .marcas-lista a {
+    display: grid;
+    place-items: center;
+    height: var(--alto);
+    padding: 0 clamp(22px, 2.6vw, 38px);
+    opacity: 0.9;
+    transition:
+      opacity var(--t-ui) var(--ease-out),
+      transform var(--t-ui) var(--ease-out);
+  }
+  .marcas-lista a:hover {
+    opacity: 1;
+    transform: translateY(-1px) scale(1.06);
+  }
+  .marcas-lista a:focus-visible {
+    outline-offset: -8px;
+    outline-color: var(--musgo-noche);
+  }
+  .marca-logo {
+    width: calc(var(--w) * var(--k) * 1px);
+    height: calc(var(--h) * var(--k) * 1px);
+  }
+  @keyframes cinta {
+    to {
+      transform: translate3d(-50%, 0, 0);
+    }
+  }
+  @media (max-width: 719px) {
+    .marcas {
+      --alto: 48px;
+      --k: 0.64;
+    }
+    .marcas-titulo {
+      padding-right: 10px;
+      gap: 0;
+    }
+    .marcas-titulo span {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
+    }
+    .marcas-titulo .icono {
+      margin: 0;
+    }
+    .marcas-ventana {
+      -webkit-mask: linear-gradient(90deg, transparent 0, #000 28px, #000 calc(100% - 36px), transparent);
+      mask: linear-gradient(90deg, transparent 0, #000 28px, #000 calc(100% - 36px), transparent);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .marcas-cinta {
+      animation: none;
+    }
+    .marcas-ventana {
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .marcas-lista[aria-hidden='true'] {
+      display: none;
+    }
+  }
+</style>
