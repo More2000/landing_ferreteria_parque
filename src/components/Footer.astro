@@ -37,7 +37,6 @@ const anio = new Date().getFullYear();
     <nav class="pie-col" aria-label="Ayuda (pie de página)">
       <p class="pie-titulo">Ayuda</p>
       <ul role="list">
-        <li><a href={url('/#como-comprar')}>Cómo comprar</a></li>
         <li><a href={url('/contacto')}>Contacto y consultas</a></li>
         <li><a href={url('/contacto#preguntas')}>Preguntas frecuentes</a></li>
         <li><a href={url('/buscar')}>Buscar productos</a></li>
@@ -108,7 +107,6 @@ const anio = new Date().getFullYear();
     <p>© {anio} {site.nombre}</p>
     <p>Precios y stock sujetos a confirmación al momento del pedido.</p>
   </div>
-  <p class="pie-gigante" aria-hidden="true">Parque</p>
 </footer>
 
 <style>
@@ -214,20 +212,6 @@ const anio = new Date().getFullYear();
     font-size: 11.5px;
     letter-spacing: 0.04em;
     color: rgb(245 241 232 / 0.55);
-  }
-  .pie-gigante {
-    margin-bottom: -0.2em;
-    font-size: clamp(120px, 27vw, 420px);
-    font-stretch: 62%;
-    font-weight: 900;
-    line-height: 0.8;
-    text-align: center;
-    text-transform: uppercase;
-    letter-spacing: -0.01em;
-    color: transparent;
-    -webkit-text-stroke: 1px rgb(218 165 32 / 0.28);
-    user-select: none;
-    pointer-events: none;
   }
   :global(.con-pedido) .pie {
     padding-bottom: 88px;

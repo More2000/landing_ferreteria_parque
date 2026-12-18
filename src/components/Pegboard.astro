@@ -1,11 +1,14 @@
 ---
-// Tablero perforado con herramientas colgadas: el "mostrador" del inicio.
+// "El mostrador": tablero perforado cuadrado donde las herramientas van pasando
+// una por una, colgadas de su clavo y con su etiqueta. Cada pieza lleva a su producto.
+// Sin JavaScript se puede deslizar a mano; con JavaScript avanza solo, con puntos,
+// flechas y pausa. Con "reducir movimiento" no avanza solo.
 import Picto from './Picto.astro';
 import { productoPorSlug } from '../data/productos';
 import { categoriaPorSlug } from '../data/categorias';
 import { url } from '../lib/utils';
 
-const ganchos = [
+const piezas = [
   { slug: 'taladro-percutor-13-mm-650-w', texto: 'Taladros', r: -4 },
   { slug: 'juego-llaves-combinadas-8-piezas', texto: 'Llaves', r: 3 },
   { slug: 'tijera-podar-bypass', texto: 'Poda', r: -2 },
@@ -17,36 +20,215 @@ const ganchos = [
   { slug: 'tarugos-nylon-s8-con-tornillo', texto: 'Fijaciones', r: -2 },
 ]
   .map((g) => ({ ...g, producto: productoPorSlug[g.slug] }))
-  .filter((g) => g.producto);
+  .filter((g) => g.producto)
+  .map((g) => ({ ...g, agua: categoriaPorSlug[g.producto.categoria]?.tono === 'agua' }));
+
+const total = piezas.length;
+// Al final va una copia de la primera pieza: así el carrusel avanza siempre hacia adelante.
+const vueltas = [...piezas.map((g, i) => ({ ...g, i, clon: false })), { ...piezas[0], i: 0, clon: true }];
 ---
 
-<div class="tablero" aria-label="Algunas de las cosas que vas a encontrar" role="group">
-  <p class="tablero-rotulo"><span>El mostrador</span><span>Tocá una pieza</span></p>
-  <ul class="tablero-grilla" role="list">
+<div class="tablero" data-mostrador role="region" aria-roledescription="carrusel" aria-label="El mostrador: algunas cosas que vas a encontrar">
+  <p class="tablero-rotulo" aria-hidden="true"><span>El mostrador</span><span>Tocá una pieza</span></p>
+
+  <div class="mostrador-pista" data-mostrador-pista>
     {
-      ganchos.map((g, i) => (
-        <li style={`--r:${g.r}deg;--d:${i * 70}ms`}>
-          <a class="gancho" href={url(`/producto/${g.slug}`)}>
+      vueltas.map((g) => (
+        <div
+          class:list={['pieza', g.i === 0 && !g.clon && 'activa']}
+          style={`--r:${g.r}deg`}
+          role={g.clon ? undefined : 'group'}
+          aria-roledescription={g.clon ? undefined : 'diapositiva'}
+          aria-label={g.clon ? undefined : `${g.i + 1} de ${total}: ${g.texto}`}
+          aria-hidden={g.clon ? 'true' : undefined}
+          data-clon={g.clon ? '' : undefined}
+        >
+          <a class="gancho" href={url(`/producto/${g.slug}`)} tabindex={g.clon ? -1 : undefined}>
             <span class="gancho-clavo" aria-hidden="true" />
-            <span class:list={['gancho-pieza', categoriaPorSlug[g.producto.categoria]?.tono === 'agua' && 'acento-agua']}>
-              <Picto name={g.producto.picto} stroke={1.35} />
-            </span>
-            <span class="gancho-tag">
-              <span class="gancho-cod">{g.producto.codigo}</span>
-              <span class="gancho-txt">{g.texto}</span>
+            <span class="gancho-cuerpo">
+              <span class:list={['gancho-pieza', g.agua && 'acento-agua']}>
+                <Picto name={g.producto.picto} stroke={1.3} />
+              </span>
+              <span class="gancho-tag">
+                <span class="gancho-cod">{g.producto.codigo}</span>
+                <span class="gancho-txt">{g.texto}</span>
+              </span>
             </span>
             <span class="sr-only">{g.producto.nombre}</span>
           </a>
-        </li>
+        </div>
       ))
     }
-  </ul>
+  </div>
+
+  <div class="mostrador-controles">
+    <button type="button" class="mostrador-btn" data-mostrador-prev aria-label="Pieza anterior">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 5.5-6.5 6.5 6.5 6.5"></path></svg>
+    </button>
+    <div class="mostrador-puntos">
+      {
+        piezas.map((g, i) => (
+          <button type="button" class="punto" data-punto={i} aria-label={`Ver ${g.texto}`} aria-current={i === 0 ? 'true' : undefined} />
+        ))
+      }
+    </div>
+    <button type="button" class="mostrador-btn" data-mostrador-next aria-label="Pieza siguiente">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 5.5 6.5 6.5-6.5 6.5"></path></svg>
+    </button>
+    <button type="button" class="mostrador-btn mostrador-pausa" data-mostrador-pausa aria-pressed="false" aria-label="Pausar el carrusel">
+      <svg class="ico-pausa" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6.5v11M15 6.5v11"></path></svg>
+      <svg class="ico-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 6.2v11.6L18 12z"></path></svg>
+    </button>
+  </div>
 </div>
+
+<script>
+  const ESPERA = 3200; // tiempo que queda cada pieza a la vista
+  const REPOSO = 7000; // después de tocar el carrusel, cuánto espera para volver a moverse
+
+  for (const raiz of document.querySelectorAll<HTMLElement>('[data-mostrador]')) {
+    const pista = raiz.querySelector<HTMLElement>('[data-mostrador-pista]')!;
+    const piezas = [...pista.children] as HTMLElement[];
+    const reales = piezas.filter((p) => !p.hasAttribute('data-clon'));
+    const total = reales.length;
+    const puntos = [...raiz.querySelectorAll<HTMLButtonElement>('[data-punto]')];
+    const btnPausa = raiz.querySelector<HTMLButtonElement>('[data-mostrador-pausa]')!;
+    const quieto = matchMedia('(prefers-reduced-motion: reduce)');
+
+    let actual = 0;
+    let pausado = false; // lo pausó la persona con el botón
+    let encima = false;
+    let conFoco = false;
+    let enVista = true;
+    let ultimoToque = 0;
+    let reloj = 0;
+    let finScroll = 0;
+    let objetivo: number | null = null; // a dónde va mientras se desliza
+
+    const ancho = () => pista.clientWidth || 1;
+
+    // La pieza se hamaca en su clavo mientras entra y frena (empieza quieta, así no salta).
+    function hamacar(el: HTMLElement, desde = 0) {
+      el.classList.remove('llega');
+      void el.offsetWidth;
+      el.classList.add('llega');
+      if (desde) for (const a of el.getAnimations({ subtree: true })) a.currentTime = desde;
+    }
+    const hamacando = (el: HTMLElement) =>
+      el.getAnimations({ subtree: true }).some((a) => a.playState === 'running');
+
+    function ir(i: number, suave = true) {
+      objetivo = i;
+      const destino = piezas[Math.min(Math.max(i, 0), piezas.length - 1)];
+      if (suave && !quieto.matches) hamacar(destino);
+      pista.scrollTo({ left: i * ancho(), behavior: suave && !quieto.matches ? 'smooth' : 'auto' });
+    }
+
+    function marcar(i: number, desde = 0) {
+      const cambio = i !== actual;
+      actual = i;
+      reales.forEach((p, k) => p.classList.toggle('activa', k === i));
+      puntos.forEach((p, k) => (k === i ? p.setAttribute('aria-current', 'true') : p.removeAttribute('aria-current')));
+      const el = reales[i];
+      if (desde) hamacar(el, desde);
+      else if (cambio && !hamacando(el) && !quieto.matches) hamacar(el);
+    }
+
+    function alTerminar() {
+      objetivo = null;
+      const i = Math.round(pista.scrollLeft / ancho());
+      if (i >= total) {
+        // estamos en la copia de la primera: saltamos a la original sin que se note,
+        // y la original sigue el hamaqueo desde el mismo punto
+        const clon = piezas[total];
+        const t = clon.getAnimations({ subtree: true })[0]?.currentTime;
+        pista.scrollTo({ left: 0, behavior: 'auto' });
+        marcar(0, typeof t === 'number' ? t : 0);
+        clon.classList.remove('llega');
+      } else {
+        marcar(Math.max(0, i));
+      }
+    }
+
+    pista.addEventListener(
+      'scroll',
+      () => {
+        clearTimeout(finScroll);
+        finScroll = window.setTimeout(alTerminar, 120);
+      },
+      { passive: true },
+    );
+
+    const puedeAvanzar = () =>
+      !pausado && !encima && !conFoco && enVista && !document.hidden && !quieto.matches && Date.now() - ultimoToque > REPOSO;
+
+    function programar() {
+      clearTimeout(reloj);
+      reloj = window.setTimeout(() => {
+        if (puedeAvanzar()) ir(Math.min(actual + 1, total));
+        programar();
+      }, ESPERA);
+    }
+
+    const base = () => objetivo ?? actual;
+    raiz.querySelector('[data-mostrador-prev]')!.addEventListener('click', () => {
+      ultimoToque = Date.now();
+      const b = base();
+      ir(b <= 0 || b >= total ? total - 1 : b - 1);
+    });
+    raiz.querySelector('[data-mostrador-next]')!.addEventListener('click', () => {
+      ultimoToque = Date.now();
+      ir(Math.min(base() + 1, total));
+    });
+    puntos.forEach((p, k) =>
+      p.addEventListener('click', () => {
+        ultimoToque = Date.now();
+        ir(k);
+      }),
+    );
+
+    function pintarPausa() {
+      btnPausa.setAttribute('aria-pressed', String(pausado));
+      btnPausa.setAttribute('aria-label', pausado ? 'Reanudar el carrusel' : 'Pausar el carrusel');
+      raiz.classList.toggle('en-pausa', pausado);
+    }
+    btnPausa.addEventListener('click', () => {
+      pausado = !pausado;
+      pintarPausa();
+    });
+
+    raiz.addEventListener('pointerenter', (e) => {
+      if (e.pointerType === 'mouse') encima = true;
+    });
+    raiz.addEventListener('pointerleave', () => (encima = false));
+    pista.addEventListener('pointerdown', () => (ultimoToque = Date.now()), { passive: true });
+    pista.addEventListener('touchstart', () => (ultimoToque = Date.now()), { passive: true });
+    // solo el foco de teclado frena el carrusel (un clic con el mouse no lo deja pausado)
+    raiz.addEventListener('focusin', (e) => (conFoco = (e.target as HTMLElement).matches(':focus-visible')));
+    raiz.addEventListener('focusout', (e) => {
+      if (!raiz.contains(e.relatedTarget as Node)) conFoco = false;
+    });
+
+    new IntersectionObserver(([e]) => (enVista = e.isIntersecting), { threshold: 0.35 }).observe(raiz);
+    window.addEventListener('resize', () => ir(actual, false));
+
+    const ajustarMovimiento = () => raiz.classList.toggle('sin-auto', quieto.matches);
+    quieto.addEventListener('change', ajustarMovimiento);
+    ajustarMovimiento();
+
+    raiz.classList.add('listo');
+    programar();
+  }
+</script>
 
 <style>
   .tablero {
     position: relative;
-    padding: clamp(18px, 2.4vw, 30px);
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    gap: clamp(8px, 1.2vw, 14px);
+    aspect-ratio: 1;
+    padding: clamp(14px, 2.2vw, 26px);
     border-radius: var(--r-md);
     background-color: var(--musgo);
     background-image:
@@ -67,7 +249,6 @@ const ganchos = [
     justify-content: space-between;
     gap: 12px;
     padding: 8px 12px;
-    margin-bottom: clamp(8px, 1.6vw, 18px);
     border-radius: var(--r-xs);
     background: var(--hueso);
     color: var(--tinta);
@@ -77,84 +258,110 @@ const ganchos = [
     text-transform: uppercase;
     box-shadow: 0 6px 14px -8px rgb(0 0 0 / 0.6);
   }
-  .tablero-grilla {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    list-style: none;
+
+  /* ── Pista: una pieza por vista, deslizable ── */
+  .mostrador-pista {
+    display: flex;
+    min-height: 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    border-radius: var(--r-sm);
+  }
+  .mostrador-pista::-webkit-scrollbar {
+    display: none;
+  }
+  .pieza {
+    flex: 0 0 100%;
+    min-width: 0;
+    scroll-snap-align: center;
+    scroll-snap-stop: always;
   }
   .gancho {
     position: relative;
-    display: grid;
-    justify-items: center;
-    padding: 14px 6px 6px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    height: 100%;
+    padding-top: 6px;
     color: inherit;
     text-decoration: none;
     -webkit-tap-highlight-color: transparent;
   }
   .gancho-clavo {
-    width: 11px;
-    height: 11px;
+    flex: none;
+    width: 14px;
+    height: 14px;
     border-radius: 50%;
-    background: radial-gradient(circle at 35% 30%, #fff 0 1.5px, #c9c3b4 2.5px, #7d786c 100%);
-    box-shadow: 0 2px 3px rgb(0 0 0 / 0.45);
+    background: radial-gradient(circle at 35% 30%, #fff 0 1.8px, #c9c3b4 3px, #7d786c 100%);
+    box-shadow: 0 2px 4px rgb(0 0 0 / 0.45);
     z-index: 1;
+  }
+  .gancho-cuerpo {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+    aspect-ratio: 1;
+    max-width: 76%;
+    margin-top: -8px;
   }
   .gancho-pieza {
     display: block;
-    width: 78%;
-    aspect-ratio: 1;
-    margin-top: -6px;
+    width: 100%;
+    height: 100%;
     transform: rotate(var(--r));
     transform-origin: 50% 0;
-    filter: drop-shadow(0 6px 5px rgb(0 0 0 / 0.28));
-    transition: transform 700ms var(--ease-rebote);
+    filter: drop-shadow(0 10px 8px rgb(0 0 0 / 0.3));
   }
   .gancho-pieza :global(.picto) {
     width: 100%;
     height: 100%;
     --picto-fondo: var(--musgo);
   }
-  .gancho:hover .gancho-pieza,
-  .gancho:focus-visible .gancho-pieza {
-    animation: hamaca 1.1s var(--ease-out);
-  }
   .gancho-tag {
     position: absolute;
-    right: 6%;
-    bottom: 10%;
+    right: -4%;
+    bottom: 8%;
     display: grid;
-    padding: 5px 8px 5px 14px;
-    border-radius: 2px 4px 4px 2px;
+    padding: 7px 12px 7px 20px;
+    border-radius: 2px 5px 5px 2px;
     background: var(--hueso);
     color: var(--tinta);
     font-family: var(--mono);
     line-height: 1.15;
     transform: rotate(calc(var(--r) * -1.6));
-    clip-path: polygon(8px 0, 100% 0, 100% 100%, 8px 100%, 0 50%);
-    box-shadow: 0 4px 10px -4px rgb(0 0 0 / 0.5);
+    transform-origin: 0 50%;
+    clip-path: polygon(11px 0, 100% 0, 100% 100%, 11px 100%, 0 50%);
+    box-shadow: 0 6px 14px -6px rgb(0 0 0 / 0.55);
     transition: transform var(--t-panel) var(--ease-rebote);
   }
   .gancho-tag::before {
     content: '';
     position: absolute;
-    left: 6px;
+    left: 8px;
     top: 50%;
-    width: 4px;
-    height: 4px;
-    margin-top: -2px;
+    width: 5px;
+    height: 5px;
+    margin-top: -2.5px;
     border-radius: 50%;
     background: var(--musgo);
   }
   .gancho-cod {
-    font-size: 9px;
+    font-size: 11px;
     color: var(--gris);
     letter-spacing: 0.06em;
   }
   .gancho-txt {
-    font-size: 11px;
+    font-size: clamp(13px, 1.3vw, 16px);
     font-weight: 600;
-    letter-spacing: 0.04em;
+    letter-spacing: 0.05em;
     text-transform: uppercase;
+  }
+  .gancho:hover .gancho-pieza,
+  .gancho:focus-visible .gancho-pieza {
+    animation: hamaca 1.1s var(--ease-out);
   }
   .gancho:hover .gancho-tag {
     transform: rotate(0deg) translateY(-2px);
@@ -162,6 +369,51 @@ const ganchos = [
   .gancho:focus-visible {
     outline-offset: -4px;
     border-radius: var(--r-md);
+  }
+
+  /* La pieza que llega se hamaca en su clavo; la primera "cae" al cargar */
+  .pieza.llega .gancho-pieza {
+    animation: llega 1.5s var(--ease-in-out);
+  }
+  .pieza.llega .gancho-tag {
+    animation: llega-tag 1.5s var(--ease-in-out);
+  }
+  :global(.js) .pieza.activa:not(.llega) .gancho-pieza {
+    animation: cuelga 900ms var(--ease-rebote) both 250ms;
+  }
+  @keyframes llega {
+    0% {
+      transform: rotate(var(--r));
+    }
+    22% {
+      transform: rotate(calc(var(--r) - 8deg));
+    }
+    50% {
+      transform: rotate(calc(var(--r) + 6deg));
+    }
+    70% {
+      transform: rotate(calc(var(--r) - 2.8deg));
+    }
+    86% {
+      transform: rotate(calc(var(--r) + 1deg));
+    }
+    100% {
+      transform: rotate(var(--r));
+    }
+  }
+  @keyframes llega-tag {
+    0% {
+      transform: rotate(calc(var(--r) * -1.6));
+    }
+    28% {
+      transform: rotate(calc(var(--r) * -1.6 + 9deg));
+    }
+    58% {
+      transform: rotate(calc(var(--r) * -1.6 - 5deg));
+    }
+    100% {
+      transform: rotate(calc(var(--r) * -1.6));
+    }
   }
   @keyframes hamaca {
     0% {
@@ -180,34 +432,120 @@ const ganchos = [
       transform: rotate(var(--r));
     }
   }
-  /* entrada: las piezas "caen" a su gancho */
-  :global(.js) .gancho-pieza {
-    animation: cuelga 900ms var(--ease-rebote) both;
-    animation-delay: calc(var(--d) + 250ms);
-  }
   @keyframes cuelga {
     from {
       opacity: 0;
       transform: translateY(-14px) rotate(calc(var(--r) * -3));
     }
   }
+
+  /* ── Controles: flechas, puntos y pausa (solo con JavaScript) ── */
+  .mostrador-controles {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+  :global(.js) .mostrador-controles {
+    display: flex;
+  }
+  .mostrador-btn {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border: 1.5px solid rgb(245 241 232 / 0.4);
+    border-radius: 50%;
+    color: var(--hueso);
+    transition:
+      background-color var(--t-ui) var(--ease-out),
+      color var(--t-ui) var(--ease-out),
+      border-color var(--t-ui) var(--ease-out);
+  }
+  .mostrador-btn svg {
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .mostrador-btn .ico-play {
+    fill: currentColor;
+    stroke-width: 1.4;
+  }
+  .mostrador-btn:hover {
+    background: var(--hueso);
+    border-color: var(--hueso);
+    color: var(--tinta);
+  }
+  .mostrador-pausa {
+    margin-left: 4px;
+  }
+  .ico-play,
+  .en-pausa .ico-pausa {
+    display: none;
+  }
+  .en-pausa .ico-play {
+    display: block;
+  }
+  .sin-auto .mostrador-pausa {
+    display: none;
+  }
+  .mostrador-puntos {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    padding-inline: 4px;
+  }
+  .punto {
+    display: grid;
+    place-items: center;
+    width: 20px;
+    height: 28px;
+  }
+  .punto::before {
+    content: '';
+    width: 7px;
+    height: 7px;
+    border-radius: 99px;
+    background: rgb(245 241 232 / 0.38);
+    transition:
+      width var(--t-ui) var(--ease-out),
+      background-color var(--t-ui) var(--ease-out);
+  }
+  .punto:hover::before {
+    background: rgb(245 241 232 / 0.7);
+  }
+  .punto[aria-current='true']::before {
+    width: 18px;
+    background: var(--oro);
+  }
+  .punto[aria-current='true'] {
+    width: 30px;
+  }
+
   @media (max-width: 719px) {
-    .tablero-grilla li:nth-child(n + 7) {
-      display: none;
-    }
-    .gancho {
-      padding-top: 10px;
+    .gancho-cuerpo {
+      max-width: 72%;
     }
     .gancho-tag {
-      right: 2%;
-      bottom: 6%;
-      padding: 4px 6px 4px 12px;
+      right: -8%;
+      padding: 6px 10px 6px 18px;
     }
     .gancho-cod {
-      display: none;
+      font-size: 10px;
     }
-    .gancho-txt {
-      font-size: 9.5px;
+    .mostrador-btn {
+      width: 32px;
+      height: 32px;
+    }
+    .punto {
+      width: 16px;
+    }
+    .punto[aria-current='true'] {
+      width: 26px;
     }
   }
 </style>

@@ -147,7 +147,7 @@ const contar = (slug: string) => productos.filter((p) => p.categoria === slug).l
     <div class="contenedor temporada-in">
       <div class="temporada-texto">
         <p class="etiqueta">Temporada de verano</p>
-        <h2 class="titulo" id="temporada-titulo">Pileta lista, verano tranquilo.</h2>
+        <h2 class="display temporada-titulo" id="temporada-titulo">Pileta lista, verano tranquilo.</h2>
         <p class="bajada">
           Cloro, pastillas, alguicidas, clarificadores y todo para limpiarla. Calculá los litros de tu pileta y mandanos el
           dato: te decimos qué usar y cuánto.
@@ -165,41 +165,6 @@ const contar = (slug: string) => productos.filter((p) => p.categoria === slug).l
       </div>
       <div data-aparece>
         <PoolCalculator />
-      </div>
-    </div>
-  </section>
-
-  <!-- ── Cómo comprar ──────────────────────────────────── -->
-  <section class="seccion pasos" id="como-comprar" aria-labelledby="pasos-titulo">
-    <div class="contenedor">
-      <header class="cabecera-seccion">
-        <p class="etiqueta">Sin vueltas</p>
-        <h2 class="titulo" id="pasos-titulo">Cómo comprar</h2>
-      </header>
-      <div class="regla pasos-regla" aria-hidden="true"></div>
-      <ol class="pasos-lista" role="list">
-        <li data-aparece style="--i:0">
-          <span class="num-contorno paso-num" aria-hidden="true">01</span>
-          <h3 class="subtitulo">Elegí</h3>
-          <p>Recorré los módulos y tocá “Agregar” en lo que necesitás. ¿No lo encontrás? Consultanos igual.</p>
-        </li>
-        <li data-aparece style="--i:1">
-          <span class="num-contorno paso-num" aria-hidden="true">02</span>
-          <h3 class="subtitulo">Enviá</h3>
-          <p>Mandanos el pedido por WhatsApp con un toque. Te confirmamos precio, stock y alternativas.</p>
-        </li>
-        <li data-aparece style="--i:2">
-          <span class="num-contorno paso-num" aria-hidden="true">03</span>
-          <h3 class="subtitulo">Retirá o recibí</h3>
-          <p>Pasá a buscarlo por el local o coordinamos el envío a tu casa u obra.</p>
-        </li>
-      </ol>
-      <div class="pasos-cta">
-        <button type="button" class="btn btn-musgo" data-abrir-pedido>
-          <Icon name="pedido" />
-          Ver mi pedido
-        </button>
-        <a class="link-flecha" href={url('/contacto#preguntas')}>Preguntas frecuentes <Icon name="flecha" /></a>
       </div>
     </div>
   </section>
@@ -663,8 +628,10 @@ const contar = (slug: string) => productos.filter((p) => p.categoria === slug).l
   .temporada-texto .etiqueta {
     color: var(--azul);
   }
-  .temporada-texto .titulo {
+  .temporada-titulo {
+    font-size: clamp(50px, 7.4vw, 108px);
     color: var(--azul);
+    text-wrap: balance;
   }
   .temporada-pictos {
     display: flex;
@@ -680,49 +647,6 @@ const contar = (slug: string) => productos.filter((p) => p.categoria === slug).l
     border-radius: 50%;
     background: #fff;
     box-shadow: 0 8px 18px -12px rgb(0 29 130 / 0.55);
-  }
-
-  /* ── Pasos ── */
-  .pasos-regla {
-    margin-bottom: 28px;
-  }
-  .pasos-lista {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: clamp(24px, 4vw, 64px);
-    list-style: none;
-  }
-  .pasos-lista li {
-    position: relative;
-    display: grid;
-    align-content: start;
-    gap: 12px;
-  }
-  .pasos-lista li::before {
-    content: '';
-    position: absolute;
-    top: -36px;
-    left: 0;
-    width: 3px;
-    height: 22px;
-    background: var(--oro);
-  }
-  .paso-num {
-    font-size: clamp(72px, 8vw, 112px);
-    line-height: 0.8;
-    color: var(--musgo);
-    --trazo-ancho: 2px;
-  }
-  .pasos-lista p {
-    color: var(--tinta-media);
-    max-width: 36ch;
-  }
-  .pasos-cta {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 18px 28px;
-    margin-top: clamp(36px, 4vw, 56px);
   }
 
   /* ── Visita ── */
@@ -884,22 +808,6 @@ const contar = (slug: string) => productos.filter((p) => p.categoria === slug).l
       padding-inline: 14px;
       white-space: normal;
       text-align: center;
-    }
-    .pasos-lista {
-      grid-template-columns: 1fr;
-      gap: 40px;
-    }
-    .pasos-lista li {
-      grid-template-columns: auto 1fr;
-      column-gap: 18px;
-      align-items: start;
-    }
-    .pasos-lista li::before {
-      display: none;
-    }
-    .paso-num {
-      grid-row: span 2;
-      font-size: 64px;
     }
     .visita-datos > div {
       grid-template-columns: 1fr;
