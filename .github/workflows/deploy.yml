@@ -1,0 +1,47 @@
+# Publica el sitio en GitHub Pages cada vez que se suben cambios.
+# Requisito (una sola vez): Settings → Pages → Source: "GitHub Actions".
+name: Publicar en GitHub Pages
+
+on:
+  push:
+    branches: [claude/amazing-keller-b79vba, main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Una publicación por vez; si llegan varios cambios seguidos, se publica el último.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      # Da la dirección del sitio (https://usuario.github.io) y la subcarpeta (/repositorio).
+      - name: Configurar Pages
+        id: pages
+        uses: actions/configure-pages@v5
+
+      # Instala, arma el sitio con Astro y lo deja listo para publicar.
+      - name: Armar el sitio
+        uses: withastro/action@v6
+        env:
+          SITE_URL: ${{ steps.pages.outputs.origin }}
+          BASE_PATH: ${{ steps.pages.outputs.base_path }}
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publicar
+        id: deployment
+        uses: actions/deploy-pages@v5

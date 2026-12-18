@@ -81,11 +81,21 @@ Cualquier hosting de sitios estáticos sirve. **Netlify**, **Vercel** o **Cloudf
 - carpeta a publicar: `dist`
 - variable `SITE_URL` con la dirección final (por ejemplo `https://ferreteriaparque.com.ar`), para que los links al compartir muestren la imagen y el título.
 
-Para **GitHub Pages** (sitio en un subcamino), además:
+### GitHub Pages (ya configurado)
+
+El repositorio incluye `.github/workflows/deploy.yml`, que arma y publica el sitio solo cada vez que se suben cambios a la rama principal. Queda en:
+
+**https://more2000.github.io/landing_ferreteria_parque/**
+
+La primera vez hay que activarlo: en GitHub, **Settings → Pages → Source: GitHub Actions**. El avance de cada publicación se ve en la pestaña **Actions** (tarda un par de minutos).
+
+Para probar en la compu cómo queda dentro de esa subcarpeta:
 
 ```bash
-SITE_URL=https://usuario.github.io BASE_PATH=/landing_ferreteria_parque npm run build
+SITE_URL=https://more2000.github.io BASE_PATH=/landing_ferreteria_parque npm run build
 ```
+
+Si más adelante usan un dominio propio (por ejemplo `ferreteriaparque.com.ar`), se configura en Settings → Pages → Custom domain y el sitio se adapta solo.
 
 ## Pendiente con datos reales
 
