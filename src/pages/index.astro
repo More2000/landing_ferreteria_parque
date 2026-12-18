@@ -23,7 +23,7 @@ const contar = (slug: string) => productos.filter((p) => p.categoria === slug).l
       <div class="portada-texto">
         <p class="etiqueta portada-etiqueta">
           <span class="punto" aria-hidden="true"></span>
-          Ferretería · Piletas · Jardín · Insumos
+          <span>Ferretería&nbsp;· Piletas&nbsp;· Jardín&nbsp;· Insumos</span>
         </p>
         <h1 class="display portada-titulo">
           <span class="linea">Del tarugo</span>
@@ -300,12 +300,14 @@ const contar = (slug: string) => productos.filter((p) => p.categoria === slug).l
   }
   .portada-etiqueta {
     display: flex;
-    align-items: center;
+    align-items: baseline;
     gap: 10px;
+    text-wrap: balance;
     color: var(--tinta-media);
     margin-bottom: clamp(18px, 2.4vw, 28px);
   }
   .punto {
+    flex: none;
     width: 8px;
     height: 8px;
     border-radius: 50%;
