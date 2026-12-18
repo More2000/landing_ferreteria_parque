@@ -1,7 +1,7 @@
 ---
 // Pedido: lista de productos que se envía por WhatsApp (sin pagos online).
 // La lógica está en src/scripts/pedido.ts.
-import Icon from './Icon.astro';
+import Icon, { type IconName } from './Icon.astro';
 import Picto from './Picto.astro';
 import { categorias } from '../data/categorias';
 import { site } from '../data/site';
@@ -37,8 +37,8 @@ import { url } from '../lib/utils';
             categorias.map((c) => (
               <li>
                 <a href={url(`/${c.slug}`)}>
-                  <span class="mono">{c.numero}</span> {c.nombre}
-                  <Icon name="flecha" />
+                  <Icon name={c.icono as IconName} class="atajo-icono" /> {c.nombre}
+                  <Icon name="flecha" class="atajo-flecha" />
                 </a>
               </li>
             ))
@@ -240,17 +240,18 @@ import { url } from '../lib/utils';
     font-weight: 650;
     text-decoration: none;
   }
-  .pedido-atajos .mono {
-    font-size: 12px;
-    color: var(--gris);
+  .pedido-atajos .atajo-icono {
+    width: 20px;
+    height: 20px;
+    color: var(--musgo);
   }
-  .pedido-atajos .icono {
+  .pedido-atajos .atajo-flecha {
     width: 18px;
     height: 18px;
     margin-left: auto;
     transition: transform var(--t-ui) var(--ease-out);
   }
-  .pedido-atajos a:hover .icono {
+  .pedido-atajos a:hover .atajo-flecha {
     transform: translateX(4px);
   }
 
@@ -278,6 +279,9 @@ import { url } from '../lib/utils';
     border-radius: var(--r-sm);
     background: var(--papel);
     object-fit: contain;
+  }
+  .pedido-items :global(.item-img[data-tema='agua']) {
+    background: var(--celeste-suave);
   }
   .pedido-items :global(.item-info) {
     grid-area: info;

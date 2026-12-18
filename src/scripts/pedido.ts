@@ -14,6 +14,7 @@ type Producto = {
   picto: string;
   imagen: string | null;
   precio: number | null;
+  tema?: string | null;
 };
 type Item = Producto & { cantidad: number };
 type Estado = {
@@ -63,8 +64,8 @@ function setCantidad(p: Producto, cantidad: number) {
   } else if (i >= 0) {
     estado.items[i].cantidad = n;
   } else {
-    const { slug, codigo, nombre, marca, picto, imagen, precio } = p;
-    estado.items.push({ slug, codigo, nombre, marca, picto, imagen, precio, cantidad: n });
+    const { slug, codigo, nombre, marca, picto, imagen, precio, tema = null } = p;
+    estado.items.push({ slug, codigo, nombre, marca, picto, imagen, precio, tema, cantidad: n });
   }
   guardar();
   render();
@@ -145,7 +146,8 @@ function renderLista() {
       const li = tpl.content.firstElementChild!.cloneNode(true) as HTMLLIElement;
       li.dataset.slug = i.slug;
       const img = li.querySelector('img')!;
-      img.src = i.imagen ? url(i.imagen) : `${BASE}/pictos/${i.picto}.svg`;
+      img.src = i.imagen ? url(i.imagen) : `${BASE}/pictos/${i.picto}${i.tema === 'agua' ? '-agua' : ''}.svg`;
+      if (i.tema) img.dataset.tema = i.tema;
       li.querySelector('.item-marca')!.textContent = i.marca ?? '';
       const a = li.querySelector<HTMLAnchorElement>('.item-nombre')!;
       a.textContent = i.nombre;

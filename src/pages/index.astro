@@ -41,20 +41,10 @@ const contar = (slug: string) => productos.filter((p) => p.categoria === slug).l
           Herramientas, productos para piletas, jardín e insumos de obra de las marcas que conocés. Armá tu pedido acá y
           te lo confirmamos por WhatsApp: lo retirás en el local o te lo llevamos.
         </p>
-        <div class="portada-acciones">
-          <a class="btn btn-oro" href="#modulos">
-            Recorrer la ferretería
-            <Icon name="flecha" class="icono-flecha" />
-          </a>
-          <a class="btn btn-linea" href={waLink('¡Hola! Tengo una consulta.')} target="_blank" rel="noopener">
-            <Icon name="whatsapp" />
-            Hacer una consulta
-          </a>
-        </div>
         <ul class="portada-ticket" role="list">
-          <li><Icon name="tienda" /> Retiro en el local</li>
-          <li><Icon name="camion" /> Envíos a domicilio</li>
-          <li><Icon name="consulta" /> Asesoramiento de mostrador</li>
+          <li><Icon name="tienda-llena" /> Retiro en el local</li>
+          <li><Icon name="camion-lleno" /> Envíos a domicilio</li>
+          <li><Icon name="consulta-llena" /> Asesoramiento de mostrador</li>
         </ul>
       </div>
       <div class="portada-visual">
@@ -94,7 +84,6 @@ const contar = (slug: string) => productos.filter((p) => p.categoria === slug).l
             <li data-aparece style={`--i:${i}`}>
               <a class={`mod tono-${c.tono}`} href={url(`/${c.slug}`)}>
                 <span class="mod-arriba">
-                  <span class="mod-num">Nº {c.numero}</span>
                   <span class="mod-cant">{contar(c.slug)} productos</span>
                 </span>
                 <Picto name={c.picto} class="mod-picto" stroke={1.25} />
@@ -163,13 +152,13 @@ const contar = (slug: string) => productos.filter((p) => p.categoria === slug).l
           Cloro, pastillas, alguicidas, clarificadores y todo para limpiarla. Calculá los litros de tu pileta y mandanos el
           dato: te decimos qué usar y cuánto.
         </p>
-        <div class="temporada-pictos" aria-hidden="true">
+        <div class="temporada-pictos acento-agua" aria-hidden="true">
           <Picto name="balde" stroke={1.3} />
           <Picto name="pastillas" stroke={1.3} />
           <Picto name="sacahojas" stroke={1.3} />
           <Picto name="kit" stroke={1.3} />
         </div>
-        <a class="btn btn-musgo" href={url('/piletas-y-mantenimiento')}>
+        <a class="btn btn-azul" href={url('/piletas-y-mantenimiento')}>
           Ver piletas y mantenimiento
           <Icon name="flecha" class="icono-flecha" />
         </a>
@@ -369,12 +358,6 @@ const contar = (slug: string) => productos.filter((p) => p.categoria === slug).l
   .portada-bajada {
     margin-top: clamp(20px, 2.6vw, 32px);
   }
-  .portada-acciones {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
-    margin-top: 28px;
-  }
   .portada-ticket {
     display: flex;
     flex-wrap: wrap;
@@ -395,9 +378,9 @@ const contar = (slug: string) => productos.filter((p) => p.categoria === slug).l
     gap: 8px;
   }
   .portada-ticket .icono {
-    width: 18px;
-    height: 18px;
-    color: var(--musgo);
+    width: 20px;
+    height: 20px;
+    color: var(--tinta);
   }
   .portada-visual {
     position: relative;
@@ -493,28 +476,16 @@ const contar = (slug: string) => productos.filter((p) => p.categoria === slug).l
     transform: translateY(-6px);
     box-shadow: var(--sombra-2);
   }
-  .mod.tono-papel {
-    box-shadow: inset 0 0 0 1px var(--linea);
-  }
-  .mod.tono-papel:hover {
-    box-shadow:
-      inset 0 0 0 1px var(--linea),
-      var(--sombra-2);
-  }
   .mod-arriba {
     display: flex;
-    justify-content: space-between;
     align-items: baseline;
     font-family: var(--mono);
     font-size: 11.5px;
     letter-spacing: 0.1em;
     text-transform: uppercase;
   }
-  .mod-num {
-    font-weight: 600;
-  }
   .mod-cant {
-    opacity: 0.7;
+    opacity: 0.75;
   }
   .mod-picto {
     width: 74%;
@@ -544,14 +515,16 @@ const contar = (slug: string) => productos.filter((p) => p.categoria === slug).l
     flex-wrap: wrap;
     gap: 6px;
   }
+  /* Rubros: legibles, pero en segundo plano respecto del nombre del módulo */
   .mod-subs span {
-    padding: 4px 8px;
-    border: 1px solid currentColor;
+    padding: 5px 11px;
+    border: 1px solid color-mix(in srgb, currentColor 24%, transparent);
     border-radius: 99px;
-    font-family: var(--mono);
-    font-size: 10.5px;
-    letter-spacing: 0.04em;
-    opacity: 0.75;
+    background: color-mix(in srgb, currentColor 9%, transparent);
+    color: color-mix(in srgb, currentColor 90%, transparent);
+    font-size: 13px;
+    font-weight: 540;
+    line-height: 1.25;
   }
   .mod-ir {
     display: flex;
@@ -573,17 +546,74 @@ const contar = (slug: string) => productos.filter((p) => p.categoria === slug).l
     transform: translateX(6px);
   }
 
-  /* ── Destacados ── */
+  /* ── Destacados: fondo oscuro con estanterías de ángulo ranurado ──
+     Los estantes se alinean con las tarjetas: uno justo debajo (donde se apoyan)
+     y otro arriba, como un compartimento; los parantes cruzan todo el fondo. */
   .destacados {
-    padding-bottom: var(--seccion);
+    --pb: clamp(72px, 9vw, 124px);
+    --estante-h: clamp(330px, calc(28vw + 240px), 460px);
+    position: relative;
+    padding-block: clamp(60px, 7.5vw, 104px) var(--pb);
+    background-color: var(--musgo-noche);
+    background-image:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='22'%3E%3Cpath d='M.5 0V22M8.5 0V22' fill='none' stroke='%23fff' stroke-opacity='.13'/%3E%3Crect x='3' y='6' width='3' height='10' rx='1.5' fill='%23fff' fill-opacity='.09'/%3E%3C/svg%3E"),
+      linear-gradient(
+        to bottom,
+        transparent 0 calc(100% - 14px),
+        rgb(255 255 255 / 0.2) calc(100% - 14px) calc(100% - 12px),
+        transparent calc(100% - 12px) calc(100% - 7px),
+        rgb(255 255 255 / 0.07) calc(100% - 7px) calc(100% - 6px),
+        transparent calc(100% - 6px)
+      );
+    background-size:
+      240px 22px,
+      100% var(--estante-h);
+    background-repeat: repeat, repeat-y;
+    background-position:
+      center top,
+      center bottom calc(var(--pb) + 16px);
+    color: var(--hueso);
+  }
+  .destacados .etiqueta {
+    color: var(--oro);
+  }
+  .destacados .cabecera-seccion {
+    margin-bottom: clamp(44px, 5vw, 64px);
+  }
+  .destacados .flecha-btn {
+    border-color: rgb(245 241 232 / 0.32);
+    color: var(--hueso);
+  }
+  .destacados .flecha-btn:hover:not(:disabled) {
+    background: var(--hueso);
+    border-color: var(--hueso);
+    color: var(--tinta);
+  }
+  /* El estante donde se apoyan los productos: queda fijo mientras pasan las tarjetas */
+  .destacados .pista {
+    padding-top: 6px;
+    padding-bottom: 30px;
+    background:
+      linear-gradient(
+        to top,
+        transparent 0 4px,
+        rgb(0 0 0 / 0.28) 4px 12px,
+        rgb(245 241 232 / 0.3) 12px 14px,
+        rgb(245 241 232 / 0.09) 14px 30px,
+        transparent 30px
+      );
+  }
+  .destacados .pista :global(.producto) {
+    color: var(--tinta);
+    border-color: transparent;
+    box-shadow: 0 16px 24px -18px rgb(0 0 0 / 0.9);
   }
 
   /* ── Temporada ── */
   .temporada {
     position: relative;
-    margin-top: 34px;
     padding-block: clamp(64px, 8vw, 116px);
-    background: var(--musgo-suave);
+    background: var(--celeste-suave);
   }
   .olas {
     position: absolute;
@@ -596,7 +626,7 @@ const contar = (slug: string) => productos.filter((p) => p.categoria === slug).l
   .olas svg {
     width: 200%;
     height: 100%;
-    fill: var(--musgo-suave);
+    fill: var(--celeste-suave);
     animation: olas 16s linear infinite;
   }
   @keyframes olas {
@@ -613,7 +643,7 @@ const contar = (slug: string) => productos.filter((p) => p.categoria === slug).l
     background: repeating-radial-gradient(
       circle at 100% 120%,
       transparent 0 34px,
-      rgb(45 74 61 / 0.06) 35px 36px
+      rgb(0 40 179 / 0.07) 35px 36px
     );
     pointer-events: none;
   }
@@ -631,25 +661,25 @@ const contar = (slug: string) => productos.filter((p) => p.categoria === slug).l
     gap: 20px;
   }
   .temporada-texto .etiqueta {
-    color: var(--musgo);
+    color: var(--azul);
   }
   .temporada-texto .titulo {
-    color: var(--musgo-hondo);
+    color: var(--azul);
   }
   .temporada-pictos {
     display: flex;
     gap: 12px;
     margin-block: 4px 8px;
-    color: var(--musgo-hondo);
-    --picto-fondo: var(--hueso);
+    color: var(--azul);
+    --picto-fondo: #fff;
   }
   .temporada-pictos .picto {
     width: 72px;
     height: 72px;
     padding: 12px;
     border-radius: 50%;
-    background: var(--hueso);
-    box-shadow: 0 8px 18px -12px rgb(28 48 39 / 0.6);
+    background: #fff;
+    box-shadow: 0 8px 18px -12px rgb(0 29 130 / 0.55);
   }
 
   /* ── Pasos ── */
@@ -814,9 +844,6 @@ const contar = (slug: string) => productos.filter((p) => p.categoria === slug).l
     .sello {
       display: none;
     }
-    .portada-acciones .btn {
-      flex: 1 1 100%;
-    }
     .portada-ticket {
       gap: 10px 16px;
       font-size: 10.5px;
@@ -840,14 +867,23 @@ const contar = (slug: string) => productos.filter((p) => p.categoria === slug).l
     }
     .mod-bajada,
     .mod-subs,
-    .mod-ir,
-    .mod-cant {
+    .mod-ir {
       display: none;
+    }
+    .mod-arriba {
+      font-size: 10px;
+      letter-spacing: 0.08em;
     }
     .temporada-pictos .picto {
       width: 58px;
       height: 58px;
       padding: 10px;
+    }
+    .temporada-texto .btn {
+      width: 100%;
+      padding-inline: 14px;
+      white-space: normal;
+      text-align: center;
     }
     .pasos-lista {
       grid-template-columns: 1fr;

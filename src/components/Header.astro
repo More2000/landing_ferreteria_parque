@@ -44,7 +44,7 @@ const horario = site.horarios[0];
   <div class="contenedor barra">
     <Logo class="cabecera-logo" />
 
-    <form class="buscador" id="buscador" action={url('/buscar')} method="get" role="search" data-buscador>
+    <form class="buscador" id="buscador" action={url('/buscar')} method="get" role="search" aria-label="Buscar productos" data-buscador>
       <label class="sr-only" for="buscar-q">Buscar productos</label>
       <Icon name="buscar" class="buscador-lupa" />
       <input
@@ -90,20 +90,18 @@ const horario = site.horarios[0];
       </li>
       {
         categorias.map((c) => (
-          <li class="modulo">
+          <li class="modulo" data-tono={c.tono}>
             <a
               class="modulos-link"
               href={url(`/${c.slug}`)}
               aria-current={actual === c.slug ? 'page' : undefined}
             >
-              <span class="modulo-num">{c.numero}</span>
               {c.nombre}
               <Icon name="chevron-abajo" class="modulo-flecha" />
             </a>
             <div class="mega">
               <div class="contenedor mega-in">
                 <div class="mega-intro">
-                  <p class="etiqueta">Módulo Nº {c.numero}</p>
                   <p class="mega-titulo">{c.nombre}</p>
                   <p class="mega-bajada">{c.descripcion}</p>
                   <a class="link-flecha" href={url(`/${c.slug}`)}>
@@ -115,7 +113,7 @@ const horario = site.horarios[0];
                     <li>
                       <a href={url(`/${c.slug}?sub=${s.slug}`)}>
                         <span>{s.nombre}</span>
-                        <span class="mega-n">{String(contar(c.slug, s.slug)).padStart(2, '0')}</span>
+                        <span class="mega-n">{contar(c.slug, s.slug)}</span>
                       </a>
                     </li>
                   ))}
@@ -303,9 +301,19 @@ const horario = site.horarios[0];
     width: 22px;
     height: 22px;
   }
-  .accion-consultas:hover,
   .accion-buscar:hover {
     background: var(--papel);
+  }
+  /* Consultas: recuadro oro, como los botones principales del sitio */
+  .accion-consultas {
+    background: var(--oro);
+    color: var(--tinta);
+  }
+  .accion-consultas:hover {
+    background: var(--oro-claro);
+  }
+  .accion-consultas[aria-current='page'] {
+    box-shadow: inset 0 0 0 2px var(--tinta);
   }
   .accion-pedido {
     background: var(--musgo);
@@ -396,17 +404,13 @@ const horario = site.horarios[0];
   .modulos-lista > li:first-child .modulos-link::after {
     left: 0;
   }
+  .modulo[data-tono='agua'] > .modulos-link::after {
+    background: var(--celeste);
+  }
   .modulos-link:hover::after,
   .modulos-link[aria-current='page']::after,
   .modulo:focus-within > .modulos-link::after {
     transform: scaleX(1);
-  }
-  .modulo-num {
-    font-family: var(--mono);
-    font-size: 11px;
-    font-weight: 500;
-    color: var(--gris);
-    letter-spacing: 0;
   }
   .modulo-flecha {
     width: 15px;
@@ -419,12 +423,25 @@ const horario = site.horarios[0];
   }
   .modulos-contacto {
     margin-left: auto;
+    display: flex;
+    align-items: center;
   }
   .modulos-contacto .modulos-link {
-    padding-right: 0;
+    height: 34px;
+    padding: 0 14px;
+    border-radius: var(--r-sm);
+    background: var(--oro);
+    color: var(--tinta);
+    transition: background-color var(--t-ui) var(--ease-out);
+  }
+  .modulos-contacto .modulos-link:hover {
+    background: var(--oro-claro);
   }
   .modulos-contacto .modulos-link::after {
-    right: 0;
+    display: none;
+  }
+  .modulos-contacto .modulos-link[aria-current='page'] {
+    box-shadow: inset 0 0 0 2px var(--tinta);
   }
   .modulos-contacto .icono {
     width: 18px;
@@ -466,9 +483,6 @@ const horario = site.horarios[0];
     display: grid;
     align-content: start;
     gap: 12px;
-  }
-  .mega-intro .etiqueta {
-    color: var(--gris);
   }
   .mega-titulo {
     font-size: 44px;
@@ -525,6 +539,64 @@ const horario = site.horarios[0];
     height: 100%;
   }
 
+  /* ── Notebooks chicas: todo en una fila sin apretar el buscador ── */
+  @media (min-width: 960px) and (max-width: 1199px) {
+    .barra {
+      gap: 20px;
+    }
+    .cabecera-logo {
+      --logo-h: 40px;
+    }
+    .buscador-input {
+      padding-right: 92px;
+      font-size: 14.5px;
+    }
+    .buscador-btn {
+      padding: 0 12px;
+    }
+    .accion {
+      padding: 0 13px;
+    }
+    .accion-pedido {
+      padding-right: 10px;
+    }
+    .modulos-link {
+      padding: 0 9px;
+      font-size: 13.5px;
+      letter-spacing: 0.035em;
+    }
+    .modulos-link::after {
+      left: 9px;
+      right: 9px;
+    }
+    .modulos-contacto .modulos-link {
+      padding: 0 12px;
+    }
+  }
+
+  @media (min-width: 960px) and (max-width: 1023px) {
+    .barra {
+      gap: 14px;
+    }
+    .cabecera-logo {
+      --logo-h: 36px;
+    }
+    .buscador-input {
+      padding-right: 84px;
+      font-size: 14px;
+    }
+    .buscador-btn {
+      padding: 0 10px;
+      font-size: 12px;
+    }
+    .accion {
+      padding: 0 11px;
+    }
+    .modulos-contacto .icono {
+      display: none;
+    }
+  }
+
   /* ── Celular y tablet ── */
   @media (max-width: 959px) {
     .modulos {
@@ -532,10 +604,10 @@ const horario = site.horarios[0];
     }
     .barra {
       min-height: 62px;
-      gap: 12px;
+      gap: 10px;
     }
     .cabecera-logo {
-      --logo-h: 38px;
+      --logo-h: 40px;
     }
     .acciones {
       gap: 2px;
@@ -560,6 +632,16 @@ const horario = site.horarios[0];
     }
     .accion[aria-expanded='true'] {
       background: var(--papel);
+    }
+    .accion-consultas {
+      background: none;
+      color: inherit;
+    }
+    .accion-consultas:hover {
+      background: var(--papel);
+    }
+    .accion-consultas[aria-current='page'] {
+      box-shadow: none;
     }
     .accion-pedido {
       background: none;
@@ -603,6 +685,17 @@ const horario = site.horarios[0];
     }
     .buscador-btn {
       right: calc(var(--margen) + 5px);
+    }
+  }
+  @media (max-width: 719px) {
+    .cabecera-logo {
+      --logo-h: clamp(25px, 8.1vw, 36px);
+    }
+  }
+  @media (max-width: 379px) {
+    .accion {
+      width: 41px;
+      height: 44px;
     }
   }
   @keyframes baja {

@@ -18,6 +18,8 @@ interface Props {
 const { categoria: c } = Astro.props;
 const lista = productos.filter((p) => p.categoria === c.slug);
 const otras = categorias.filter((x) => x.slug !== c.slug);
+const contar = (slug: string) => productos.filter((p) => p.categoria === slug).length;
+const agua = c.tono === 'agua';
 ---
 
 <Base titulo={c.nombre} descripcion={c.descripcion} actual={c.slug}>
@@ -29,22 +31,17 @@ const otras = categorias.filter((x) => x.slug !== c.slug);
           <span aria-hidden="true">/</span>
           <span aria-current="page">{c.nombre}</span>
         </nav>
-        <p class="etiqueta cat-etiqueta">Módulo Nº {c.numero}</p>
+        <p class="etiqueta cat-etiqueta">{lista.length} productos · {c.subcategorias.length} rubros</p>
         <h1 class="display cat-titulo">{c.nombre}</h1>
         <p class="cat-desc">{c.descripcion}</p>
-        <p class="cat-datos">
-          <span>{lista.length} productos</span>
-          <span>{c.subcategorias.length} rubros</span>
-        </p>
       </div>
       <div class="cat-visual" aria-hidden="true">
-        <span class="cat-numero num-contorno">{c.numero}</span>
         <Picto name={c.picto} class="cat-picto" stroke={1.15} />
       </div>
     </div>
   </section>
 
-  <section class="cat-catalogo">
+  <section class:list={['cat-catalogo', agua && 'catalogo-agua']}>
     <Catalog
       productos={lista}
       opciones={c.subcategorias}
@@ -55,13 +52,13 @@ const otras = categorias.filter((x) => x.slug !== c.slug);
   </section>
 
   <section class="contenedor cat-ayuda">
-    <div class="ayuda">
+    <div class:list={['ayuda', agua && 'ayuda-agua']}>
       <Icon name="consulta" class="ayuda-icono" />
       <div>
         <p class="ayuda-titulo">¿No encontrás lo que buscás?</p>
         <p class="ayuda-texto">Esto es una parte de lo que hay en el local. Mandanos una foto o la medida y te decimos si lo tenemos.</p>
       </div>
-      <a class="btn btn-oro" href={waLink(`¡Hola! Estoy buscando algo de ${c.nombre.toLowerCase()} y quería consultar.`)} target="_blank" rel="noopener">
+      <a class:list={['btn', agua ? 'btn-azul' : 'btn-oro']} href={waLink(`¡Hola! Estoy buscando algo de ${c.nombre.toLowerCase()} y quería consultar.`)} target="_blank" rel="noopener">
         <Icon name="whatsapp" />
         Consultar
       </a>
@@ -74,7 +71,7 @@ const otras = categorias.filter((x) => x.slug !== c.slug);
           otras.map((o) => (
             <li>
               <a href={url(`/${o.slug}`)} class={`otra tono-${o.tono}`}>
-                <span class="otra-num">Nº {o.numero}</span>
+                <span class="otra-num">{contar(o.slug)} productos</span>
                 <span class="otra-nombre">{o.nombre}</span>
                 <Picto name={o.picto} class="otra-picto" stroke={1.3} />
                 <Icon name="flecha" class="otra-flecha" />
@@ -142,21 +139,6 @@ const otras = categorias.filter((x) => x.slug !== c.slug);
     font-size: clamp(16px, 1.4vw, 18.5px);
     opacity: 0.88;
   }
-  .cat-datos {
-    display: flex;
-    gap: 20px;
-    margin-top: 22px;
-    font-family: var(--mono);
-    font-size: 12px;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-  }
-  .cat-datos span {
-    padding: 6px 10px;
-    border: 1px solid currentColor;
-    border-radius: 99px;
-    opacity: 0.85;
-  }
   .cat-visual {
     position: relative;
     display: grid;
@@ -166,15 +148,6 @@ const otras = categorias.filter((x) => x.slug !== c.slug);
     justify-self: end;
     width: 100%;
     max-width: 340px;
-  }
-  .cat-numero {
-    position: absolute;
-    inset: 0;
-    display: grid;
-    place-items: center;
-    font-size: 300px;
-    line-height: 1;
-    opacity: 0.18;
   }
   .cat-picto {
     position: relative;
@@ -192,6 +165,18 @@ const otras = categorias.filter((x) => x.slug !== c.slug);
   }
   .cat-catalogo {
     padding-top: 0;
+  }
+  /* Piletas: filtros activos en azul */
+  .catalogo-agua :global(.chip[aria-pressed='true']) {
+    background: var(--azul);
+    border-color: var(--azul);
+    color: #fff;
+  }
+  .ayuda-agua {
+    border-color: rgb(0 40 179 / 0.35);
+  }
+  .ayuda-agua .ayuda-icono {
+    color: var(--azul);
   }
 
   .cat-ayuda {
@@ -287,9 +272,6 @@ const otras = categorias.filter((x) => x.slug !== c.slug);
     .cat-in {
       min-height: 0;
     }
-    .cat-numero {
-      font-size: 220px;
-    }
     .otras ul {
       grid-template-columns: 1fr;
     }
@@ -321,11 +303,6 @@ const otras = categorias.filter((x) => x.slug !== c.slug);
       font-size: 15.5px;
       margin-top: 14px;
     }
-    .cat-datos {
-      gap: 8px;
-      margin-top: 16px;
-      font-size: 11px;
-    }
     .cat-visual {
       position: absolute;
       top: 12px;
@@ -333,9 +310,6 @@ const otras = categorias.filter((x) => x.slug !== c.slug);
       width: 88px;
       height: 88px;
       max-width: none;
-    }
-    .cat-numero {
-      display: none;
     }
     .cat-picto {
       width: 100%;

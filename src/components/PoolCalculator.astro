@@ -45,7 +45,7 @@ import { waLink } from '../lib/utils';
     <span class="calc-unidad">litros</span>
   </div>
 
-  <a class="btn btn-oro btn-bloque" data-calc-wa href={waLink('¡Hola! Quería una recomendación para el mantenimiento de mi pileta.')} target="_blank" rel="noopener">
+  <a class="btn btn-azul btn-bloque" data-calc-wa href={waLink('¡Hola! Quería una recomendación para el mantenimiento de mi pileta.')} target="_blank" rel="noopener">
     <Icon name="whatsapp" />
     Pedir recomendación
   </a>
@@ -99,8 +99,8 @@ import { waLink } from '../lib/utils';
     gap: 18px;
     padding: clamp(20px, 2.6vw, 32px);
     border-radius: var(--r-md);
-    background: var(--hueso);
-    box-shadow: var(--sombra-2);
+    background: #fff;
+    box-shadow: 0 30px 60px -30px rgb(0 29 130 / 0.45);
   }
   .calc-titulo {
     font-size: 24px;
@@ -119,7 +119,7 @@ import { waLink } from '../lib/utils';
     padding: 4px;
     border: 0;
     border-radius: var(--r-sm);
-    background: var(--papel);
+    background: var(--celeste-suave);
   }
   .calc-forma label {
     position: relative;
@@ -142,11 +142,11 @@ import { waLink } from '../lib/utils';
       color var(--t-ui) var(--ease-out);
   }
   .calc-forma input:checked + span {
-    background: var(--musgo);
-    color: var(--hueso);
+    background: var(--azul);
+    color: #fff;
   }
   .calc-forma input:focus-visible + span {
-    outline: 2.5px solid var(--oro);
+    outline: 2.5px solid var(--celeste);
     outline-offset: 2px;
   }
   .calc-campos {
@@ -195,8 +195,8 @@ import { waLink } from '../lib/utils';
   }
   .calc-campo input:focus {
     outline: none;
-    border-color: var(--musgo);
-    box-shadow: 0 0 0 4px rgb(218 165 32 / 0.35);
+    border-color: var(--azul);
+    box-shadow: 0 0 0 4px rgb(24 131 255 / 0.3);
   }
   .calc-campo i {
     position: absolute;
@@ -228,7 +228,7 @@ import { waLink } from '../lib/utils';
     font-stretch: 66%;
     font-weight: 850;
     line-height: 0.9;
-    color: var(--musgo);
+    color: var(--azul);
     font-variant-numeric: tabular-nums;
   }
 </style>

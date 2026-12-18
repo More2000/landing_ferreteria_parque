@@ -39,7 +39,7 @@ const Tag = enlace ? 'a' : 'span';
     --logo-h: 46px;
     display: inline-flex;
     align-items: center;
-    gap: calc(var(--logo-h) * 0.2);
+    gap: calc(var(--logo-h) * 0.22);
     color: var(--musgo);
     text-decoration: none;
     flex: none;
@@ -64,25 +64,22 @@ const Tag = enlace ? 'a' : 'span';
   a.logo:hover .logo-pino {
     transform: translateY(-1.5px) rotate(-4deg);
   }
+  /* "FERRETERÍA PARQUE" en una sola fila: mismo tamaño, distinto peso. */
   .logo-texto {
     display: flex;
-    flex-direction: column;
-    line-height: 0.86;
+    align-items: baseline;
+    gap: 0.26em;
+    font-size: calc(var(--logo-h) * 0.6);
+    font-stretch: 68%;
+    line-height: 1;
+    letter-spacing: 0.01em;
+    text-transform: uppercase;
+    white-space: nowrap;
   }
   .logo-sup {
-    font-family: var(--mono);
-    font-size: calc(var(--logo-h) * 0.205);
-    font-weight: 500;
-    letter-spacing: 0.32em;
-    text-transform: uppercase;
-    margin-bottom: calc(var(--logo-h) * 0.075);
-    padding-left: 0.08em;
+    font-weight: 560;
   }
   .logo-nombre {
-    font-size: calc(var(--logo-h) * 0.8);
-    font-stretch: 68%;
-    font-weight: 850;
-    letter-spacing: 0.005em;
-    text-transform: uppercase;
+    font-weight: 870;
   }
 </style>

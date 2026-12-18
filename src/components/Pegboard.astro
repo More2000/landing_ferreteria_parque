@@ -2,6 +2,7 @@
 // Tablero perforado con herramientas colgadas: el "mostrador" del inicio.
 import Picto from './Picto.astro';
 import { productoPorSlug } from '../data/productos';
+import { categoriaPorSlug } from '../data/categorias';
 import { url } from '../lib/utils';
 
 const ganchos = [
@@ -20,14 +21,14 @@ const ganchos = [
 ---
 
 <div class="tablero" aria-label="Algunas de las cosas que vas a encontrar" role="group">
-  <p class="tablero-rotulo"><span>Tablero Nº 1</span><span>Tocá una pieza</span></p>
+  <p class="tablero-rotulo"><span>El mostrador</span><span>Tocá una pieza</span></p>
   <ul class="tablero-grilla" role="list">
     {
       ganchos.map((g, i) => (
         <li style={`--r:${g.r}deg;--d:${i * 70}ms`}>
           <a class="gancho" href={url(`/producto/${g.slug}`)}>
             <span class="gancho-clavo" aria-hidden="true" />
-            <span class="gancho-pieza">
+            <span class:list={['gancho-pieza', categoriaPorSlug[g.producto.categoria]?.tono === 'agua' && 'acento-agua']}>
               <Picto name={g.producto.picto} stroke={1.35} />
             </span>
             <span class="gancho-tag">

@@ -1,10 +1,9 @@
 // Los cuatro módulos del catálogo (además de Inicio y Contacto).
 
-export type Tono = 'musgo' | 'papel' | 'oro' | 'tinta';
+export type Tono = 'musgo' | 'agua' | 'oro' | 'tinta';
 
 export type Categoria = {
   slug: string;
-  numero: string;
   nombre: string;
   corto: string; // para la barra inferior del celular
   icono: string; // nombre de ícono en Icon.astro
@@ -18,7 +17,6 @@ export type Categoria = {
 export const categorias: Categoria[] = [
   {
     slug: 'herramientas',
-    numero: '01',
     nombre: 'Herramientas',
     corto: 'Herramientas',
     icono: 'herramientas',
@@ -36,12 +34,11 @@ export const categorias: Categoria[] = [
   },
   {
     slug: 'piletas-y-mantenimiento',
-    numero: '02',
     nombre: 'Piletas y Mantenimiento',
     corto: 'Piletas',
     icono: 'piletas',
     picto: 'sacahojas',
-    tono: 'papel',
+    tono: 'agua',
     bajada: 'Químicos, limpieza y control del agua.',
     descripcion:
       'Cloro, alguicidas, clarificadores, sacahojas y barrefondos para tener la pileta lista toda la temporada, más selladores para las reparaciones.',
@@ -54,7 +51,6 @@ export const categorias: Categoria[] = [
   },
   {
     slug: 'bosques-y-jardin',
-    numero: '03',
     nombre: 'Bosques y Jardín',
     corto: 'Jardín',
     icono: 'jardin',
@@ -72,7 +68,6 @@ export const categorias: Categoria[] = [
   },
   {
     slug: 'insumos',
-    numero: '04',
     nombre: 'Insumos',
     corto: 'Insumos',
     icono: 'insumos',

@@ -17,6 +17,11 @@
   --musgo-medio: #436555;
   --musgo-claro: #8ea596;
   --musgo-suave: #dde6df;
+  /* Piletas y Mantenimiento: azul y celeste */
+  --azul: #0028b3;
+  --azul-hondo: #001d82;
+  --celeste: #1883ff;
+  --celeste-suave: #e8f2ff;
 
   /* Neutros cálidos (papel de catálogo) */
   --hueso: #f5f1e8;
@@ -342,6 +347,11 @@ main:focus {
   --btn-fg: var(--hueso);
   --btn-hover: var(--musgo-hondo);
 }
+.btn-azul {
+  --btn-bg: var(--azul);
+  --btn-fg: #fff;
+  --btn-hover: var(--azul-hondo);
+}
 .btn-linea {
   --btn-bg: transparent;
   --btn-fg: var(--tinta);
@@ -647,10 +657,15 @@ select.input {
   color: var(--hueso);
   --picto-fondo: var(--musgo);
 }
-.tono-papel {
-  background-color: var(--papel);
-  color: var(--tinta);
-  --picto-fondo: var(--papel);
+.tono-agua {
+  background-color: var(--azul);
+  color: #fff;
+  --picto-fondo: var(--azul);
+  --picto-acento: var(--celeste);
+}
+/* Ilustraciones de productos de piletas: detalle en celeste */
+.acento-agua {
+  --picto-acento: var(--celeste);
 }
 .tono-oro {
   background-color: var(--oro);

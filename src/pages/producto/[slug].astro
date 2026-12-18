@@ -35,6 +35,7 @@ const datos = JSON.stringify({
   picto: p.picto,
   imagen: p.imagen ?? null,
   precio: p.precio,
+  tema: categoria.tono === 'agua' ? 'agua' : null,
 });
 const consulta = `¡Hola! Quería consultar por: ${p.nombre}${marca ? ` (${marca.nombre})` : ''}, cód. ${p.codigo}.`;
 ---
@@ -57,7 +58,7 @@ const consulta = `¡Hola! Quería consultar por: ${p.nombre}${marca ? ` (${marca
 
     <article class="ficha" data-producto={datos} data-slug={p.slug}>
       <div class="ficha-visual">
-        <div class="ficha-imagen">
+        <div class:list={['ficha-imagen', categoria.tono === 'agua' && 'acento-agua']}>
           {
             p.imagen ? (
               <img src={url(p.imagen)} alt={p.nombre} width="900" height="900" />
@@ -113,9 +114,9 @@ const consulta = `¡Hola! Quería consultar por: ${p.nombre}${marca ? ` (${marca
         </div>
 
         <ul class="ficha-servicios" role="list">
-          <li><Icon name="tienda" /><span><strong>Retiro en el local</strong> Te avisamos cuando esté listo.</span></li>
-          <li><Icon name="camion" /><span><strong>Envíos a domicilio</strong> Consultá si llegamos a tu zona.</span></li>
-          <li><Icon name="consulta" /><span><strong>¿Dudas?</strong> Te asesoramos antes de comprar.</span></li>
+          <li><Icon name="tienda-llena" /><span><strong>Retiro en el local</strong> Te avisamos cuando esté listo.</span></li>
+          <li><Icon name="camion-lleno" /><span><strong>Envíos a domicilio</strong> Consultá si llegamos a tu zona.</span></li>
+          <li><Icon name="consulta-llena" /><span><strong>¿Dudas?</strong> Te asesoramos antes de comprar.</span></li>
         </ul>
 
         <button type="button" class="ficha-compartir" data-compartir>
@@ -163,7 +164,7 @@ const consulta = `¡Hola! Quería consultar por: ${p.nombre}${marca ? ` (${marca
       <section class="relacionados" aria-labelledby="rel-titulo" data-carrusel>
         <div class="contenedor rel-cabecera">
           <div>
-            <p class="etiqueta">Módulo Nº {categoria.numero}</p>
+            <p class="etiqueta">Seguí mirando</p>
             <h2 class="titulo rel-titulo" id="rel-titulo">
               Más de {categoria.nombre.toLowerCase()}
             </h2>
@@ -234,6 +235,12 @@ const consulta = `¡Hola! Quería consultar por: ${p.nombre}${marca ? ` (${marca
     background-size: 24px 24px;
     background-position: center;
     overflow: hidden;
+  }
+  .ficha-imagen.acento-agua {
+    background-color: var(--celeste-suave);
+    background-image:
+      linear-gradient(rgb(0 40 179 / 0.065) 1px, transparent 1px),
+      linear-gradient(90deg, rgb(0 40 179 / 0.065) 1px, transparent 1px);
   }
   .ficha-imagen img {
     width: 100%;
@@ -382,7 +389,7 @@ const consulta = `¡Hola! Quería consultar por: ${p.nombre}${marca ? ` (${marca
   .ficha-servicios .icono {
     width: 22px;
     height: 22px;
-    color: var(--musgo);
+    color: var(--tinta);
     margin-top: 1px;
   }
   .ficha-servicios strong {
