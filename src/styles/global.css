@@ -22,6 +22,9 @@
   --azul-hondo: #001d82;
   --celeste: #1883ff;
   --celeste-suave: #e8f2ff;
+  /* Botones de WhatsApp */
+  --wa: #25d366;
+  --wa-hondo: #1ebe5b;
 
   /* Neutros cálidos (papel de catálogo) */
   --hueso: #f5f1e8;
@@ -351,6 +354,11 @@ main:focus {
   --btn-bg: var(--azul);
   --btn-fg: #fff;
   --btn-hover: var(--azul-hondo);
+}
+.btn-wa {
+  --btn-bg: var(--wa);
+  --btn-fg: var(--tinta);
+  --btn-hover: var(--wa-hondo);
 }
 .btn-linea {
   --btn-bg: transparent;

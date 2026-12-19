@@ -41,7 +41,7 @@ const agua = c.tono === 'agua';
     </div>
   </section>
 
-  <section class:list={['cat-catalogo', agua && 'catalogo-agua']}>
+  <section class:list={['cat-catalogo', `catalogo-${c.tono}`]}>
     <Catalog
       productos={lista}
       opciones={c.subcategorias}
@@ -171,6 +171,14 @@ const agua = c.tono === 'agua';
     background: var(--azul);
     border-color: var(--azul);
     color: #fff;
+  }
+  .catalogo-oro :global(.chip[aria-pressed='true']) {
+    background: var(--oro);
+    border-color: var(--oro);
+    color: var(--tinta);
+  }
+  .catalogo-oro :global(.chip[aria-pressed='true'] .chip-n) {
+    opacity: 0.85;
   }
   .ayuda-agua {
     border-color: rgb(0 40 179 / 0.35);

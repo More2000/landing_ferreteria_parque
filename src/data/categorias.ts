@@ -21,7 +21,7 @@ export const categorias: Categoria[] = [
     corto: 'Herramientas',
     icono: 'herramientas',
     picto: 'taladro',
-    tono: 'musgo',
+    tono: 'oro',
     bajada: 'Eléctricas, manuales y de medición.',
     descripcion:
       'Taladros, amoladoras, llaves y todo lo que se gasta en el trabajo: discos, mechas y cepillos de las marcas que conocés.',
@@ -55,7 +55,7 @@ export const categorias: Categoria[] = [
     corto: 'Jardín',
     icono: 'jardin',
     picto: 'tijera',
-    tono: 'oro',
+    tono: 'musgo',
     bajada: 'Poda, corte, riego y protección.',
     descripcion:
       'Tijeras de podar, serruchos, hachas, motosierras y todo para el riego: para el jardín de casa, la quinta o el monte.',
