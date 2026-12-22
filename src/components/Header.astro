@@ -1,6 +1,6 @@
 ---
 import Logo from './Logo.astro';
-import Icon from './Icon.astro';
+import Icon, { type IconName } from './Icon.astro';
 import Picto from './Picto.astro';
 import { categorias } from '../data/categorias';
 import { productos } from '../data/productos';
@@ -84,20 +84,23 @@ const horario = site.horarios[0];
   </div>
 
   <nav class="modulos" aria-label="Módulos de la ferretería">
-    <ul class="contenedor modulos-lista" role="list">
-      <li>
-        <a class="modulos-link" href={url('/')} aria-current={actual === 'inicio' ? 'page' : undefined}>Inicio</a>
+    <ul class="modulos-lista" role="list">
+      <li class="solapa solapa-inicio">
+        <a class="solapa-link" href={url('/')} aria-current={actual === 'inicio' ? 'page' : undefined}>
+          <Icon name="inicio" />
+          <span>Inicio</span>
+        </a>
       </li>
       {
         categorias.map((c) => (
-          <li class="modulo" data-tono={c.tono}>
+          <li class="solapa modulo" data-tono={c.tono}>
             <a
-              class="modulos-link"
+              class="solapa-link"
               href={url(`/${c.slug}`)}
               aria-current={actual === c.slug ? 'page' : undefined}
             >
-              {c.nombre}
-              <Icon name="chevron-abajo" class="modulo-flecha" />
+              <Icon name={c.icono as IconName} />
+              <span>{c.nombre}</span>
             </a>
             <div class="mega">
               <div class="contenedor mega-in">
@@ -126,10 +129,10 @@ const horario = site.horarios[0];
           </li>
         ))
       }
-      <li class="modulos-contacto">
-        <a class="modulos-link" href={url('/contacto')} aria-current={actual === 'contacto' ? 'page' : undefined}>
+      <li class="solapa solapa-contacto">
+        <a class="solapa-link" href={url('/contacto')} aria-current={actual === 'contacto' ? 'page' : undefined}>
           <Icon name="consulta" />
-          Contacto y consultas
+          <span>Contacto y consultas</span>
         </a>
       </li>
     </ul>
@@ -187,7 +190,6 @@ const horario = site.horarios[0];
     background: rgb(245 241 232 / 0.93);
     -webkit-backdrop-filter: saturate(1.3) blur(14px);
     backdrop-filter: saturate(1.3) blur(14px);
-    border-bottom: 1px solid var(--linea);
     transition:
       transform var(--t-panel) var(--ease-out),
       box-shadow var(--t-ui) var(--ease-out);
@@ -203,14 +205,13 @@ const horario = site.horarios[0];
     display: flex;
     align-items: center;
     gap: clamp(16px, 3vw, 44px);
-    min-height: 78px;
+    min-height: 74px;
   }
 
   /* ── Buscador ── */
   .buscador {
     position: relative;
     flex: 1;
-    max-width: 580px;
     display: flex;
     align-items: center;
   }
@@ -301,16 +302,9 @@ const horario = site.horarios[0];
   .accion-buscar:hover {
     background: var(--papel);
   }
-  /* Consultas: recuadro oro, como los botones principales del sitio */
+  /* En escritorio, Consultas está en el menú (en oro); acá solo se ve en el celular */
   .accion-consultas {
-    background: var(--oro);
-    color: var(--tinta);
-  }
-  .accion-consultas:hover {
-    background: var(--oro-claro);
-  }
-  .accion-consultas[aria-current='page'] {
-    box-shadow: inset 0 0 0 2px var(--tinta);
+    display: none;
   }
   .accion-pedido {
     background: var(--musgo);
@@ -356,93 +350,110 @@ const horario = site.horarios[0];
     display: none;
   }
 
-  /* ── Módulos (escritorio) ── */
+  /* ── Módulos (escritorio): la misma barra con íconos del celular, a todo el ancho.
+     Cada módulo se enciende con su color y, en su página, queda unido a la portada. ── */
   .modulos {
     position: relative;
-    border-top: 1px solid var(--linea);
+    background: var(--musgo-hondo);
+    color: var(--hueso);
   }
   .modulos-lista {
     display: flex;
-    align-items: stretch;
-    gap: 2px;
-    height: 48px;
+    height: 66px;
     list-style: none;
   }
-  .modulos-link {
+  .solapa {
+    --s-bg: var(--hueso);
+    --s-fg: var(--tinta);
+    --s-marca: var(--oro);
+    flex: 1 1 auto;
+  }
+  .solapa[data-tono='oro'] {
+    --s-bg: var(--oro);
+    --s-marca: var(--tinta);
+  }
+  .solapa[data-tono='agua'] {
+    --s-bg: var(--azul);
+    --s-fg: #fff;
+    --s-marca: var(--celeste);
+  }
+  .solapa[data-tono='musgo'] {
+    --s-bg: var(--musgo);
+    --s-fg: var(--hueso);
+  }
+  .solapa[data-tono='tinta'] {
+    --s-bg: var(--tinta);
+    --s-fg: var(--hueso);
+  }
+  .solapa-link {
     position: relative;
     display: flex;
+    flex-direction: column;
     align-items: center;
-    gap: 8px;
+    justify-content: center;
+    gap: 6px;
     height: 100%;
-    padding: 0 14px;
-    font-size: 14px;
+    padding: 0 12px;
+    font-size: 13px;
     font-weight: 680;
     font-stretch: 84%;
-    letter-spacing: 0.045em;
+    letter-spacing: 0.04em;
+    line-height: 1;
     text-transform: uppercase;
     text-decoration: none;
     white-space: nowrap;
+    transition:
+      background-color 160ms var(--ease-out),
+      color 160ms var(--ease-out);
   }
-  .modulos-lista > li:first-child .modulos-link {
-    padding-left: 0;
+  .solapa + .solapa .solapa-link {
+    border-left: 1px solid rgb(245 241 232 / 0.12);
   }
-  .modulos-link::after {
+  .solapa-link .icono {
+    width: 24px;
+    height: 24px;
+  }
+  .solapa-link::before {
     content: '';
     position: absolute;
-    left: 14px;
-    right: 14px;
-    bottom: -1px;
+    top: 0;
+    left: 50%;
+    width: 32px;
     height: 3px;
-    background: var(--oro);
+    margin-left: -16px;
+    border-radius: 0 0 3px 3px;
+    background: var(--s-marca);
     transform: scaleX(0);
-    transform-origin: left;
     transition: transform var(--t-ui) var(--ease-out);
   }
-  .modulos-lista > li:first-child .modulos-link::after {
-    left: 0;
+  .solapa-link:hover,
+  .solapa-link[aria-current='page'],
+  .modulo:hover > .solapa-link,
+  .modulo:focus-within > .solapa-link {
+    background-color: var(--s-bg);
+    color: var(--s-fg);
   }
-  .modulo[data-tono='agua'] > .modulos-link::after {
-    background: var(--celeste);
-  }
-  .modulos-link:hover::after,
-  .modulos-link[aria-current='page']::after,
-  .modulo:focus-within > .modulos-link::after {
+  .solapa-link[aria-current='page']::before {
     transform: scaleX(1);
   }
-  .modulo-flecha {
-    width: 15px;
-    height: 15px;
-    color: var(--gris);
-    transition: transform var(--t-ui) var(--ease-out);
+  /* Inicio usa el mismo papel del fondo: se une con la página */
+  .solapa-inicio .solapa-link[aria-current='page'] {
+    background-image: var(--grano);
+    background-size: 160px;
   }
-  .modulo:hover .modulo-flecha {
-    transform: rotate(180deg);
+  .solapa-contacto {
+    --s-bg: var(--oro-claro);
+    --s-marca: var(--tinta);
   }
-  .modulos-contacto {
-    margin-left: auto;
-    display: flex;
-    align-items: center;
-  }
-  .modulos-contacto .modulos-link {
-    height: 34px;
-    padding: 0 14px;
-    border-radius: var(--r-sm);
-    background: var(--oro);
+  .solapa-contacto .solapa-link {
+    background-color: var(--oro);
     color: var(--tinta);
-    transition: background-color var(--t-ui) var(--ease-out);
   }
-  .modulos-contacto .modulos-link:hover {
-    background: var(--oro-claro);
+  .solapa-contacto .solapa-link:hover {
+    background-color: var(--oro-claro);
   }
-  .modulos-contacto .modulos-link::after {
-    display: none;
-  }
-  .modulos-contacto .modulos-link[aria-current='page'] {
-    box-shadow: inset 0 0 0 2px var(--tinta);
-  }
-  .modulos-contacto .icono {
-    width: 18px;
-    height: 18px;
+  .solapa-link:focus-visible {
+    outline-offset: -5px;
   }
 
   /* Mega menú */
@@ -452,7 +463,8 @@ const horario = site.horarios[0];
     right: 0;
     top: 100%;
     background: var(--hueso);
-    border-top: 1px solid var(--linea);
+    color: var(--tinta);
+    border-top: 5px solid var(--s-bg);
     border-bottom: 1px solid var(--linea);
     box-shadow: var(--sombra-2);
     opacity: 0;
@@ -536,66 +548,20 @@ const horario = site.horarios[0];
     height: 100%;
   }
 
-  /* ── Notebooks chicas: todo en una fila sin apretar el buscador ── */
   @media (min-width: 960px) and (max-width: 1199px) {
     .barra {
-      gap: 20px;
+      gap: 24px;
     }
     .cabecera-logo {
       --logo-h: 40px;
-    }
-    .buscador-input {
-      padding-right: 92px;
-      font-size: 14.5px;
-    }
-    .buscador-btn {
-      padding: 0 12px;
-    }
-    .accion {
-      padding: 0 13px;
-    }
-    .accion-pedido {
-      padding-right: 10px;
-    }
-    .modulos-link {
-      padding: 0 9px;
-      font-size: 13.5px;
-      letter-spacing: 0.035em;
-    }
-    .modulos-link::after {
-      left: 9px;
-      right: 9px;
-    }
-    .modulos-contacto .modulos-link {
-      padding: 0 12px;
-    }
-  }
-
-  @media (min-width: 960px) and (max-width: 1023px) {
-    .barra {
-      gap: 14px;
-    }
-    .cabecera-logo {
-      --logo-h: 36px;
-    }
-    .buscador-input {
-      padding-right: 84px;
-      font-size: 14px;
-    }
-    .buscador-btn {
-      padding: 0 10px;
-      font-size: 12px;
-    }
-    .accion {
-      padding: 0 11px;
-    }
-    .modulos-contacto .icono {
-      display: none;
     }
   }
 
   /* ── Celular y tablet ── */
   @media (max-width: 959px) {
+    .cabecera {
+      border-bottom: 1px solid var(--linea);
+    }
     .modulos {
       display: none;
     }
@@ -642,15 +608,11 @@ const horario = site.horarios[0];
     .accion[aria-expanded='true'] {
       background: var(--papel);
     }
-    .accion-consultas {
-      background: none;
-      color: inherit;
+    .accion.accion-consultas {
+      display: inline-flex;
     }
     .accion-consultas:hover {
       background: var(--papel);
-    }
-    .accion-consultas[aria-current='page'] {
-      box-shadow: none;
     }
     .accion-pedido {
       background: none;
