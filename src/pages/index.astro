@@ -399,17 +399,6 @@ const contar = (slug: string) => productos.filter((p) => p.categoria === slug).l
       transform var(--t-panel) var(--ease-out),
       box-shadow var(--t-panel) var(--ease-out);
   }
-  .mod::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background-image:
-      linear-gradient(currentColor 1px, transparent 1px),
-      linear-gradient(90deg, currentColor 1px, transparent 1px);
-    background-size: 22px 22px;
-    opacity: 0.06;
-  }
   .mod:hover {
     transform: translateY(-6px);
     box-shadow: var(--sombra-2);

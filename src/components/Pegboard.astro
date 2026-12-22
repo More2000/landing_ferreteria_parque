@@ -1,5 +1,5 @@
 ---
-// "El mostrador": tablero perforado cuadrado donde las herramientas van pasando
+// "El mostrador": tablero cuadrado donde las herramientas van pasando
 // una por una, colgadas de su clavo y con su etiqueta. Cada pieza lleva a su producto.
 // Sin JavaScript se puede deslizar a mano; con JavaScript avanza solo, con puntos,
 // flechas y pausa. Con "reducir movimiento" no avanza solo.
@@ -231,13 +231,6 @@ const vueltas = [...piezas.map((g, i) => ({ ...g, i, clon: false })), { ...pieza
     padding: clamp(14px, 2.2vw, 26px);
     border-radius: var(--r-md);
     background-color: var(--musgo);
-    background-image:
-      radial-gradient(circle at 50% 50%, rgb(10 20 15 / 0.55) 0 2.2px, transparent 2.7px),
-      radial-gradient(circle at 50% 50%, rgb(255 255 255 / 0.07) 0 3.2px, transparent 3.6px);
-    background-size: 26px 26px;
-    background-position:
-      13px 13px,
-      13px 14px;
     box-shadow:
       inset 0 0 0 1px rgb(255 255 255 / 0.06),
       inset 0 -40px 80px -40px rgb(0 0 0 / 0.35),

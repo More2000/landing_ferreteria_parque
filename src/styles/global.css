@@ -401,14 +401,6 @@ main:focus {
     repeating-linear-gradient(90deg, currentColor 0 1px, transparent 1px 40px) left bottom / 100% 14px no-repeat,
     repeating-linear-gradient(90deg, currentColor 0 1px, transparent 1px 8px) left bottom / 100% 6px no-repeat;
 }
-/* papel de plano */
-.plano {
-  --plano-c: rgb(218 165 32 / 0.13);
-  background-image:
-    linear-gradient(var(--plano-c) 1px, transparent 1px),
-    linear-gradient(90deg, var(--plano-c) 1px, transparent 1px);
-  background-size: 24px 24px;
-}
 .grano {
   position: relative;
   isolation: isolate;
