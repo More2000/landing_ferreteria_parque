@@ -328,7 +328,7 @@ const horario = site.horarios[0];
     font-weight: 600;
     letter-spacing: 0;
     transition:
-      transform var(--t-ui) var(--ease-rebote),
+      transform var(--t-ui) var(--ease-out),
       background-color var(--t-ui) var(--ease-out);
   }
   .contador[data-cero] {
@@ -336,14 +336,12 @@ const horario = site.horarios[0];
     color: rgb(245 241 232 / 0.85);
   }
   .contador:global(.salto) {
-    animation: salto 520ms var(--ease-rebote);
+    animation: cambia var(--t-ui) var(--ease-out);
   }
-  @keyframes salto {
-    30% {
-      transform: scale(1.45) rotate(-8deg);
-    }
-    60% {
-      transform: scale(0.92);
+  @keyframes cambia {
+    from {
+      transform: translateY(5px);
+      opacity: 0.2;
     }
   }
   .accion-buscar {

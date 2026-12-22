@@ -477,7 +477,7 @@ import { url } from '../lib/utils';
     color: var(--hueso);
     text-align: left;
     box-shadow: 0 20px 40px -18px rgb(0 0 0 / 0.6);
-    animation: sube var(--t-panel) var(--ease-rebote);
+    animation: sube var(--t-ui) var(--ease-out);
     transition: transform var(--t-ui) var(--ease-out);
   }
   .pedido-flotante[hidden] {
@@ -577,7 +577,7 @@ import { url } from '../lib/utils';
   }
   @keyframes sube {
     from {
-      transform: translateY(24px);
+      transform: translateY(12px);
       opacity: 0;
     }
   }

@@ -50,7 +50,6 @@
   /* Movimiento: un solo vocabulario para todo el sitio */
   --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
   --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
-  --ease-rebote: cubic-bezier(0.34, 1.56, 0.64, 1);
   --t-micro: 140ms;
   --t-ui: 260ms;
   --t-panel: 420ms;
@@ -589,7 +588,7 @@ select.input {
   line-height: 1.35;
   box-shadow: 0 18px 40px -16px rgb(0 0 0 / 0.55);
   pointer-events: auto;
-  animation: toast-entra var(--t-panel) var(--ease-rebote);
+  animation: toast-entra var(--t-ui) var(--ease-out);
 }
 .toast p {
   flex: 1;
@@ -615,7 +614,7 @@ select.input {
 @keyframes toast-entra {
   from {
     opacity: 0;
-    transform: translateY(16px) scale(0.97);
+    transform: translateY(10px);
   }
 }
 @keyframes toast-sale {

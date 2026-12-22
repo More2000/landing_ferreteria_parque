@@ -139,12 +139,12 @@ const agua = c.tono === 'agua';
     height: 82%;
   }
   :global(.js) .cat-picto {
-    animation: entra-picto 900ms var(--ease-rebote) both 120ms;
+    animation: entra-picto var(--t-panel) var(--ease-out) both 80ms;
   }
   @keyframes entra-picto {
     from {
       opacity: 0;
-      transform: rotate(-12deg) scale(0.9);
+      transform: translateY(12px);
     }
   }
   .cat-catalogo {
@@ -245,10 +245,10 @@ const agua = c.tono === 'agua';
     width: 96px;
     height: 96px;
     align-self: center;
-    transition: transform 700ms var(--ease-rebote);
+    transition: transform var(--t-panel) var(--ease-out);
   }
   .otra:hover .otra-picto {
-    transform: rotate(-8deg);
+    transform: rotate(-3deg);
   }
   .otra-flecha {
     position: absolute;

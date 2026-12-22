@@ -242,12 +242,12 @@ const consulta = `¡Hola! Quería consultar por: ${p.nombre}${marca ? ` (${marca
     color: var(--tinta);
   }
   :global(.js) .ficha-picto {
-    animation: entra-ficha 900ms var(--ease-rebote) both;
+    animation: entra-ficha var(--t-panel) var(--ease-out) both;
   }
   @keyframes entra-ficha {
     from {
       opacity: 0;
-      transform: scale(0.92) rotate(-6deg);
+      transform: translateY(12px);
     }
   }
   .ficha-codigo {

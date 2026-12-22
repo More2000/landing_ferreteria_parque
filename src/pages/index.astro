@@ -406,10 +406,10 @@ const contar = (slug: string) => productos.filter((p) => p.categoria === slug).l
     aspect-ratio: 1;
     align-self: center;
     justify-self: center;
-    transition: transform 700ms var(--ease-rebote);
+    transition: transform var(--t-panel) var(--ease-out);
   }
   .mod:hover .mod-picto {
-    transform: rotate(-7deg) scale(1.05);
+    transform: rotate(-3deg) scale(1.03);
   }
   .mod-nombre {
     font-size: clamp(30px, 2.8vw, 40px);

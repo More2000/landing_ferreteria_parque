@@ -89,7 +89,7 @@ const { nombre, grande = false } = Astro.props;
     border-radius: var(--r-sm);
     background: var(--musgo);
     color: var(--hueso);
-    animation: aparece-stepper var(--t-ui) var(--ease-rebote);
+    animation: aparece-stepper var(--t-ui) var(--ease-out);
   }
   .agregar:not([data-cantidad='0']) .agregar-btn {
     display: none;
@@ -130,7 +130,6 @@ const { nombre, grande = false } = Astro.props;
   }
   @keyframes aparece-stepper {
     from {
-      transform: scale(0.85);
       opacity: 0;
     }
   }

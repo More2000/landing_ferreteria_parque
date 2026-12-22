@@ -88,8 +88,7 @@ const vueltas = [...piezas.map((g, i) => ({ ...g, i, clon: false })), { ...pieza
 
   for (const raiz of document.querySelectorAll<HTMLElement>('[data-mostrador]')) {
     const pista = raiz.querySelector<HTMLElement>('[data-mostrador-pista]')!;
-    const piezas = [...pista.children] as HTMLElement[];
-    const reales = piezas.filter((p) => !p.hasAttribute('data-clon'));
+    const reales = ([...pista.children] as HTMLElement[]).filter((p) => !p.hasAttribute('data-clon'));
     const total = reales.length;
     const puntos = [...raiz.querySelectorAll<HTMLButtonElement>('[data-punto]')];
     const btnPausa = raiz.querySelector<HTMLButtonElement>('[data-mostrador-pausa]')!;
@@ -107,47 +106,23 @@ const vueltas = [...piezas.map((g, i) => ({ ...g, i, clon: false })), { ...pieza
 
     const ancho = () => pista.clientWidth || 1;
 
-    // La pieza se hamaca en su clavo mientras entra y frena (empieza quieta, así no salta).
-    function hamacar(el: HTMLElement, desde = 0) {
-      el.classList.remove('llega');
-      void el.offsetWidth;
-      el.classList.add('llega');
-      if (desde) for (const a of el.getAnimations({ subtree: true })) a.currentTime = desde;
-    }
-    const hamacando = (el: HTMLElement) =>
-      el.getAnimations({ subtree: true }).some((a) => a.playState === 'running');
-
     function ir(i: number, suave = true) {
       objetivo = i;
-      const destino = piezas[Math.min(Math.max(i, 0), piezas.length - 1)];
-      if (suave && !quieto.matches) hamacar(destino);
       pista.scrollTo({ left: i * ancho(), behavior: suave && !quieto.matches ? 'smooth' : 'auto' });
     }
 
-    function marcar(i: number, desde = 0) {
-      const cambio = i !== actual;
+    function marcar(i: number) {
       actual = i;
       reales.forEach((p, k) => p.classList.toggle('activa', k === i));
       puntos.forEach((p, k) => (k === i ? p.setAttribute('aria-current', 'true') : p.removeAttribute('aria-current')));
-      const el = reales[i];
-      if (desde) hamacar(el, desde);
-      else if (cambio && !hamacando(el) && !quieto.matches) hamacar(el);
     }
 
     function alTerminar() {
       objetivo = null;
       const i = Math.round(pista.scrollLeft / ancho());
-      if (i >= total) {
-        // estamos en la copia de la primera: saltamos a la original sin que se note,
-        // y la original sigue el hamaqueo desde el mismo punto
-        const clon = piezas[total];
-        const t = clon.getAnimations({ subtree: true })[0]?.currentTime;
-        pista.scrollTo({ left: 0, behavior: 'auto' });
-        marcar(0, typeof t === 'number' ? t : 0);
-        clon.classList.remove('llega');
-      } else {
-        marcar(Math.max(0, i));
-      }
+      // al final está la copia de la primera: saltamos a la original sin que se note
+      if (i >= total) pista.scrollTo({ left: 0, behavior: 'auto' });
+      marcar(i >= total ? 0 : Math.max(0, i));
     }
 
     pista.addEventListener(
@@ -307,6 +282,7 @@ const vueltas = [...piezas.map((g, i) => ({ ...g, i, clon: false })), { ...pieza
     transform: rotate(var(--r));
     transform-origin: 50% 0;
     filter: drop-shadow(0 10px 8px rgb(0 0 0 / 0.3));
+    transition: transform var(--t-ui) var(--ease-out);
   }
   .gancho-pieza :global(.picto) {
     width: 100%;
@@ -328,7 +304,7 @@ const vueltas = [...piezas.map((g, i) => ({ ...g, i, clon: false })), { ...pieza
     transform-origin: 0 50%;
     clip-path: polygon(11px 0, 100% 0, 100% 100%, 11px 100%, 0 50%);
     box-shadow: 0 6px 14px -6px rgb(0 0 0 / 0.55);
-    transition: transform var(--t-panel) var(--ease-rebote);
+    transition: transform var(--t-ui) var(--ease-out);
   }
   .gancho-tag::before {
     content: '';
@@ -354,7 +330,7 @@ const vueltas = [...piezas.map((g, i) => ({ ...g, i, clon: false })), { ...pieza
   }
   .gancho:hover .gancho-pieza,
   .gancho:focus-visible .gancho-pieza {
-    animation: hamaca 1.1s var(--ease-out);
+    transform: rotate(0deg);
   }
   .gancho:hover .gancho-tag {
     transform: rotate(0deg) translateY(-2px);
@@ -364,71 +340,14 @@ const vueltas = [...piezas.map((g, i) => ({ ...g, i, clon: false })), { ...pieza
     border-radius: var(--r-md);
   }
 
-  /* La pieza que llega se hamaca en su clavo; la primera "cae" al cargar */
-  .pieza.llega .gancho-pieza {
-    animation: llega 1.5s var(--ease-in-out);
-  }
-  .pieza.llega .gancho-tag {
-    animation: llega-tag 1.5s var(--ease-in-out);
-  }
-  :global(.js) .pieza.activa:not(.llega) .gancho-pieza {
-    animation: cuelga 900ms var(--ease-rebote) both 250ms;
-  }
-  @keyframes llega {
-    0% {
-      transform: rotate(var(--r));
-    }
-    22% {
-      transform: rotate(calc(var(--r) - 8deg));
-    }
-    50% {
-      transform: rotate(calc(var(--r) + 6deg));
-    }
-    70% {
-      transform: rotate(calc(var(--r) - 2.8deg));
-    }
-    86% {
-      transform: rotate(calc(var(--r) + 1deg));
-    }
-    100% {
-      transform: rotate(var(--r));
-    }
-  }
-  @keyframes llega-tag {
-    0% {
-      transform: rotate(calc(var(--r) * -1.6));
-    }
-    28% {
-      transform: rotate(calc(var(--r) * -1.6 + 9deg));
-    }
-    58% {
-      transform: rotate(calc(var(--r) * -1.6 - 5deg));
-    }
-    100% {
-      transform: rotate(calc(var(--r) * -1.6));
-    }
-  }
-  @keyframes hamaca {
-    0% {
-      transform: rotate(var(--r));
-    }
-    25% {
-      transform: rotate(calc(var(--r) * -1 + 7deg));
-    }
-    50% {
-      transform: rotate(calc(var(--r) - 5deg));
-    }
-    75% {
-      transform: rotate(calc(var(--r) + 2.5deg));
-    }
-    100% {
-      transform: rotate(var(--r));
-    }
+  /* La primera pieza aparece en su clavo al cargar */
+  :global(.js) .pieza:first-child .gancho-pieza {
+    animation: cuelga var(--t-panel) var(--ease-out) both 200ms;
   }
   @keyframes cuelga {
     from {
       opacity: 0;
-      transform: translateY(-14px) rotate(calc(var(--r) * -3));
+      transform: translateY(-10px) rotate(var(--r));
     }
   }
 
