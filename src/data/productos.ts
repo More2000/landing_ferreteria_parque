@@ -34,7 +34,7 @@ export const productos: Producto[] = [
     marca: 'bosch',
     categoria: 'herramientas',
     sub: 'electricas',
-    resumen: '650 W · mandril 13 mm · velocidad variable',
+    resumen: '650 W, con mandril de 13 mm y velocidad variable',
     descripcion:
       'Taladro con función percutor para hormigón, ladrillo, madera y metal. Reversible, con velocidad variable y empuñadura auxiliar para trabajar firme.',
     specs: [
@@ -54,7 +54,7 @@ export const productos: Producto[] = [
     marca: 'bosch',
     categoria: 'herramientas',
     sub: 'electricas',
-    resumen: '12 V · 2 velocidades · batería de litio',
+    resumen: '12 V, con dos velocidades y batería de litio',
     descripcion:
       'Liviano y compacto para armar muebles, colgar estantes y trabajos en altura. Embrague regulable para no pasar los tornillos.',
     specs: [
@@ -73,7 +73,7 @@ export const productos: Producto[] = [
     marca: 'skil',
     categoria: 'herramientas',
     sub: 'electricas',
-    resumen: 'Disco 115 mm · empuñadura lateral',
+    resumen: 'Disco de 115 mm y empuñadura lateral',
     descripcion:
       'Para cortar y desbastar metal, cerámica y piedra. Cuerpo delgado para manejarla con una mano y protector regulable sin herramientas.',
     specs: [
@@ -92,7 +92,7 @@ export const productos: Producto[] = [
     marca: 'dremel',
     categoria: 'herramientas',
     sub: 'electricas',
-    resumen: 'Velocidad variable · set de accesorios',
+    resumen: 'Velocidad variable y set de accesorios',
     descripcion:
       'Herramienta rotativa para cortar, lijar, pulir y grabar. Ideal para modelismo, joyería y terminaciones finas.',
     specs: [
@@ -110,7 +110,7 @@ export const productos: Producto[] = [
     marca: 'bahco',
     categoria: 'herramientas',
     sub: 'manuales',
-    resumen: '8 a 19 mm · cromo vanadio',
+    resumen: 'De 8 a 19 mm, en cromo vanadio',
     descripcion:
       'Llaves boca-estrella de cromo vanadio con perfil que no redondea las tuercas. Vienen en porta llaves para tenerlas ordenadas.',
     specs: [
@@ -128,7 +128,7 @@ export const productos: Producto[] = [
     marca: 'bahco',
     categoria: 'herramientas',
     sub: 'manuales',
-    resumen: '250 mm · apertura 30 mm',
+    resumen: 'De 250 mm, abre hasta 30 mm',
     descripcion:
       'La clásica “francesa”: mandíbula de ajuste suave y escala grabada para encontrar la medida rápido.',
     specs: [
@@ -145,7 +145,7 @@ export const productos: Producto[] = [
     marca: 'bulit',
     categoria: 'herramientas',
     sub: 'manuales',
-    resumen: 'Encastre ½" · tubos 10 a 32 mm',
+    resumen: 'Encastre de ½" y tubos de 10 a 32 mm',
     descripcion:
       'Maletín con criquet reversible, extensión y tubos en milímetros. Para el auto, la moto y el taller.',
     specs: [
@@ -163,7 +163,7 @@ export const productos: Producto[] = [
     marca: 'mota',
     categoria: 'herramientas',
     sub: 'manuales',
-    resumen: 'Planos y Phillips · punta imantada',
+    resumen: 'Planos y Phillips, con punta imantada',
     descripcion:
       'Mango bimaterial antideslizante y puntas imantadas para no perder tornillos. Las medidas que más se usan en casa.',
     specs: [
@@ -180,7 +180,7 @@ export const productos: Producto[] = [
     marca: 'bahco',
     categoria: 'herramientas',
     sub: 'manuales',
-    resumen: 'Cabeza forjada · mango antivibración',
+    resumen: 'Cabeza forjada y mango antivibración',
     descripcion: 'Martillo de uña con cabeza de acero forjado y mango que absorbe el golpe.',
     specs: [
       ['Cabeza', '27 mm'],
@@ -196,7 +196,7 @@ export const productos: Producto[] = [
     marca: null,
     categoria: 'herramientas',
     sub: 'medicion',
-    resumen: '5 m × 19 mm · freno automático',
+    resumen: '5 m × 19 mm, con freno automático',
     descripcion: 'Cinta con carcasa engomada, freno y gancho magnético. Un básico de la caja de herramientas.',
     specs: [
       ['Largo', '5 m'],
@@ -212,7 +212,7 @@ export const productos: Producto[] = [
     marca: 'tyrolit',
     categoria: 'herramientas',
     sub: 'accesorios',
-    resumen: '115 × 1,0 × 22,2 mm · acero e inoxidable',
+    resumen: '115 × 1,0 × 22,2 mm, para acero e inoxidable',
     descripcion: 'Disco extrafino para cortes rápidos y limpios en caños, perfiles y chapa.',
     specs: [
       ['Medida', '115 × 1,0 × 22,2 mm'],
@@ -246,7 +246,7 @@ export const productos: Producto[] = [
     marca: 'ezeta',
     categoria: 'herramientas',
     sub: 'accesorios',
-    resumen: '5 a 10 mm · para hormigón y ladrillo',
+    resumen: 'De 5 a 10 mm, para hormigón y ladrillo',
     descripcion: 'Mechas con punta de carburo para mampostería. Las medidas justas para tarugos del 5 al 10.',
     specs: [
       ['Medidas', '5, 6, 8, 10 mm'],
@@ -262,7 +262,7 @@ export const productos: Producto[] = [
     marca: 'rhein',
     categoria: 'herramientas',
     sub: 'accesorios',
-    resumen: '75 mm · rosca M14 para amoladora',
+    resumen: '75 mm, con rosca M14 para amoladora',
     descripcion: 'Para quitar óxido, pintura vieja y escoria de soldadura en superficies grandes.',
     specs: [
       ['Diámetro', '75 mm'],
@@ -280,7 +280,7 @@ export const productos: Producto[] = [
     marca: null,
     categoria: 'piletas-y-mantenimiento',
     sub: 'quimicos',
-    resumen: 'Disolución rápida · uso diario',
+    resumen: 'De disolución rápida, para uso diario',
     descripcion: 'Desinfecta el agua y la mantiene cristalina. Estabilizado para que dure más con el sol.',
     specs: [
       ['Presentación', '1 kg'],
@@ -354,7 +354,7 @@ export const productos: Producto[] = [
     marca: null,
     categoria: 'piletas-y-mantenimiento',
     sub: 'limpieza',
-    resumen: 'Red fina · encastre universal',
+    resumen: 'Red fina con encastre universal',
     descripcion: 'Marco liviano y red de malla fina para juntar hojas e insectos de la superficie.',
     specs: [
       ['Marco', 'Aluminio'],
@@ -371,7 +371,7 @@ export const productos: Producto[] = [
     marca: null,
     categoria: 'piletas-y-mantenimiento',
     sub: 'limpieza',
-    resumen: 'Cepillo perimetral · ruedas',
+    resumen: 'Con cepillo perimetral y ruedas',
     descripcion: 'Se conecta a la manguera flotante para aspirar el fondo con el filtro.',
     specs: [['Conexión', 'Manguera de 38 mm']],
     precio: null,
@@ -384,7 +384,7 @@ export const productos: Producto[] = [
     marca: null,
     categoria: 'piletas-y-mantenimiento',
     sub: 'limpieza',
-    resumen: '38 mm · 9 m · con puños',
+    resumen: 'De 38 mm y 9 m de largo, con puños',
     descripcion: 'Manguera corrugada que flota y no se aplasta. Une el barrefondo con el skimmer o la boca de aspiración.',
     specs: [
       ['Diámetro', '38 mm'],
@@ -426,7 +426,7 @@ export const productos: Producto[] = [
     marca: 'sika',
     categoria: 'piletas-y-mantenimiento',
     sub: 'reparacion',
-    resumen: 'Cartucho 300 ml · elástico',
+    resumen: 'Elástico, en cartucho de 300 ml',
     descripcion: 'Sella juntas de dilatación, bordes y fisuras. Queda elástico y se puede pintar.',
     specs: [
       ['Presentación', 'Cartucho 300 ml'],
@@ -442,7 +442,7 @@ export const productos: Producto[] = [
     marca: 'poxipol',
     categoria: 'piletas-y-mantenimiento',
     sub: 'reparacion',
-    resumen: 'Dos componentes · alta resistencia',
+    resumen: 'De dos componentes y alta resistencia',
     descripcion: 'Pega y rellena metal, cerámica, madera y la mayoría de los plásticos.',
     specs: [['Presentación', 'Envase doble']],
     precio: null,
@@ -457,7 +457,7 @@ export const productos: Producto[] = [
     marca: 'bahco',
     categoria: 'bosques-y-jardin',
     sub: 'poda',
-    resumen: 'Corte hasta 20 mm · hoja de acero',
+    resumen: 'Corta hasta 20 mm, con hoja de acero',
     descripcion: 'Corte limpio que no aplasta la rama. Mangos ergonómicos y traba de seguridad.',
     specs: [
       ['Corte máximo', '20 mm'],
@@ -474,7 +474,7 @@ export const productos: Producto[] = [
     marca: 'bahco',
     categoria: 'bosques-y-jardin',
     sub: 'poda',
-    resumen: 'Hoja 300 mm · dientes templados',
+    resumen: 'Hoja de 300 mm con dientes templados',
     descripcion: 'Hoja curva que corta al tirar, para ramas gruesas y madera verde.',
     specs: [['Hoja', '300 mm']],
     precio: null,
@@ -487,7 +487,7 @@ export const productos: Producto[] = [
     marca: 'bahco',
     categoria: 'bosques-y-jardin',
     sub: 'poda',
-    resumen: 'Cabeza forjada · mango de madera',
+    resumen: 'Cabeza forjada y mango de madera',
     descripcion: 'Para hachar leña y desramar. Cabeza de acero forjado con filo templado.',
     specs: [['Cabeza', '1,5 kg']],
     precio: null,
@@ -500,7 +500,7 @@ export const productos: Producto[] = [
     marca: 'bosch',
     categoria: 'bosques-y-jardin',
     sub: 'poda',
-    resumen: 'Espada 35 cm · freno de cadena',
+    resumen: 'Espada de 35 cm y freno de cadena',
     descripcion: 'Liviana y sin mezcla de combustible: para poda y leña alrededor de la casa.',
     specs: [
       ['Espada', '35 cm'],
@@ -517,7 +517,7 @@ export const productos: Producto[] = [
     marca: null,
     categoria: 'bosques-y-jardin',
     sub: 'jardin',
-    resumen: 'Acero templado · mango de madera',
+    resumen: 'Acero templado y mango de madera',
     descripcion: 'Para cavar pozos, trasplantar y mover tierra.',
     specs: [['Hoja', 'Acero templado']],
     precio: null,
@@ -530,7 +530,7 @@ export const productos: Producto[] = [
     marca: null,
     categoria: 'bosques-y-jardin',
     sub: 'jardin',
-    resumen: 'Dientes rectos · mango 1,4 m',
+    resumen: 'Dientes rectos y mango de 1,4 m',
     descripcion: 'Para nivelar tierra, juntar piedras y preparar canteros.',
     specs: [['Dientes', '14']],
     precio: null,
@@ -543,7 +543,7 @@ export const productos: Producto[] = [
     marca: null,
     categoria: 'bosques-y-jardin',
     sub: 'jardin',
-    resumen: 'Batea reforzada · rueda neumática',
+    resumen: 'Batea reforzada y rueda neumática',
     descripcion: 'Para obra y jardín. Batea de chapa reforzada y rueda inflable.',
     specs: [['Capacidad', '90 L']],
     precio: null,
@@ -556,7 +556,7 @@ export const productos: Producto[] = [
     marca: null,
     categoria: 'bosques-y-jardin',
     sub: 'riego',
-    resumen: 'Malla textil · no se estrangula',
+    resumen: 'Con malla textil, no se estrangula',
     descripcion: 'Manguera de riego con refuerzo de malla para que no se doble ni se pase con el sol.',
     specs: [
       ['Diámetro', '½"'],
@@ -572,7 +572,7 @@ export const productos: Producto[] = [
     marca: null,
     categoria: 'bosques-y-jardin',
     sub: 'riego',
-    resumen: 'Sectorial · estaca de clavar',
+    resumen: 'Sectorial, con estaca de clavar',
     descripcion: 'Riega en círculo completo o por sectores. Ideal para parques y césped grande.',
     specs: [['Alcance', 'Regulable']],
     precio: null,
@@ -585,7 +585,7 @@ export const productos: Producto[] = [
     marca: null,
     categoria: 'bosques-y-jardin',
     sub: 'proteccion',
-    resumen: 'Cuero vacuno · puño corto',
+    resumen: 'De cuero vacuno, con puño corto',
     descripcion: 'Protegen de espinas, astillas y raspones en poda y trabajos pesados.',
     specs: [['Material', 'Descarne vacuno']],
     precio: null,
@@ -600,7 +600,7 @@ export const productos: Producto[] = [
     marca: 'fischer',
     categoria: 'insumos',
     sub: 'fijaciones',
-    resumen: 'Caja × 50 · ladrillo y hormigón',
+    resumen: 'Caja de 50, para ladrillo y hormigón',
     descripcion: 'El tarugo de expansión de siempre, con aletas antigiro. Con tornillos incluidos.',
     specs: [
       ['Medida', 'S8'],
@@ -617,7 +617,7 @@ export const productos: Producto[] = [
     marca: 'fischer',
     categoria: 'insumos',
     sub: 'fijaciones',
-    resumen: 'Para durlock · × 25',
+    resumen: '25 unidades para durlock',
     descripcion: 'Se abren detrás de la placa para colgar estantes, cuadros y lámparas con seguridad.',
     specs: [['Contenido', '25 unidades']],
     precio: null,
@@ -647,7 +647,7 @@ export const productos: Producto[] = [
     marca: 'poxipol',
     categoria: 'insumos',
     sub: 'adhesivos',
-    resumen: 'Dos componentes · 10 minutos',
+    resumen: 'De dos componentes, fragua en 10 minutos',
     descripcion: 'El de toda la vida: pega metal, vidrio, cerámica y madera.',
     specs: [['Fraguado', '10 minutos']],
     precio: null,
@@ -731,7 +731,7 @@ export const productos: Producto[] = [
     marca: 'sica',
     categoria: 'insumos',
     sub: 'electricidad',
-    resumen: 'Bipolar · riel DIN',
+    resumen: 'Bipolar, para riel DIN',
     descripcion: 'Protege la instalación contra sobrecargas y cortocircuitos.',
     specs: [
       ['Polos', '2'],
@@ -747,7 +747,7 @@ export const productos: Producto[] = [
     marca: 'sekur',
     categoria: 'insumos',
     sub: 'cerrajeria',
-    resumen: 'Para puertas de madera · 2 llaves',
+    resumen: 'Para puertas de madera, con dos llaves',
     descripcion: 'Cerradura de embutir con frente de acero y dos llaves.',
     specs: [['Incluye', '2 llaves']],
     precio: null,

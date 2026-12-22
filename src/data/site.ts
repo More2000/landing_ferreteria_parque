@@ -26,15 +26,15 @@ export const site = {
 
   // TODO: confirmar horarios.
   horarios: [
-    { dias: 'Lunes a viernes', horas: '8:00 a 12:30 · 16:00 a 20:00' },
-    { dias: 'Sábados', horas: '8:30 a 13:00' },
+    { dias: 'Lunes a viernes', horas: 'de 8:00 a 12:30 y de 16:00 a 20:00' },
+    { dias: 'Sábados', horas: 'de 8:30 a 13:00' },
   ],
 
   instagram: '', // ej. 'https://instagram.com/ferreteriaparque'
   facebook: '',
 
   // Servicios que se muestran en el sitio (editar libremente).
-  entregas: ['Retiro en el local', 'Envíos a domicilio · consultá tu zona'],
+  entregas: 'Retirás en el local o te lo llevamos, según la zona',
 } as const;
 
 export const preguntas = [

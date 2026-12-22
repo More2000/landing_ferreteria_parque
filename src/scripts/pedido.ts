@@ -74,7 +74,7 @@ function setCantidad(p: Producto, cantidad: number) {
 // ── Mensaje de WhatsApp ───────────────────────────────────────
 function mensaje(): string {
   const lineas = estado.items.map(
-    (i) => `• ${i.cantidad} × ${i.nombre}${i.marca ? ` (${i.marca})` : ''} · cód. ${i.codigo}`
+    (i) => `- ${i.cantidad} × ${i.nombre}${i.marca ? ` (${i.marca})` : ''}, cód. ${i.codigo}`
   );
   const entrega =
     estado.entrega === 'envio'

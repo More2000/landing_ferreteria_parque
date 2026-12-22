@@ -24,14 +24,14 @@ const horario = site.horarios[0];
         <p class="topbar-item">
           <Icon name="reloj" />
           <span>
-            {horario.dias} · {horario.horas}
+            {horario.dias} {horario.horas}
           </span>
         </p>
       )
     }
     <p class="topbar-item topbar-medio">
       <Icon name="camion" />
-      <span>{site.entregas.join(' · ')}</span>
+      <span>{site.entregas}</span>
     </p>
     <a class="topbar-item topbar-wa" href={waLink('¡Hola! Tengo una consulta.')} target="_blank" rel="noopener">
       <Icon name="whatsapp" />
@@ -153,10 +153,7 @@ const horario = site.horarios[0];
     display: inline-flex;
     align-items: center;
     gap: 9px;
-    font-family: var(--mono);
-    font-size: 11.5px;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
+    font-size: 13.5px;
   }
   .topbar .icono {
     width: 15px;

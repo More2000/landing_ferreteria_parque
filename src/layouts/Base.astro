@@ -19,8 +19,8 @@ interface Props {
 
 const { titulo, descripcion = site.descripcion, actual, noindex = false } = Astro.props;
 const tituloCompleto = titulo
-  ? `${titulo} · ${site.nombre}`
-  : `${site.nombre} · Herramientas, piletas, jardín e insumos`;
+  ? `${titulo} | ${site.nombre}`
+  : `${site.nombre}: herramientas, piletas, jardín e insumos`;
 const canonical = Astro.site && !noindex ? new URL(Astro.url.pathname, Astro.site).href : undefined;
 const imagenOg = Astro.site ? new URL(url('/og.png'), Astro.site).href : undefined;
 ---
