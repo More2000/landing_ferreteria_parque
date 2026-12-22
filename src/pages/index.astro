@@ -164,8 +164,8 @@ const contar = (slug: string) => productos.filter((p) => p.categoria === slug).l
   <section class="visita sin-aire" aria-labelledby="visita-titulo">
     <div class="contenedor visita-in">
       <div class="visita-texto">
-        <h2 class="titulo" id="visita-titulo">Pasá por el mostrador</h2>
-        <p class="bajada">Traé la pieza, la foto o la medida: te ayudamos a encontrar lo que buscás.</p>
+        <h2 class="titulo" id="visita-titulo">Si no sabés cómo se llama, traé la pieza</h2>
+        <p class="bajada">También sirve una foto o la medida. La buscamos con vos en el mostrador.</p>
         <dl class="visita-datos">
           <div>
             <dt><Icon name="pin" /> Dirección</dt>
@@ -173,10 +173,19 @@ const contar = (slug: string) => productos.filter((p) => p.categoria === slug).l
               {site.direccion}
               {site.ciudad && <>, {site.ciudad}</>}
             </dd>
+            {
+              site.mapaLink && (
+                <dd>
+                  <a class="btn btn-linea btn-chico" href={site.mapaLink} target="_blank" rel="noopener">
+                    Cómo llegar
+                  </a>
+                </dd>
+              )
+            }
           </div>
           <div>
             <dt><Icon name="reloj" /> Horarios</dt>
-            <dd>
+            <dd class="visita-ancho">
               {
                 site.horarios.map((h) => (
                   <span class="horario">
@@ -188,29 +197,15 @@ const contar = (slug: string) => productos.filter((p) => p.categoria === slug).l
           </div>
           <div>
             <dt><Icon name="whatsapp" /> WhatsApp</dt>
+            <dd class="visita-numero">{site.whatsappVisible}</dd>
             <dd>
-              <a href={waLink('¡Hola! Tengo una consulta.')} target="_blank" rel="noopener">{site.whatsappVisible}</a>
+              <a class="btn btn-wa btn-chico" href={waLink('¡Hola! Tengo una consulta.')} target="_blank" rel="noopener">
+                <Icon name="whatsapp" />
+                Escribinos
+              </a>
             </dd>
           </div>
         </dl>
-        <div class="visita-acciones">
-          <a class="btn btn-wa" href={waLink('¡Hola! Tengo una consulta.')} target="_blank" rel="noopener">
-            <Icon name="whatsapp" />
-            Escribinos
-          </a>
-          {
-            site.mapaLink && (
-              <a class="btn btn-linea-clara" href={site.mapaLink} target="_blank" rel="noopener">
-                <Icon name="pin" />
-                Cómo llegar
-              </a>
-            )
-          }
-          <a class="btn btn-linea-clara" href={url('/contacto')}>
-            Contacto y consultas
-            <Icon name="flecha" class="icono-flecha" />
-          </a>
-        </div>
       </div>
       <div class="visita-mapa" data-aparece>
         {
@@ -595,10 +590,8 @@ const contar = (slug: string) => productos.filter((p) => p.categoria === slug).l
     box-shadow: 0 8px 18px -12px rgb(0 29 130 / 0.55);
   }
 
-  /* ── Visita ── */
+  /* ── Visita: sobre el fondo de la página, sin franja de color ── */
   .visita {
-    background: var(--musgo-hondo);
-    color: var(--hueso);
     padding-block: var(--seccion);
   }
   .visita-in {
@@ -611,62 +604,46 @@ const contar = (slug: string) => productos.filter((p) => p.categoria === slug).l
     display: grid;
     gap: 20px;
   }
-  .visita-texto .bajada {
-    color: rgb(245 241 232 / 0.78);
-  }
   .visita-datos {
-    display: grid;
-    gap: 0;
-    margin-top: 8px;
-    border-top: 1px solid var(--linea-clara);
+    margin-top: 12px;
+    border-top: 1px solid var(--linea-fuerte);
   }
   .visita-datos > div {
     display: grid;
-    grid-template-columns: 150px minmax(0, 1fr);
-    gap: 16px;
-    padding: 16px 0;
-    border-bottom: 1px solid var(--linea-clara);
+    grid-template-columns: 116px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 6px 16px;
+    min-height: 64px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--linea);
   }
   .visita-datos dt {
     display: flex;
     align-items: center;
     gap: 10px;
-    align-self: start;
-    font-family: var(--mono);
-    font-size: 11.5px;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: rgb(245 241 232 / 0.7);
+    font-weight: 650;
   }
   .visita-datos dt .icono {
-    width: 18px;
-    height: 18px;
-    color: var(--oro);
+    width: 20px;
+    height: 20px;
+    color: var(--musgo);
   }
-  .visita-datos dd {
-    font-weight: 550;
+  .visita-ancho {
+    grid-column: 2 / -1;
   }
-  .visita-datos a {
-    text-decoration-color: var(--oro);
+  .visita-numero {
+    white-space: nowrap;
   }
   .horario {
     display: block;
   }
   .horario strong {
-    font-weight: 700;
-  }
-  .visita-acciones {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
-    margin-top: 8px;
+    font-weight: 650;
   }
   .visita-mapa {
     aspect-ratio: 600 / 440;
     border-radius: var(--r-md);
     overflow: hidden;
-    box-shadow: 0 30px 60px -30px rgb(0 0 0 / 0.7);
-    border: 1px solid var(--linea-clara);
   }
   .visita-mapa iframe {
     width: 100%;
@@ -750,10 +727,16 @@ const contar = (slug: string) => productos.filter((p) => p.categoria === slug).l
     }
     .visita-datos > div {
       grid-template-columns: 1fr;
-      gap: 6px;
+      padding: 16px 0;
     }
-    .visita-acciones .btn {
-      flex: 1 1 100%;
+    .visita-ancho {
+      grid-column: 1;
+    }
+    .visita-datos .btn {
+      width: 100%;
+      min-height: 50px;
+      margin-top: 8px;
+      font-size: 15px;
     }
   }
 </style>
