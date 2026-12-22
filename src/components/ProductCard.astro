@@ -131,7 +131,7 @@ const texto = normalizar(
     font-family: var(--mono);
     font-size: 10.5px;
     letter-spacing: 0.06em;
-    color: var(--gris);
+    color: #5c635c;
   }
   .producto-etiqueta {
     position: absolute;
@@ -242,6 +242,14 @@ const texto = normalizar(
       top: 8px;
       left: 8px;
       font-size: 9.5px;
+    }
+  }
+  @media (max-width: 359px) {
+    .producto-cuerpo {
+      padding-inline: 9px;
+    }
+    .producto-nombre {
+      font-size: 13px;
     }
   }
 </style>
