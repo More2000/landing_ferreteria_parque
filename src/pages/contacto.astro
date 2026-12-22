@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import MapaIlustrado from '../components/MapaIlustrado.astro';
 import { site, preguntas } from '../data/site';
-import { waLink } from '../lib/utils';
+import { unir, waLink } from '../lib/utils';
 
 const numeroWa = site.whatsapp.replace(/\D/g, '');
 ---
@@ -67,7 +67,7 @@ const numeroWa = site.whatsapp.replace(/\D/g, '');
             {
               site.horarios.map((h) => (
                 <span>
-                  <strong>{h.dias}</strong> {h.horas}
+                  <strong>{h.dias}</strong> {unir(h.horas)}
                 </span>
               ))
             }
@@ -110,7 +110,7 @@ const numeroWa = site.whatsapp.replace(/\D/g, '');
 
     <form class="consulta" action={`https://wa.me/${numeroWa}`} method="get" target="_blank" data-consulta>
       <div class="consulta-cabeza">
-        <h2 class="consulta-titulo">Dejanos tu consulta</h2>
+        <h2 class="consulta-titulo">{unir('Dejanos tu consulta')}</h2>
         <p>La armamos y se abre WhatsApp con el mensaje listo para enviar.</p>
       </div>
       <div class="campo">
@@ -151,7 +151,7 @@ const numeroWa = site.whatsapp.replace(/\D/g, '');
 
   <section class="contenedor preguntas" id="preguntas" aria-labelledby="preguntas-titulo">
     <header class="preguntas-cabeza">
-      <h2 class="titulo" id="preguntas-titulo">Preguntas frecuentes</h2>
+      <h2 class="titulo" id="preguntas-titulo">{unir('Preguntas frecuentes')}</h2>
     </header>
     <div class="preguntas-lista">
       {
@@ -159,7 +159,7 @@ const numeroWa = site.whatsapp.replace(/\D/g, '');
           <details name="faq" open={i === 0}>
             <summary>
               <span class="mono">{String(i + 1).padStart(2, '0')}</span>
-              {p.q}
+              {unir(p.q)}
               <Icon name="mas" class="faq-icono" />
             </summary>
             <p>{p.a}</p>
@@ -196,8 +196,11 @@ const numeroWa = site.whatsapp.replace(/\D/g, '');
     gap: 20px;
     padding-block: clamp(32px, 5vw, 72px) clamp(32px, 4vw, 56px);
   }
+  .contacto-cabecera {
+    container-type: inline-size;
+  }
   .contacto-titulo {
-    font-size: clamp(54px, 8.5vw, 124px);
+    font-size: min(clamp(54px, 8.5vw, 124px), 13.4cqi);
     color: var(--musgo);
   }
   /* el signo de apertura, a la altura de las mayúsculas */
@@ -388,9 +391,13 @@ const numeroWa = site.whatsapp.replace(/\D/g, '');
     margin-top: var(--seccion);
   }
   .preguntas-cabeza {
+    container-type: inline-size;
     display: grid;
     align-content: start;
     gap: 16px;
+  }
+  .preguntas-cabeza .titulo {
+    font-size: min(76px, 10.2cqi);
   }
   .preguntas-lista {
     border-top: 1px solid var(--linea-fuerte);

@@ -3,7 +3,7 @@
 //  armado por WhatsApp. No hay pagos online.
 // ─────────────────────────────────────────────────────────────
 import { site } from '../data/site';
-import { url, waLink } from '../lib/utils';
+import { unir, url, waLink } from '../lib/utils';
 import { anunciar, toast } from './toast';
 
 type Producto = {
@@ -149,7 +149,7 @@ function renderLista() {
       img.src = i.imagen ? url(i.imagen) : `${BASE}/pictos/${i.picto}${i.tema === 'agua' ? '-agua' : ''}.svg`;
       if (i.tema) img.dataset.tema = i.tema;
       const a = li.querySelector<HTMLAnchorElement>('.item-nombre')!;
-      a.textContent = i.nombre;
+      a.textContent = unir(i.nombre);
       a.href = url(`/producto/${i.slug}`);
       li.querySelector('.item-codigo')!.textContent = i.marca ? `${i.marca}, cód. ${i.codigo}` : `Cód. ${i.codigo}`;
       li.querySelector('.item-n')!.textContent = String(i.cantidad);

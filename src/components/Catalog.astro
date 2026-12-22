@@ -6,7 +6,7 @@ import Icon from './Icon.astro';
 import Picto from './Picto.astro';
 import type { Producto } from '../data/productos';
 import { marcas } from '../data/marcas';
-import { waLink } from '../lib/utils';
+import { unir, waLink } from '../lib/utils';
 
 interface Props {
   productos: Producto[];
@@ -82,7 +82,7 @@ const plural = (n: number) => (n === 1 ? '1 producto' : `${n} productos`);
 
     <div class="vacio" data-vacio hidden>
       <Picto name="cinta" class="vacio-picto" stroke={1.3} />
-      <p class="vacio-titulo">No encontramos productos con esos filtros.</p>
+      <p class="vacio-titulo">{unir('No encontramos productos con esos filtros.')}</p>
       <p class="vacio-texto">Probá con otra palabra o consultanos: en el local hay mucho más de lo que ves acá.</p>
       <div class="vacio-acciones">
         <button type="button" class="btn btn-linea" data-limpiar>Limpiar filtros</button>

@@ -32,3 +32,23 @@ export function formatPrecio(n: number): string {
 export function normalizar(s: string): string {
   return s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 }
+
+const NB = '\u00a0'; // espacio que no se corta
+const UNIDADES = 'mm|cm|m|ml|L|l|g|kg|W|V|A|h|litros|piezas|unidades|minutos';
+
+/**
+ * Prepara un título para que corte bien: el último renglón nunca queda con una palabra sola,
+ * un número no se separa de su unidad ("280 ml", "16:00 a 20:00") y la "y" acompaña a la palabra que sigue.
+ */
+export function unir(texto: string): string {
+  const partes = texto
+    .replace(/(\d) (a|×) (?=\d)/g, `$1${NB}$2${NB}`)
+    .replace(new RegExp(`(\\d) (${UNIDADES})(?![\\wáéíóúñ])`, 'g'), `$1${NB}$2`)
+    .replace(/ (y|e|o) (?=\S)/g, ` $1${NB}`)
+    .split(' ');
+  if (partes.length > 1 && !partes[partes.length - 1].includes(NB)) {
+    const ultima = partes.pop();
+    partes[partes.length - 1] += NB + ultima;
+  }
+  return partes.join(' ');
+}

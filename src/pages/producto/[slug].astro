@@ -8,7 +8,7 @@ import { productos, type Producto } from '../../data/productos';
 import { categoriaPorSlug } from '../../data/categorias';
 import { marcaPorSlug } from '../../data/marcas';
 import { site } from '../../data/site';
-import { formatPrecio, url, waLink } from '../../lib/utils';
+import { formatPrecio, unir, url, waLink } from '../../lib/utils';
 
 export function getStaticPaths() {
   return productos.map((p) => ({ params: { slug: p.slug }, props: { producto: p } }));
@@ -85,7 +85,7 @@ const consulta = `¡Hola! Quería consultar por: ${p.nombre}${marca ? ` (${marca
             </a>
           )
         }
-        <h1 class="ficha-titulo">{p.nombre}</h1>
+        <h1 class="ficha-titulo">{unir(p.nombre)}</h1>
         <p class="ficha-resumen">{p.resumen}</p>
 
         <div class="ficha-compra">
@@ -163,7 +163,7 @@ const consulta = `¡Hola! Quería consultar por: ${p.nombre}${marca ? ` (${marca
         <div class="contenedor rel-cabecera">
           <div>
             <h2 class="titulo rel-titulo" id="rel-titulo">
-              Más de {categoria.nombre.toLowerCase()}
+              {unir(`Más de ${categoria.nombre.toLowerCase()}`)}
             </h2>
           </div>
           <div class="flechas">

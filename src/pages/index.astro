@@ -10,7 +10,7 @@ import MapaIlustrado from '../components/MapaIlustrado.astro';
 import { categorias } from '../data/categorias';
 import { productos } from '../data/productos';
 import { site } from '../data/site';
-import { url, waLink } from '../lib/utils';
+import { unir, url, waLink } from '../lib/utils';
 
 const destacados = productos.filter((p) => p.destacado);
 const contar = (slug: string) => productos.filter((p) => p.categoria === slug).length;
@@ -23,9 +23,8 @@ const contar = (slug: string) => productos.filter((p) => p.categoria === slug).l
       <div class="portada-texto">
         <h1 class="display portada-titulo">
           <span class="linea">Del tarugo</span>
-          <span class="linea">a la</span>
           <span class="linea">
-            <span class="subrayado">
+            a&nbsp;la&nbsp;<span class="subrayado">
               motosierra.
               <svg viewBox="0 0 300 18" preserveAspectRatio="none" aria-hidden="true">
                 <path d="M3 13C60 5 140 3 210 6c30 1 60 3 87 6"></path>
@@ -68,7 +67,7 @@ const contar = (slug: string) => productos.filter((p) => p.categoria === slug).l
     <div class="contenedor">
       <header class="cabecera-seccion cabecera-fila">
         <div>
-          <h2 class="titulo" id="modulos-titulo">Recorré la ferretería</h2>
+          <h2 class="titulo" id="modulos-titulo">{unir('Recorré la ferretería')}</h2>
         </div>
         <p class="bajada">
           Cada módulo tiene sus rubros. Si algo no está en la web, preguntanos: en el local hay mucho más.
@@ -80,7 +79,7 @@ const contar = (slug: string) => productos.filter((p) => p.categoria === slug).l
             <li data-aparece style={`--i:${i}`}>
               <a class={`mod tono-${c.tono}`} href={url(`/${c.slug}`)}>
                 <Picto name={c.picto} class="mod-picto" stroke={1.25} />
-                <span class="mod-nombre">{c.nombre}</span>
+                <span class="mod-nombre">{unir(c.nombre)}</span>
                 <span class="mod-bajada">{c.bajada}</span>
                 <span class="mod-subs">
                   {c.subcategorias.map((s) => (
@@ -104,7 +103,7 @@ const contar = (slug: string) => productos.filter((p) => p.categoria === slug).l
     <div class="contenedor">
       <header class="cabecera-seccion cabecera-fila">
         <div>
-          <h2 class="titulo" id="destacados-titulo">Lo que no puede faltar</h2>
+          <h2 class="titulo" id="destacados-titulo">{unir('Lo que no puede faltar')}</h2>
         </div>
         <div class="flechas">
           <button type="button" class="flecha-btn" data-prev>
@@ -138,7 +137,7 @@ const contar = (slug: string) => productos.filter((p) => p.categoria === slug).l
     </div>
     <div class="contenedor temporada-in">
       <div class="temporada-texto">
-        <h2 class="display temporada-titulo" id="temporada-titulo">Pileta lista, verano tranquilo.</h2>
+        <h2 class="display temporada-titulo" id="temporada-titulo">{unir('Pileta lista, verano tranquilo.')}</h2>
         <p class="bajada">
           Cloro, pastillas, alguicidas, clarificadores y todo para limpiarla. Calculá los litros de tu pileta y mandanos el
           dato: te decimos qué usar y cuánto.
@@ -164,7 +163,9 @@ const contar = (slug: string) => productos.filter((p) => p.categoria === slug).l
   <section class="visita sin-aire" aria-labelledby="visita-titulo">
     <div class="contenedor visita-in">
       <div class="visita-texto">
-        <h2 class="titulo" id="visita-titulo">Si no sabés cómo se llama, traé la pieza</h2>
+        <h2 class="titulo" id="visita-titulo">
+          Si&nbsp;no&nbsp;sabés cómo&nbsp;se&nbsp;llama, traé&nbsp;la&nbsp;pieza
+        </h2>
         <p class="bajada">También sirve una foto o la medida. La buscamos con vos en el mostrador.</p>
         <dl class="visita-datos">
           <div>
@@ -189,7 +190,7 @@ const contar = (slug: string) => productos.filter((p) => p.categoria === slug).l
               {
                 site.horarios.map((h) => (
                   <span class="horario">
-                    <strong>{h.dias}</strong> {h.horas}
+                    <strong>{h.dias}</strong> {unir(h.horas)}
                   </span>
                 ))
               }
@@ -237,21 +238,24 @@ const contar = (slug: string) => productos.filter((p) => p.categoria === slug).l
     align-items: center;
     gap: clamp(32px, 5vw, 80px);
   }
+  /* El título ocupa justo el ancho de su columna: dos renglones en cualquier pantalla */
+  .portada-texto {
+    container-type: inline-size;
+  }
   .portada-titulo {
-    font-size: clamp(64px, 8.7vw, 128px);
+    font-size: 6.6vw;
+    font-size: min(14.35cqi, 104px);
     color: var(--musgo);
   }
   .portada-titulo .linea {
     display: block;
+    white-space: nowrap;
   }
   :global(.js) .portada-titulo .linea {
     animation: sube-linea var(--t-reveal) var(--ease-out) both;
   }
   :global(.js) .portada-titulo .linea:nth-child(2) {
     animation-delay: 90ms;
-  }
-  :global(.js) .portada-titulo .linea:nth-child(3) {
-    animation-delay: 180ms;
   }
   @keyframes sube-linea {
     from {
@@ -382,6 +386,7 @@ const contar = (slug: string) => productos.filter((p) => p.categoria === slug).l
   .mod {
     position: relative;
     flex: 1;
+    container-type: inline-size;
     display: grid;
     grid-template-rows: 1fr auto auto auto auto;
     gap: 10px;
@@ -412,11 +417,12 @@ const contar = (slug: string) => productos.filter((p) => p.categoria === slug).l
     transform: rotate(-3deg) scale(1.03);
   }
   .mod-nombre {
-    font-size: clamp(30px, 2.8vw, 40px);
+    font-size: min(40px, 14cqi);
     font-stretch: 64%;
     font-weight: 850;
     text-transform: uppercase;
     line-height: 0.92;
+    text-wrap: balance;
   }
   .mod-bajada {
     font-size: 15px;
@@ -463,7 +469,7 @@ const contar = (slug: string) => productos.filter((p) => p.categoria === slug).l
      y otro arriba, como un compartimento; los parantes cruzan todo el fondo. */
   .destacados {
     --pb: clamp(72px, 9vw, 124px);
-    --estante-h: clamp(330px, calc(28vw + 240px), 460px);
+    --estante-h: 480px;
     position: relative;
     padding-block: clamp(60px, 7.5vw, 104px) var(--pb);
     background-color: var(--musgo-noche);
@@ -560,19 +566,21 @@ const contar = (slug: string) => productos.filter((p) => p.categoria === slug).l
     position: relative;
     z-index: 1;
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 440px);
+    grid-template-columns: minmax(0, 1fr) minmax(0, clamp(360px, 31vw, 440px));
     align-items: center;
     gap: clamp(36px, 6vw, 96px);
   }
   .temporada-texto {
+    container-type: inline-size;
     display: grid;
     justify-items: start;
     gap: 20px;
   }
   .temporada-titulo {
-    font-size: clamp(50px, 7.4vw, 108px);
+    font-size: 6.4vw;
+    font-size: min(12.8cqi, 100px);
+    line-height: 0.94;
     color: var(--azul);
-    text-wrap: balance;
   }
   .temporada-pictos {
     display: flex;
@@ -682,15 +690,15 @@ const contar = (slug: string) => productos.filter((p) => p.categoria === slug).l
     }
   }
   @media (max-width: 719px) {
-    .portada-titulo {
-      font-size: clamp(54px, 16.6vw, 92px);
-    }
     .sello {
       display: none;
     }
     .portada-ticket {
       gap: 10px 16px;
       font-size: 10.5px;
+    }
+    .destacados {
+      --estante-h: clamp(330px, calc(28vw + 240px), 460px);
     }
     .mods {
       gap: 10px;
@@ -707,7 +715,6 @@ const contar = (slug: string) => productos.filter((p) => p.categoria === slug).l
     }
     .mod-nombre {
       align-self: end;
-      font-size: 21px;
     }
     .mod-bajada,
     .mod-subs,

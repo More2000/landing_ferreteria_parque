@@ -5,7 +5,7 @@ import Icon, { type IconName } from './Icon.astro';
 import Picto from './Picto.astro';
 import { categorias } from '../data/categorias';
 import { site } from '../data/site';
-import { url } from '../lib/utils';
+import { unir, url } from '../lib/utils';
 ---
 
 <dialog class="pedido" id="pedido" aria-labelledby="pedido-titulo" data-pedido>
@@ -25,7 +25,7 @@ import { url } from '../lib/utils';
     <div class="pedido-cuerpo">
       <div class="pedido-vacio" data-pedido-vacio>
         <Picto name="carretilla" class="pedido-vacio-picto" stroke={1.3} />
-        <p class="pedido-vacio-titulo">Todavía no sumaste nada.</p>
+        <p class="pedido-vacio-titulo">{unir('Todavía no sumaste nada.')}</p>
         <p class="pedido-vacio-texto">
           Tocá “Agregar” en lo que necesites y armá la lista. Después nos la mandás por WhatsApp y te confirmamos precio y
           stock.

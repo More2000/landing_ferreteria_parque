@@ -1,12 +1,12 @@
 ---
 // Calculadora de litros de pileta → consulta por WhatsApp con el dato ya armado.
 import Icon from './Icon.astro';
-import { waLink } from '../lib/utils';
+import { unir, waLink } from '../lib/utils';
 ---
 
 <form class="calc" data-calc>
   <div class="calc-cabeza">
-    <p class="calc-titulo">¿Cuántos litros tiene tu pileta?</p>
+    <p class="calc-titulo">{unir('¿Cuántos litros tiene tu pileta?')}</p>
     <p class="calc-sub">Con este dato te recomendamos productos y dosis.</p>
   </div>
 

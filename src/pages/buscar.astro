@@ -3,11 +3,12 @@ import Base from '../layouts/Base.astro';
 import Catalog from '../components/Catalog.astro';
 import { categorias } from '../data/categorias';
 import { productos } from '../data/productos';
+import { unir } from '../lib/utils';
 ---
 
 <Base titulo="Buscar productos" descripcion="Buscá herramientas, artículos para piletas, jardín e insumos por nombre, marca o código." actual="buscar">
   <section class="contenedor buscar-cabecera">
-    <h1 class="titulo">Buscar en la ferretería</h1>
+    <h1 class="titulo">{unir('Buscar en la ferretería')}</h1>
     <p class="bajada">Escribí el nombre, la marca o el código. Si no aparece, consultanos: hay mucho más en el local.</p>
   </section>
   <Catalog

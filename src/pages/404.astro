@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import Picto from '../components/Picto.astro';
 import { categorias } from '../data/categorias';
-import { url } from '../lib/utils';
+import { unir, url } from '../lib/utils';
 ---
 
 <Base titulo="Página no encontrada" noindex>
@@ -13,7 +13,7 @@ import { url } from '../lib/utils';
       <Picto name="tarugo" class="error-picto" stroke={1.2} />
     </div>
     <div class="error-texto">
-      <h1 class="titulo">Esta página se nos traspapeló.</h1>
+      <h1 class="titulo">{unir('Esta página se nos traspapeló.')}</h1>
       <p class="bajada">Puede que el enlace esté mal escrito o que el producto ya no esté en la web. Probá desde acá:</p>
       <form class="error-buscar" action={url('/buscar')} method="get" role="search" aria-label="Buscar desde esta página">
         <label class="sr-only" for="error-q">Buscar productos</label>

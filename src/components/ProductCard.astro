@@ -2,7 +2,7 @@
 import type { Producto } from '../data/productos';
 import { marcaPorSlug } from '../data/marcas';
 import { categoriaPorSlug } from '../data/categorias';
-import { formatPrecio, normalizar, url } from '../lib/utils';
+import { formatPrecio, normalizar, unir, url } from '../lib/utils';
 import Picto from './Picto.astro';
 import AddControl from './AddControl.astro';
 
@@ -62,7 +62,7 @@ const texto = normalizar(
   </div>
   <div class="producto-cuerpo">
     <Titulo class="producto-nombre">
-      <a href={href}>{p.nombre}</a>
+      <a href={href}>{unir(p.nombre)}</a>
     </Titulo>
     {marca && <p class="producto-marca">{marca.nombre}</p>}
     <p class="producto-resumen">{p.resumen}</p>
@@ -168,7 +168,7 @@ const texto = normalizar(
     font-weight: 650;
     line-height: 1.22;
     letter-spacing: -0.005em;
-    text-wrap: pretty;
+    text-wrap: balance;
   }
   .producto-nombre a {
     text-decoration: none;

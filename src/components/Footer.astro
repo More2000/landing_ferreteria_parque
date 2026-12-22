@@ -3,7 +3,7 @@ import Logo from './Logo.astro';
 import Icon from './Icon.astro';
 import { categorias } from '../data/categorias';
 import { site } from '../data/site';
-import { url, waLink } from '../lib/utils';
+import { unir, url, waLink } from '../lib/utils';
 
 const anio = new Date().getFullYear();
 ---
@@ -62,7 +62,7 @@ const anio = new Date().getFullYear();
             <li>
               <Icon name="reloj" />
               <span>
-                <strong>{h.dias}</strong> {h.horas}
+                <strong>{h.dias}</strong> {unir(h.horas)}
               </span>
             </li>
           ))
