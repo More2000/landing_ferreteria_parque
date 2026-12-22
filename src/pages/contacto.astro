@@ -10,7 +10,6 @@ const numeroWa = site.whatsapp.replace(/\D/g, '');
 
 <Base titulo="Contacto y consultas" descripcion={`Consultas, presupuestos y pedidos en ${site.nombre}. Escribinos por WhatsApp o dejanos tu consulta.`} actual="contacto">
   <section class="contenedor contacto-cabecera">
-    <p class="etiqueta">Contacto y consultas</p>
     <h1 class="display contacto-titulo"><span class="signo">¿</span>En qué te<br />damos una mano?</h1>
     <p class="bajada">
       Precios, stock, presupuestos para obra o esa pieza que no sabés cómo se llama. Escribinos y te respondemos en el horario
@@ -152,7 +151,6 @@ const numeroWa = site.whatsapp.replace(/\D/g, '');
 
   <section class="contenedor preguntas" id="preguntas" aria-labelledby="preguntas-titulo">
     <header class="preguntas-cabeza">
-      <p class="etiqueta">Antes de escribir</p>
       <h2 class="titulo" id="preguntas-titulo">Preguntas frecuentes</h2>
     </header>
     <div class="preguntas-lista">
@@ -197,9 +195,6 @@ const numeroWa = site.whatsapp.replace(/\D/g, '');
     display: grid;
     gap: 20px;
     padding-block: clamp(32px, 5vw, 72px) clamp(32px, 4vw, 56px);
-  }
-  .contacto-cabecera .etiqueta {
-    color: var(--gris);
   }
   .contacto-titulo {
     font-size: clamp(54px, 8.5vw, 124px);
@@ -396,9 +391,6 @@ const numeroWa = site.whatsapp.replace(/\D/g, '');
     display: grid;
     align-content: start;
     gap: 16px;
-  }
-  .preguntas-cabeza .etiqueta {
-    color: var(--gris);
   }
   .preguntas-lista {
     border-top: 1px solid var(--linea-fuerte);

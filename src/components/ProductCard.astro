@@ -61,10 +61,10 @@ const texto = normalizar(
     {p.etiqueta && <span class="producto-etiqueta">{p.etiqueta}</span>}
   </div>
   <div class="producto-cuerpo">
-    <p class="producto-marca">{marca?.nombre ?? sub?.nombre ?? categoria?.corto}</p>
     <Titulo class="producto-nombre">
       <a href={href}>{p.nombre}</a>
     </Titulo>
+    {marca && <p class="producto-marca">{marca.nombre}</p>}
     <p class="producto-resumen">{p.resumen}</p>
     <div class="producto-pie">
       {
@@ -166,11 +166,10 @@ const texto = normalizar(
     padding: 14px 16px 16px;
   }
   .producto-marca {
-    font-family: var(--mono);
-    font-size: 11px;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--gris);
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.3;
+    color: var(--tinta);
   }
   .producto-nombre {
     font-size: 17px;

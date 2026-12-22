@@ -258,19 +258,6 @@ main:focus {
   gap: 18px;
   margin-bottom: clamp(32px, 4vw, 56px);
 }
-.cabecera-seccion .etiqueta {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  color: var(--gris);
-}
-.cabecera-seccion .etiqueta::after {
-  content: '';
-  flex: 0 1 120px;
-  height: 1px;
-  background: currentColor;
-  opacity: 0.5;
-}
 
 /* ── Botones ───────────────────────────────────────────── */
 .btn {

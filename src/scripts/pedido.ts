@@ -148,11 +148,10 @@ function renderLista() {
       const img = li.querySelector('img')!;
       img.src = i.imagen ? url(i.imagen) : `${BASE}/pictos/${i.picto}${i.tema === 'agua' ? '-agua' : ''}.svg`;
       if (i.tema) img.dataset.tema = i.tema;
-      li.querySelector('.item-marca')!.textContent = i.marca ?? '';
       const a = li.querySelector<HTMLAnchorElement>('.item-nombre')!;
       a.textContent = i.nombre;
       a.href = url(`/producto/${i.slug}`);
-      li.querySelector('.item-codigo')!.textContent = `Cód. ${i.codigo}`;
+      li.querySelector('.item-codigo')!.textContent = i.marca ? `${i.marca}, cód. ${i.codigo}` : `Cód. ${i.codigo}`;
       li.querySelector('.item-n')!.textContent = String(i.cantidad);
       li.querySelector('.item-cantidad')!.setAttribute('aria-label', `Cantidad de ${i.nombre}`);
       return li;

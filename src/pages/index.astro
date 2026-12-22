@@ -21,10 +21,6 @@ const contar = (slug: string) => productos.filter((p) => p.categoria === slug).l
   <section class="portada">
     <div class="contenedor portada-in">
       <div class="portada-texto">
-        <p class="etiqueta portada-etiqueta">
-          <span class="punto" aria-hidden="true"></span>
-          <span>Ferretería&nbsp;· Piletas&nbsp;· Jardín&nbsp;· Insumos</span>
-        </p>
         <h1 class="display portada-titulo">
           <span class="linea">Del tarugo</span>
           <span class="linea">a la</span>
@@ -71,7 +67,6 @@ const contar = (slug: string) => productos.filter((p) => p.categoria === slug).l
     <div class="contenedor">
       <header class="cabecera-seccion cabecera-fila">
         <div>
-          <p class="etiqueta">Catálogo · 4 módulos</p>
           <h2 class="titulo" id="modulos-titulo">Recorré la ferretería</h2>
         </div>
         <p class="bajada">
@@ -83,9 +78,6 @@ const contar = (slug: string) => productos.filter((p) => p.categoria === slug).l
           categorias.map((c, i) => (
             <li data-aparece style={`--i:${i}`}>
               <a class={`mod tono-${c.tono}`} href={url(`/${c.slug}`)}>
-                <span class="mod-arriba">
-                  <span class="mod-cant">{contar(c.slug)} productos</span>
-                </span>
                 <Picto name={c.picto} class="mod-picto" stroke={1.25} />
                 <span class="mod-nombre">{c.nombre}</span>
                 <span class="mod-bajada">{c.bajada}</span>
@@ -95,7 +87,7 @@ const contar = (slug: string) => productos.filter((p) => p.categoria === slug).l
                   ))}
                 </span>
                 <span class="mod-ir">
-                  <span>Entrar</span>
+                  <span>Ver {contar(c.slug)} productos</span>
                   <Icon name="flecha" />
                 </span>
               </a>
@@ -111,7 +103,6 @@ const contar = (slug: string) => productos.filter((p) => p.categoria === slug).l
     <div class="contenedor">
       <header class="cabecera-seccion cabecera-fila">
         <div>
-          <p class="etiqueta">Selección del mostrador</p>
           <h2 class="titulo" id="destacados-titulo">Lo que no puede faltar</h2>
         </div>
         <div class="flechas">
@@ -146,7 +137,6 @@ const contar = (slug: string) => productos.filter((p) => p.categoria === slug).l
     </div>
     <div class="contenedor temporada-in">
       <div class="temporada-texto">
-        <p class="etiqueta">Temporada de verano</p>
         <h2 class="display temporada-titulo" id="temporada-titulo">Pileta lista, verano tranquilo.</h2>
         <p class="bajada">
           Cloro, pastillas, alguicidas, clarificadores y todo para limpiarla. Calculá los litros de tu pileta y mandanos el
@@ -173,7 +163,6 @@ const contar = (slug: string) => productos.filter((p) => p.categoria === slug).l
   <section class="visita sin-aire" aria-labelledby="visita-titulo">
     <div class="contenedor visita-in">
       <div class="visita-texto">
-        <p class="etiqueta">Visitanos</p>
         <h2 class="titulo" id="visita-titulo">Pasá por el mostrador</h2>
         <p class="bajada">Traé la pieza, la foto o la medida: te ayudamos a encontrar lo que buscás.</p>
         <dl class="visita-datos">
@@ -251,22 +240,6 @@ const contar = (slug: string) => productos.filter((p) => p.categoria === slug).l
     grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
     align-items: center;
     gap: clamp(32px, 5vw, 80px);
-  }
-  .portada-etiqueta {
-    display: flex;
-    align-items: baseline;
-    gap: 10px;
-    text-wrap: balance;
-    color: var(--tinta-media);
-    margin-bottom: clamp(18px, 2.4vw, 28px);
-  }
-  .punto {
-    flex: none;
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: var(--oro);
-    box-shadow: 0 0 0 4px rgb(218 165 32 / 0.25);
   }
   .portada-titulo {
     font-size: clamp(64px, 8.7vw, 128px);
@@ -414,7 +387,7 @@ const contar = (slug: string) => productos.filter((p) => p.categoria === slug).l
     position: relative;
     flex: 1;
     display: grid;
-    grid-template-rows: auto 1fr auto auto auto auto;
+    grid-template-rows: 1fr auto auto auto auto;
     gap: 10px;
     min-height: 500px;
     padding: 22px 22px 20px;
@@ -440,17 +413,6 @@ const contar = (slug: string) => productos.filter((p) => p.categoria === slug).l
   .mod:hover {
     transform: translateY(-6px);
     box-shadow: var(--sombra-2);
-  }
-  .mod-arriba {
-    display: flex;
-    align-items: baseline;
-    font-family: var(--mono);
-    font-size: 11.5px;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-  }
-  .mod-cant {
-    opacity: 0.75;
   }
   .mod-picto {
     width: 74%;
@@ -539,9 +501,6 @@ const contar = (slug: string) => productos.filter((p) => p.categoria === slug).l
       center bottom calc(var(--pb) + 16px);
     color: var(--hueso);
   }
-  .destacados .etiqueta {
-    color: var(--oro);
-  }
   .destacados .cabecera-seccion {
     margin-bottom: clamp(44px, 5vw, 64px);
   }
@@ -625,9 +584,6 @@ const contar = (slug: string) => productos.filter((p) => p.categoria === slug).l
     justify-items: start;
     gap: 20px;
   }
-  .temporada-texto .etiqueta {
-    color: var(--azul);
-  }
   .temporada-titulo {
     font-size: clamp(50px, 7.4vw, 108px);
     color: var(--azul);
@@ -664,9 +620,6 @@ const contar = (slug: string) => productos.filter((p) => p.categoria === slug).l
   .visita-texto {
     display: grid;
     gap: 20px;
-  }
-  .visita-texto .etiqueta {
-    color: var(--oro);
   }
   .visita-texto .bajada {
     color: rgb(245 241 232 / 0.78);
@@ -777,7 +730,7 @@ const contar = (slug: string) => productos.filter((p) => p.categoria === slug).l
     }
     .mod {
       min-height: 0;
-      grid-template-rows: auto auto 1fr;
+      grid-template-rows: auto 1fr;
       gap: 8px;
       padding: 14px 14px 16px;
     }
@@ -793,10 +746,6 @@ const contar = (slug: string) => productos.filter((p) => p.categoria === slug).l
     .mod-subs,
     .mod-ir {
       display: none;
-    }
-    .mod-arriba {
-      font-size: 10px;
-      letter-spacing: 0.08em;
     }
     .temporada-pictos .picto {
       width: 58px;

@@ -7,7 +7,6 @@ import { productos } from '../data/productos';
 
 <Base titulo="Buscar productos" descripcion="Buscá herramientas, artículos para piletas, jardín e insumos por nombre, marca o código." actual="buscar">
   <section class="contenedor buscar-cabecera">
-    <p class="etiqueta">Catálogo completo · {productos.length} productos</p>
     <h1 class="titulo">Buscar en la ferretería</h1>
     <p class="bajada">Escribí el nombre, la marca o el código. Si no aparece, consultanos: hay mucho más en el local.</p>
   </section>
@@ -25,9 +24,6 @@ import { productos } from '../data/productos';
     display: grid;
     gap: 16px;
     padding-block: clamp(32px, 5vw, 64px) 24px;
-  }
-  .buscar-cabecera .etiqueta {
-    color: var(--gris);
   }
   .buscar-cabecera .titulo {
     color: var(--musgo-hondo);

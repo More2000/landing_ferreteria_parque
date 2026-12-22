@@ -13,10 +13,8 @@ import { url } from '../lib/utils';
     <span class="pedido-agarre" aria-hidden="true"></span>
     <header class="pedido-cabecera">
       <div>
-        <p class="etiqueta pedido-etiqueta">
-          <span data-pedido-resumen>0 productos</span>
-        </p>
         <h2 class="pedido-titulo" id="pedido-titulo">Tu pedido</h2>
+        <p class="pedido-cuenta" data-pedido-resumen>0 productos</p>
       </div>
       <button type="button" class="pedido-cerrar" data-cerrar-pedido>
         <Icon name="cerrar" />
@@ -94,7 +92,6 @@ import { url } from '../lib/utils';
     <li class="item">
       <img class="item-img" alt="" width="64" height="64" loading="lazy" decoding="async" />
       <div class="item-info">
-        <p class="item-marca"></p>
         <a class="item-nombre"></a>
         <p class="item-codigo"></p>
       </div>
@@ -172,9 +169,10 @@ import { url } from '../lib/utils';
     padding: 26px 24px 18px;
     border-bottom: 1px solid var(--linea);
   }
-  .pedido-etiqueta {
-    color: var(--gris);
-    margin-bottom: 8px;
+  .pedido-cuenta {
+    margin-top: 8px;
+    font-size: 15px;
+    color: var(--tinta-media);
   }
   .pedido-titulo {
     font-size: 40px;
@@ -287,12 +285,8 @@ import { url } from '../lib/utils';
     grid-area: info;
     min-width: 0;
   }
-  .pedido-items :global(.item-marca),
   .pedido-items :global(.item-codigo) {
-    font-family: var(--mono);
-    font-size: 10.5px;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
+    font-size: 13.5px;
     color: var(--gris);
   }
   .pedido-items :global(.item-nombre) {

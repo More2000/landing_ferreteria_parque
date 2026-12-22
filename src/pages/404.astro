@@ -13,7 +13,6 @@ import { url } from '../lib/utils';
       <Picto name="tarugo" class="error-picto" stroke={1.2} />
     </div>
     <div class="error-texto">
-      <p class="etiqueta">Error 404</p>
       <h1 class="titulo">Esta página se nos traspapeló.</h1>
       <p class="bajada">Puede que el enlace esté mal escrito o que el producto ya no esté en la web. Probá desde acá:</p>
       <form class="error-buscar" action={url('/buscar')} method="get" role="search" aria-label="Buscar desde esta página">
@@ -75,9 +74,6 @@ import { url } from '../lib/utils';
   .error-texto {
     display: grid;
     gap: 18px;
-  }
-  .error-texto .etiqueta {
-    color: var(--gris);
   }
   .error-texto .titulo {
     color: var(--musgo-hondo);
