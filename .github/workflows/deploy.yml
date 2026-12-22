@@ -23,6 +23,13 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
+      # Versión 2.0: se publica en /2.0/ para compararla con la 1.0.
+      - name: Traer la versión 2.0
+        uses: actions/checkout@v7
+        with:
+          ref: claude/amazing-keller-b79vba
+          path: version-2
+
       # Da la dirección del sitio (https://usuario.github.io) y la subcarpeta (/repositorio).
       - name: Configurar Pages
         id: pages
@@ -31,6 +38,8 @@ jobs:
       # Instala, arma el sitio con Astro y lo deja listo para publicar.
       - name: Armar el sitio
         uses: withastro/action@v6
+        with:
+          build-cmd: bash .github/armar-versiones.sh
         env:
           SITE_URL: ${{ steps.pages.outputs.origin }}
           BASE_PATH: ${{ steps.pages.outputs.base_path }}
